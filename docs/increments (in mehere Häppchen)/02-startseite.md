@@ -23,10 +23,10 @@ Die Startseite „Tierheim Waldblick“ nach `docs/design/startpage/screen.png` 
 - [x] T4 Icons als kleine SVG-Komponenten (`Paw`, `Person`, `Grid`) in `src/components/icons/`
 
 ## 02b Startseite `/`
-- [ ] T1 `HeroBackground` (next/image, `fill`, `priority`, Alt-Text) + Test
-- [ ] T2 `ArcMenu` (Glas-Halbkreis, Bogen-SVG, 3 Icon-Buttons + Label-Pills aus `navigation.ts`) + Test: 3 Links, richtige `href`s
-- [ ] T3 Responsive: Desktop rechts / Handy unten; Fokus-Ring terracotta, Tastatur-Reihenfolge
-- [ ] T4 Seite `/` zusammensetzen, Name oben links; visueller Abgleich mit `screen.png`
+- [x] T1 `HeroBackground` (next/image, `fill`, `loading="eager"` + `fetchPriority="high"` – `priority` ist seit Next 16 veraltet, Alt-Text) + Test
+- [x] T2 `ArcMenu` (Glas-Halbkreis, Bogen-SVG, 3 Icon-Buttons + Label-Pills aus `navigation.ts`) + Test: 3 Links, richtige `href`s
+- [x] T3 Responsive: Desktop rechts / Handy unten; Fokus-Ring terracotta, Tastatur-Reihenfolge
+- [x] T4 Seite `/` zusammensetzen, Name oben links; visueller Abgleich mit `screen.png`
 
 ## 02c Unterseiten + Top-Navigation
 - [ ] T1 `TopNav` (Glas-Leiste oben, Handy unten, Name → `/`, aktiver Eintrag als forest-Pill via `usePathname`) + Test
