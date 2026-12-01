@@ -1,0 +1,74 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project status
+
+Tierheimverwaltung (animal shelter management) – Lernprojekt (Laravel-Bootcamp).
+Lernmodus: neue Laravel-Konzepte vor dem Code kurz (2–3 Sätze) erklären.
+Vor jeder Aufgabe `docs/KONZEPT.md` und das aktuelle Inkrement in `docs/increments (in mehere Häppchen)/` lesen.
+
+## Struktur
+
+- `backend/`  Laravel 12 REST-API (PHP 8.2, Pest) – gesamte Logik
+- `frontend/` Next.js 16 (App Router, TypeScript, Tailwind 4) – nur Darstellung
+- `docker-compose.yml` PostgreSQL 17 (DBs `tierheim` + `tierheim_test`)
+- `docs/` Konzept, Features, Inkremente, Design
+
+## Befehle
+
+```
+# Datenbank (Docker Desktop muss laufen)
+docker compose up -d                       # Postgres starten
+docker compose down                        # stoppen
+
+# Backend (in backend/)
+php artisan migrate                        # Migrationen gegen Dev-DB
+php artisan serve                          # API auf http://localhost:8000
+php artisan test                           # alle Tests (gegen tierheim_test)
+php artisan test --filter=NameDesTests     # einzelner Test
+./vendor/bin/pint                          # Code-Style (Lint)
+
+# Frontend (in frontend/)
+npm run dev                                # http://localhost:3000
+npm test                                   # alle Tests (Vitest)
+npx vitest run src/components/ui/TopNav    # einzelne Testdatei
+npm run lint
+npm run build
+```
+
+## vision
+Vision: Every animal has a living, seamless digital identity—from the very first moment of intake to well beyond adoption—embedded within a proactive space and occupancy management system that actively prevents stress for animals and chaos for staff. Replacing scattered paperwork and unclear responsibilities with a central, real-time knowledge base, the platform provides full visibility into capacities, group dynamics, and safety and hygiene protocols, protecting against misallocations while empowering the team with the transparency and flexibility needed to make well-founded, traceable decisions for every individual case.
+## Architektur
+
+Backend: Laravel (REST-API, gesamte Logik). Frontend: Next.js (nur Darstellung). Datenbank: PostgreSQL.
+
+Datenfluss: Next.js → HTTP/JSON → Route → FormRequest (Validierung) → Controller (dünn)
+→ Action (Use Case) → Model → DB, Antwort als API Resource.
+Tests laufen gegen die separate DB `tierheim_test` (siehe `backend/phpunit.xml`).
+
+
+
+## Entwicklungsregeln  
+
+1. Do not Push on Main Brances außer ekplizit angefordert
+2. Test Driven 
+2.1. Write green Test scaffold
+2.2 Implement Task and Update Test (Sollte grün sein)
+2.3 Run the change Test
+2.4 continue mit 2.1
+2.5 Nach fertigestellung des Inkrements auf Freigabe warten
+
+3. Logik wird nur im Backend implemetiert
+
+4. Dry Principle (dont repeat yours selve)
+5. Wiederverwendbarkeits erwartung
+5.1 Bevor wir neuen Code Schreiben prüfe: 
+- existiert bereits eine ähnliche Komponente
+- kann diese Generalisiert werden
+- sollte verschoben werden in eine schared / slib modul ?
+
+6. Clean Code Pricipes
+
+Halte bitte ein festes Design System ein.
+Für Design entscheidungen gibt es für jede Seite eine eigen Design.md und image das Image ist die Basis des Design muss exakt so gestaltet werden. 
