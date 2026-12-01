@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design-Tokens – Quelle: docs/Design.md
+ * Jede Variable erzeugt passende Utilities (z. B. --color-forest → bg-forest, text-forest).
+ */
+@theme {
+  /* Farben */
+  --color-canvas: #fbf9f4;
+  --color-surface: #ffffff;
+  --color-forest: #1b3b2b;
+  --color-forest-deep: #032517;
+  --color-terracotta: #c96d48;
+  --color-ochre: #e3a857;
+  --color-ink: #1c1f1d;
+  --color-ink-muted: #424843;
+  --color-line: rgb(27 59 43 / 0.08);
+  --color-arc-mid: #8a9ba5;
+
+  /* Seiten-Akzente */
+  --color-water: #0284c7;
+  --color-water-tint: #f0f9ff;
+  --color-food: #f97316;
+  --color-food-tint: #fff7ed;
+  --color-status-ok: #2f7d4f;
+  --color-status-ok-tint: #e8efea;
+  --color-status-warn: #c98a0b;
+  --color-status-warn-tint: #fcf2e9;
+  --color-status-alert: #99231f;
+  --color-status-alert-tint: #fbeaea;
+
+  /* Schriften (Variablen kommen aus next/font in layout.tsx) */
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  /* Typografie-Skala */
+  --text-display: 3rem;
+  --text-display--line-height: 3.375rem;
+  --text-display--letter-spacing: -0.02em;
+  --text-display-mobile: 2.375rem;
+  --text-display-mobile--line-height: 2.75rem;
+  --text-display-mobile--letter-spacing: -0.02em;
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-md: 1.625rem;
+  --text-headline-md--line-height: 2rem;
+  --text-title-md: 1.0625rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-label-md: 0.8125rem;
+  --text-label-md--line-height: 1.125rem;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--font-weight: 700;
+  --text-label-sm--letter-spacing: 0.06em;
+
+  /* Formen */
+  --radius-sm: 0.5rem;
+  --radius: 1rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2rem;
+
+  /* Tiefe */
+  --shadow-card:
+    0 8px 32px -4px rgb(27 59 43 / 0.05), 0 2px 8px -2px rgb(27 59 43 / 0.03);
+  --shadow-float: 0 6px 20px -6px rgb(27 59 43 / 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Bogen-Form für Hero-/Porträtbilder */
+@utility rounded-arch {
+  border-radius: 9999px 9999px 1.5rem 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Glas-Fläche für Navigation und Overlays */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.76);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.6);
+}
+
+/* Einheitlicher Fokus-Ring auf allen interaktiven Elementen */
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 2px;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }

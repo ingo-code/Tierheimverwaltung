@@ -17,10 +17,10 @@ Die Startseite „Tierheim Waldblick“ nach `docs/design/startpage/screen.png` 
 - Geteilt in **02a / 02b / 02c**, Freigabe-Stopp nach jedem Teil
 
 ## 02a Design-Fundament
-- [ ] T1 Vitest + Testing Library einrichten, Smoke-Test grün
-- [ ] T2 Design-Tokens aus `docs/Design.md` als Tailwind-4-Theme (`globals.css`), Schriften Newsreader + Plus Jakarta Sans (`next/font`)
-- [ ] T3 Navigation an **einer** Stelle: `src/lib/navigation.ts` (key, label, href, icon, Farbe) + Test
-- [ ] T4 Icons als kleine SVG-Komponenten (`Paw`, `Person`, `Grid`) in `src/components/icons/`
+- [x] T1 Vitest + Testing Library einrichten, Smoke-Test grün
+- [x] T2 Design-Tokens aus `docs/Design.md` als Tailwind-4-Theme (`globals.css`), Schriften Newsreader + Plus Jakarta Sans (`next/font`)
+- [x] T3 Navigation an **einer** Stelle: `src/lib/navigation.ts` (key, label, href, icon, Farbe) + Test
+- [x] T4 Icons als kleine SVG-Komponenten (`Paw`, `Person`, `Grid`) in `src/components/icons/`
 
 ## 02b Startseite `/`
 - [ ] T1 `HeroBackground` (next/image, `fill`, `priority`, Alt-Text) + Test

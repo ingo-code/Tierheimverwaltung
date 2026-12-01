@@ -20,6 +20,7 @@ Quellen: `design/startpage/` (Basis), `design/Tierslider/` (Wasser/Futter-Akzent
 | `ink` | `#1C1F1D` | Fließtext (kein reines Schwarz) |
 | `ink-muted` | `#424843` | Sekundärtext |
 | `line` | `rgba(27,59,43,0.08)` | Feine Trennlinien/Rahmen |
+| `arc-mid` | `#8A9BA5` | Nur Mittelton im Bogenverlauf der Startseite (terracotta → arc-mid → forest) |
 
 ### Seiten-Akzente
 | Token | Wert | Nur für |
@@ -56,6 +57,7 @@ Mobil: Rand 20px, Gutter 16px. Desktop (≥1024px): max. 1200px, Rand 48px, Gutt
 
 ## Tiefe
 - Karte: `0 8px 32px -4px rgba(27,59,43,.05), 0 2px 8px -2px rgba(27,59,43,.03)`
+- Schwebend (runde Icon-Buttons): `0 6px 20px -6px rgba(27,59,43,.35)` → `shadow-float`
 - Glas (Navigation, Overlays): `rgba(255,255,255,.76)`, `backdrop-filter: blur(16px) saturate(180%)`,
   Rahmen `1px solid rgba(255,255,255,.6)`
 
