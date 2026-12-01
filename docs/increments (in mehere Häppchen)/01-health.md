@@ -5,10 +5,10 @@ Ein Health-Endpoint zeigt, dass die API läuft und die Datenbank erreichbar ist.
 Dient später dem Frontend und Docker als Lebenszeichen.
 
 ## Akzeptanzkriterien
-- [ ] `GET /api/health` antwortet mit `200` und JSON `{ "status": "ok", "database": "ok" }`
-- [ ] Ist die Datenbank nicht erreichbar: `503` und `{ "status": "degraded", "database": "unavailable" }`
-- [ ] Logik (DB-Prüfung) liegt in einer Action, der Controller ist dünn
-- [ ] Feature-Tests (Pest) für beide Fälle grün, `pint --test` grün
+- [x] `GET /api/health` antwortet mit `200` und JSON `{ "status": "ok", "database": "ok" }`
+- [x] Ist die Datenbank nicht erreichbar: `503` und `{ "status": "degraded", "database": "unavailable" }`
+- [x] Logik (DB-Prüfung) liegt in einer Action, der Controller ist dünn
+- [x] Feature-Tests (Pest) für beide Fälle grün, `pint --test` grün
 
 ## Lernziel (Laravel)
 API-Routing (`routes/api.php`, Präfix `/api`), Invokable Controller, Action-Klasse,
