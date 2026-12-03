@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Matching\SwipeAlreadyRecorded;
 use App\Domain\Shared\DomainRuleViolation;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -7,6 +8,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -28,4 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
             DomainRuleViolation::class,
             fn (DomainRuleViolation $e) => ValidationException::withMessages([$e->field() => $e->getMessage()]),
         );
+
+        // Endgültige Entscheidung schon getroffen (F22) → 409 Conflict
+        $exceptions->map(SwipeAlreadyRecorded::class, fn (SwipeAlreadyRecorded $e) => new ConflictHttpException($e->getMessage(), $e));
     })->create();

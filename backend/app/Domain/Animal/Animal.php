@@ -5,6 +5,7 @@ namespace App\Domain\Animal;
 use App\Domain\Health\HealthCondition;
 use App\Domain\Health\HealthSummary;
 use App\Domain\Housing\Placement;
+use App\Domain\Matching\Swipe;
 use App\Domain\Media\AnimalPhoto;
 use App\Domain\Shared\Species;
 use Carbon\CarbonImmutable;
@@ -101,6 +102,12 @@ class Animal extends Model
         return HealthSummary::fromConditions(
             $this->activeConditions->map(fn (HealthCondition $condition) => $condition->toCondition()),
         );
+    }
+
+    /** @return HasMany<Swipe, $this> */
+    public function swipes(): HasMany
+    {
+        return $this->hasMany(Swipe::class);
     }
 
     /** @return HasMany<AnimalPhoto, $this> */

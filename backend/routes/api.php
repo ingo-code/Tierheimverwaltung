@@ -9,6 +9,7 @@ use App\Http\Controllers\AnimalPhotoController;
 use App\Http\Controllers\AnimalPlacementController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\MatchingController;
 use App\Http\Controllers\StaffAuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,4 +56,8 @@ Route::middleware(['auth:sanctum', 'abilities:staff'])->group(function () {
 Route::middleware(['auth:sanctum', 'abilities:adopter'])->group(function () {
     Route::get('/adopter/me', [AdopterAuthController::class, 'me']);
     Route::post('/adopter/logout', [AdopterAuthController::class, 'logout']);
+
+    Route::get('/matching/species', [MatchingController::class, 'species']);
+    Route::get('/matching/candidates', [MatchingController::class, 'candidates']);
+    Route::post('/matching/swipes', [MatchingController::class, 'swipe']);
 });
