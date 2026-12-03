@@ -29,3 +29,5 @@ it('relates areas and enclosures in both directions', function () {
         ->and($enclosure->area->name)->toBe('Katzenhaus')
         ->and($enclosure->label()->full())->toBe('B1 · Katzenhaus');
 });
+
+it('allows only one open placement per animal')->todo();
