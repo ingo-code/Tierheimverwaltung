@@ -7,11 +7,16 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
+/** Mitarbeitende des Tierheims (Personal). */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
+
+    /** Ability der Personal-Tokens (Gegenstück: Adopter::TOKEN_ABILITY) */
+    public const TOKEN_ABILITY = 'staff';
 
     /**
      * The attributes that are mass assignable.

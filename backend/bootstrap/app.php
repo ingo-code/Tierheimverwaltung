@@ -4,7 +4,9 @@ use App\Domain\Shared\DomainRuleViolation;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,9 +16,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // abilities:staff → Token muss diese Ability haben, sonst 403
+        $middleware->alias(['abilities' => CheckAbilities::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Die API antwortet immer mit JSON (401 statt Weiterleitung auf eine Login-Seite)
+        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*') || $request->expectsJson());
+
         // Verletzte Geschäftsregeln sehen für das Frontend aus wie Validierungsfehler (422, Fehler pro Feld)
         $exceptions->map(
             DomainRuleViolation::class,

@@ -1,6 +1,9 @@
 <?php
 
+use App\Domain\Matching\Adopter;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 /*
@@ -15,3 +18,24 @@ pest()->extend(TestCase::class)
 
 pest()->use(RefreshDatabase::class)
     ->in('Feature/Animals', 'Feature/Housing', 'Feature/Health', 'Feature/Media', 'Feature/Slider', 'Feature/Auth');
+
+// Personal-Bereiche: jeder Test läuft mit einem Personal-Token (Ability „staff“).
+// Zugriffsschutz selbst wird in Feature/Auth getestet.
+pest()->beforeEach(fn () => actingAsStaff())
+    ->in('Feature/Animals', 'Feature/Housing', 'Feature/Health', 'Feature/Media', 'Feature/Slider');
+
+function actingAsStaff(?User $user = null): User
+{
+    $user ??= User::factory()->create();
+    Sanctum::actingAs($user, ['staff']);
+
+    return $user;
+}
+
+function actingAsAdopter(?Adopter $adopter = null): Adopter
+{
+    $adopter ??= Adopter::factory()->create();
+    Sanctum::actingAs($adopter, ['adopter']);
+
+    return $adopter;
+}

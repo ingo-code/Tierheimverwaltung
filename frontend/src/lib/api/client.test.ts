@@ -34,6 +34,26 @@ describe("apiFetch", () => {
     expect(init.cache).toBe("no-store");
   });
 
+  it("sends the staff token from API_TOKEN as bearer", async () => {
+    vi.stubEnv("API_TOKEN", "1|geheim");
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: [] }));
+
+    await apiFetch("/api/animals");
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(new Headers(init.headers).get("Authorization")).toBe("Bearer 1|geheim");
+  });
+
+  it("sends no Authorization header without API_TOKEN", async () => {
+    vi.stubEnv("API_TOKEN", "");
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: [] }));
+
+    await apiFetch("/api/animals");
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(new Headers(init.headers).has("Authorization")).toBe(false);
+  });
+
   it("returns validation errors for 422 responses", async () => {
     fetchMock.mockResolvedValue(
       jsonResponse(422, { message: "invalid", errors: { name: ["The name field is required."] } }),

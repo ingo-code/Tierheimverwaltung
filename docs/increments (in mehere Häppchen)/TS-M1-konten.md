@@ -17,18 +17,18 @@ mit Pflicht-Profilfoto.
 - Vorgezogen aus Inkrement 10 (KONZEPT)
 
 ## Akzeptanzkriterien
-- [ ] Sanctum eingerichtet, Middleware-Alias `abilities`
-- [ ] Migration `adopters` (`name`, `email` unique, `password`, `photo_path`, `phone` NULL, `email_verified_at` NULL)
-- [ ] `POST /api/adopter/register` (multipart: `name, email, password, password_confirmation, photo`) → `201` + Token
-- [ ] `POST /api/adopter/login` → Token; falsche Daten → `422`; `POST /api/adopter/logout`
-- [ ] `POST /api/staff/login` / `logout` für `User` (Seeder: 1 Demo-Mitarbeiterin)
-- [ ] Middleware-Gruppen: Personal-Routen (`/api/animals*`, `/api/animal-cards`, `/api/areas`) nur für `User`,
+- [x] Sanctum eingerichtet, Middleware-Alias `abilities`
+- [x] Migration `adopters` (`name`, `email` unique, `password`, `photo_path`, `phone` NULL, `email_verified_at` NULL)
+- [x] `POST /api/adopter/register` (multipart: `name, email, password, password_confirmation, photo`) → `201` + Token
+- [x] `POST /api/adopter/login` → Token; falsche Daten → `422`; `POST /api/adopter/logout`
+- [x] `POST /api/staff/login` / `logout` für `User` (Seeder: 1 Demo-Mitarbeiterin)
+- [x] Middleware-Gruppen: Personal-Routen (`/api/animals*`, `/api/animal-cards`, `/api/areas`) nur für `User`,
       Matching-Routen nur für `Adopter`. Gegentest: ein Adopter-Token auf einer Personal-Route → `403`/`401`
-- [ ] `GET /api/media/adopters/{adopter}` (signiert) liefert das Profilfoto; ohne gültige Signatur → `403`
-- [ ] Bestehende Tests aus 03/S1–S5 laufen mit Personal-Token weiter grün
-- [ ] `GET /api/staff/me`, `GET /api/adopter/me`
-- [ ] `php artisan staff:token {email}` + Frontend schickt `API_TOKEN` als Bearer mit
-- [ ] Tests grün, Pint grün
+- [x] `GET /api/media/adopters/{adopter}` (signiert) liefert das Profilfoto; ohne gültige Signatur → `403`
+- [x] Bestehende Tests aus 03/S1–S5 laufen mit Personal-Token weiter grün
+- [x] `GET /api/staff/me`, `GET /api/adopter/me`
+- [x] `php artisan staff:token {email}` + Frontend schickt `API_TOKEN` als Bearer mit
+- [x] Tests grün, Pint grün
 
 ## Lernziel (Laravel)
 Sanctum-Tokens, mehrere Guards, Hashing, Middleware, Signed URLs, private Disks

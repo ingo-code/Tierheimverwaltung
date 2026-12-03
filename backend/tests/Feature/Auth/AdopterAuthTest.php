@@ -1,7 +1,46 @@
 <?php
 
-it('logs an adopter in and returns a token')->todo();
-it('rejects wrong adopter credentials with 422')->todo();
-it('returns the logged in adopter with a signed photo url')->todo();
-it('revokes the token on logout')->todo();
-it('throttles repeated login attempts')->todo();
+use App\Domain\Matching\Adopter;
+use Laravel\Sanctum\PersonalAccessToken;
+
+beforeEach(function () {
+    $this->adopter = Adopter::factory()->create(['email' => 'jana@example.test', 'password' => 'sicher12345']);
+});
+
+it('logs an adopter in and returns a token', function () {
+    $response = $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'sicher12345'])
+        ->assertOk()
+        ->assertJsonPath('data.adopter.id', $this->adopter->id);
+
+    expect(PersonalAccessToken::findToken($response->json('data.token'))->abilities)->toBe(['adopter']);
+});
+
+it('rejects wrong adopter credentials with 422', function () {
+    $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'falsch'])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['email' => 'Diese Zugangsdaten sind ungültig.']);
+});
+
+it('returns the logged in adopter with a signed photo url', function () {
+    actingAsAdopter($this->adopter);
+
+    $url = $this->getJson('/api/adopter/me')->assertOk()->json('data.photo_url');
+
+    expect($url)->toContain("/api/media/adopters/{$this->adopter->id}")->toContain('signature=');
+});
+
+it('revokes the token on logout', function () {
+    $token = $this->adopter->createToken('test', ['adopter'])->plainTextToken;
+
+    $this->withToken($token)->postJson('/api/adopter/logout')->assertNoContent();
+
+    expect(PersonalAccessToken::count())->toBe(0);
+});
+
+it('throttles repeated login attempts', function () {
+    foreach (range(1, 6) as $i) {
+        $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'falsch'])->assertUnprocessable();
+    }
+
+    $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'sicher12345'])->assertTooManyRequests();
+});

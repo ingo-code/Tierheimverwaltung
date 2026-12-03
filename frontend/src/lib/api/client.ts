@@ -2,6 +2,7 @@
  * Einziger Zugang zur Laravel-API – nur serverseitig verwenden
  * (Server Components, Server Actions). API_URL ist bewusst ohne
  * NEXT_PUBLIC_-Präfix und gelangt so nie in den Browser.
+ * API_TOKEN (Personal-Token aus `php artisan staff:token`) ebenso.
  */
 
 export type FieldErrors = Record<string, string[]>;
@@ -35,6 +36,10 @@ export async function apiFetch<T>(
   { method = "GET", body }: ApiRequest = {},
 ): Promise<ApiResult<T>> {
   const headers = new Headers({ Accept: "application/json" });
+  const token = process.env.API_TOKEN;
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
   if (body !== undefined) {
     headers.set("Content-Type", "application/json");
   }
