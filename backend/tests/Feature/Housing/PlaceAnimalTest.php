@@ -76,3 +76,5 @@ it('returns 404 for an unknown animal', function () {
     $this->postJson('/api/animals/999999/placements', ['enclosure_id' => $this->a1->id])
         ->assertNotFound();
 });
+
+it('rejects an animal whose species the area does not take')->todo();

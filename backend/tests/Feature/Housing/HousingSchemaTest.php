@@ -40,3 +40,5 @@ it('allows only one open placement per animal', function () {
     expect(fn () => Placement::factory()->state(['animal_id' => $animal->id])->create())
         ->toThrow(QueryException::class);
 });
+
+it('knows which species an area takes')->todo();
