@@ -14,4 +14,4 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 pest()->use(RefreshDatabase::class)
-    ->in('Feature/Animals');
+    ->in('Feature/Animals', 'Feature/Housing');
