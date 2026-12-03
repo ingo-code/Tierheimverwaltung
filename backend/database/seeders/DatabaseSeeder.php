@@ -22,6 +22,6 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(AnimalSeeder::class);
+        $this->call([HousingSeeder::class, AnimalSeeder::class]);
     }
 }

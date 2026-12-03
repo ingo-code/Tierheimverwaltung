@@ -10,12 +10,12 @@ Das ist die Grundlage für die Belegung (S2) und die Gehege-Zeile auf der Karte.
 - Noch keine Oberfläche, Pflege vorerst über Seeder (siehe Übersicht „fehlende Designs“)
 
 ## Akzeptanzkriterien
-- [ ] Migration `areas` (`id`, `name` unique) und `enclosures` (`id`, `area_id` FK, `code` unique, `capacity` int ≥ 1)
-- [ ] Models `Area` (`hasMany enclosures`) und `Enclosure` (`belongsTo area`) in `app/Domain/Housing/`
-- [ ] Value Object `EnclosureLabel` → „A3 · Hundeauslauf“ (Unit-Test)
-- [ ] `GET /api/areas` → Bereiche mit ihren Gehegen (API Resource, Eager Loading)
-- [ ] Factories + Seeder: 3 Bereiche (Hundeauslauf, Katzenhaus, Quarantäne), je 3–4 Gehege
-- [ ] `php artisan test` und `pint --test` grün
+- [x] Migration `areas` (`id`, `name` unique) und `enclosures` (`id`, `area_id` FK, `code` unique, `capacity` int ≥ 1)
+- [x] Models `Area` (`hasMany enclosures`) und `Enclosure` (`belongsTo area`) in `app/Domain/Housing/`
+- [x] Value Object `EnclosureLabel` → „A3 · Hundeauslauf“ (Unit-Test)
+- [x] `GET /api/areas` → Bereiche mit ihren Gehegen (API Resource, Eager Loading)
+- [x] Factories + Seeder: 3 Bereiche (Hundeauslauf, Katzenhaus, Quarantäne), je 3–4 Gehege
+- [x] `php artisan test` und `pint --test` grün
 
 ## Lernziel (Laravel)
 `belongsTo`/`hasMany`, Fremdschlüssel mit `constrained()`, Seeder, verschachtelte Resources

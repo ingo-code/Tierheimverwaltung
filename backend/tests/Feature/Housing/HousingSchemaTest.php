@@ -1,5 +1,31 @@
 <?php
 
-it('rejects duplicate enclosure codes')->todo();
-it('rejects enclosures without an existing area')->todo();
-it('rejects a capacity below 1')->todo();
+use App\Domain\Housing\Area;
+use App\Domain\Housing\Enclosure;
+use Illuminate\Database\QueryException;
+
+it('rejects duplicate enclosure codes', function () {
+    Enclosure::factory()->create(['code' => 'A3']);
+
+    expect(fn () => Enclosure::factory()->create(['code' => 'A3']))
+        ->toThrow(QueryException::class);
+});
+
+it('rejects enclosures without an existing area', function () {
+    expect(fn () => Enclosure::factory()->create(['area_id' => 999_999]))
+        ->toThrow(QueryException::class);
+});
+
+it('rejects a capacity below 1', function () {
+    expect(fn () => Enclosure::factory()->create(['capacity' => 0]))
+        ->toThrow(QueryException::class);
+});
+
+it('relates areas and enclosures in both directions', function () {
+    $area = Area::factory()->create(['name' => 'Katzenhaus']);
+    $enclosure = Enclosure::factory()->for($area)->create(['code' => 'B1']);
+
+    expect($area->enclosures->pluck('code')->all())->toBe(['B1'])
+        ->and($enclosure->area->name)->toBe('Katzenhaus')
+        ->and($enclosure->label()->full())->toBe('B1 · Katzenhaus');
+});
