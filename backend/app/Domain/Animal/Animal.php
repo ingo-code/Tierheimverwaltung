@@ -9,6 +9,7 @@ use App\Domain\Media\AnimalPhoto;
 use App\Domain\Shared\Species;
 use Carbon\CarbonImmutable;
 use Database\Factories\AnimalFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -53,6 +54,16 @@ class Animal extends Model
             'birth_date' => 'immutable_date',
             'birth_date_estimated' => 'boolean',
         ];
+    }
+
+    /**
+     * Alles, was eine Tierkarte braucht – EINE Stelle für Slider (S5) und Matching (M2).
+     *
+     * @param  Builder<Animal>  $query
+     */
+    public function scopeWithCardData(Builder $query): void
+    {
+        $query->with(['currentPlacement.enclosure.area', 'activeConditions', 'primaryPhoto']);
     }
 
     /** @return HasMany<Placement, $this> */

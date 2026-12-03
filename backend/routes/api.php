@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnimalCardController;
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalHealthConditionController;
 use App\Http\Controllers\AnimalPhotoController;
@@ -13,6 +14,9 @@ Route::get('/health', HealthController::class);
 Route::apiResource('animals', AnimalController::class)->only(['index', 'store']);
 
 Route::get('/areas', AreaController::class);
+
+// Interner Tierslider (Personal)
+Route::get('/animal-cards', AnimalCardController::class);
 
 Route::get('/animals/{animal}/placements', [AnimalPlacementController::class, 'index']);
 Route::post('/animals/{animal}/placements', [AnimalPlacementController::class, 'store']);

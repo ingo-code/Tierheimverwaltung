@@ -12,13 +12,13 @@ als **fertige Anzeigewerte** in einer einzigen, schnellen Abfrage.
 - Eager-Load-Liste **einmal** definiert (Scope `withCardData()`) und in M2 wiederverwendet
 
 ## Akzeptanzkriterien
-- [ ] Scope `Animal::withCardData()` = `with(['currentPlacement.enclosure.area', 'activeConditions', 'primaryPhoto'])`
-- [ ] Query `ListAnimalCards(filter, cursor)` in `app/Application/Slider/Queries/`
-- [ ] Filter `?species=dog|cat`, `?area={id}` (FormRequest validiert)
-- [ ] `AnimalCardResource`: `id, name, breed, species, photo_url|null, enclosure {code, area, label}|null, health {status, label, more_count}`
-- [ ] `meta.next_cursor`, `meta.prev_cursor`
-- [ ] **N+1-Test:** die Anzahl der DB-Abfragen bleibt bei 20 Tieren konstant (`DB::enableQueryLog` o. ä.)
-- [ ] Tests grün, Pint grün
+- [x] Scope `Animal::withCardData()` = `with(['currentPlacement.enclosure.area', 'activeConditions', 'primaryPhoto'])`
+- [x] Query `ListAnimalCards(filter, cursor)` in `app/Application/Slider/Queries/`
+- [x] Filter `?species=dog|cat`, `?area={id}` (FormRequest validiert)
+- [x] `AnimalCardResource`: `id, name, breed, species, photo_url|null, enclosure {code, area, label}|null, health {status, label, more_count}`
+- [x] `meta.next_cursor`, `meta.prev_cursor`
+- [x] **N+1-Test:** die Anzahl der DB-Abfragen bleibt bei 20 Tieren konstant (`DB::enableQueryLog` o. ä.)
+- [x] Tests grün, Pint grün
 
 ## Lernziel (Laravel)
 Eager Loading, verschachtelte Relationen, Query Scopes, `cursorPaginate`, Resource-Komposition
