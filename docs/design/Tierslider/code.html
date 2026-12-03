@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tier-Slider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background: #F4F4F1;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Edge navigation arrows */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+      background: #FFFFFF;
+      color: #18181B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .nav-arrow:hover {
+      background: #FAFAFA;
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11), 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-arrow:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .nav-arrow--left {
+      left: 18px;
+    }
+
+    .nav-arrow--right {
+      right: 18px;
+    }
+
+    .nav-arrow svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2.2;
+    }
+
+    /* Card stack container */
+    .card-deck {
+      position: relative;
+      width: 360px;
+      height: 500px;
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(24, 24, 27, 0.07);
+      box-shadow: 0 18px 40px -12px rgba(24, 24, 27, 0.14), 0 4px 12px rgba(24, 24, 27, 0.05);
+      display: flex;
+      flex-direction: column;
+      will-change: transform, opacity;
+      touch-action: none;
+    }
+
+    .card.is-top {
+      z-index: 20;
+      cursor: grab;
+    }
+
+    .card.is-top:active {
+      cursor: grabbing;
+    }
+
+    .card.is-next {
+      z-index: 10;
+      transform: scale(0.95) translateY(14px);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .card.is-back {
+      z-index: 5;
+      transform: scale(0.9) translateY(28px);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .card.is-hidden {
+      z-index: 1;
+      transform: scale(0.88) translateY(32px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card.animate {
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    /* Top animal image */
+    .card-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      background: #E7E5E4;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Bottom details */
+    .card-body {
+      flex: 1;
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .animal-name {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #18181B;
+      margin-bottom: 12px;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .meta-label {
+      color: #71717A;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .meta-value {
+      color: #27272A;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Health traffic-light status */
+    .health-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .health-box--healthy {
+      background: #ECFDF5;
+      color: #14532D;
+      border: 1px solid #BBF7D0;
+    }
+
+    .health-box--ailment {
+      background: #FEF2F2;
+      color: #7F1D1D;
+      border: 1px solid #FECACA;
+    }
+
+    .ampel {
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .ampel--green {
+      background: #22C55E;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+    }
+
+    .ampel--red {
+      background: #EF4444;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <button class="nav-arrow nav-arrow--left" id="prevBtn" type="button" aria-label="Vorheriges Tier">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="card-deck" id="cardDeck"></div>
+
+    <button class="nav-arrow nav-arrow--right" id="nextBtn" type="button" aria-label="Nächstes Tier">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script data-stitch-original-script="cfd4f6c9f97f8b42===../images/tier_balu.jpg|||fcac5dad7922e531===../images/tier_luna.jpg|||68ec1aa73d41c3f9===../images/tier_frieda.jpg|||01d69c57e688afeb===../images/tier_hoppel.jpg|||f38403cf9a15ceb9===../images/tier_bruno.jpg">
+    const animals = [
+      {
+        name: 'Balu',
+        breed: 'Golden-Retriever-Mischling',
+        enclosure: 'Gehege A3 · Hundeauslauf',
+        healthy: true,
+        statusText: 'Gesund',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDoAmnG5i_wrprRbuohu5WMP3Jw2lyVDDJIqwGJ1Ms8jT1Rs87dPgEAyA48KbZoxOKfs6Li8BJJM9BlcBdgeKbgNBXretIhgACkCI719IH6hXFKP27NGfUOjx7tYUgS5FZTlD3_XQXEnAgsT-9GglcHA94U0SeIL5NUXpZA37OCdM2mMu6q339ctcqxZnhAylx1K3A_396tkOj7aAx9bjnYRyamwEtTtLgRu9Cqn-A_NRI'
+      },
+      {
+        name: 'Luna',
+        breed: 'Europäisch Kurzhaar',
+        enclosure: 'Gehege B1 · Katzenhaus',
+        healthy: false,
+        statusText: 'Chronischer Katzenschnupfen',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAtC5X9aOR26x6hQ3i8NNYRTko6zac2_kfU2JqbWEQznv3YTEM425mxHPux0qRWbYH_au4e-ELQSOkvAWycm4GS_L8cqHqizftYUwi4vtYMygghQqooh-I4mHgTNv8DQpPe3yyn1lERMtTeH8CE06NMHklbrIv5PtKLOyTF8E4VlIdWBhjSfzqSW9X2s9_Ld9HjlclemSlxgqAnDfRZB1Mo3q-82gXlJ4vGBZQBpVO6Ltoy'
+      },
+      {
+        name: 'Frieda',
+        breed: 'Afrikanische Zwergziege',
+        enclosure: 'Gehege C2 · Streichelwiese',
+        healthy: true,
+        statusText: 'Gesund',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDOMkFI2zW-EyuCzuPTeN7DRMvequi06i1NLwZkCuEK250muDj7KGHx400vKKFAAaq6FWWXDa-Tety-0Eye5zE7yHYfn_xnMbLyrDOFzddACAh6H-GM_5v6Zbl_pMBBS-MQtjFfHflGMCjevBz2MYb5F1mP7COpsBCDnJ02D4-i123FbNBLY7b14RaL876v31xRTIkQ53ala-uQaF7cUqzu0Hs3GS2CiPUYKwtWBtnrQlTTeA'
+      },
+      {
+        name: 'Hoppel',
+        breed: 'Zwergwidder',
+        enclosure: 'Gehege D4 · Kleintiergarten',
+        healthy: false,
+        statusText: 'Zahnfehlstellung (Kontrolle)',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrB59gF5WNh7xMKC1hcBWgLxNxAXEw0AizoCDgfNyrQXyu3wremj4yd0ehdcFy64InsBcvQTVm7uvw_c4P25mxcDdIKkFEZ9vhLRWYwglHa151sAjQWXgRodJJ5KGk79XwInp6IYazSv9RTBMkbBh_cnArvQYYdmQmAv2PWHbm5SpN_ETM_VWtW91ufYpALAkk_ZViaQZnhT2Z0dp2KXlKVAVSIWonozVFxN0i7WR1NRs7Y7hA'
+      },
+      {
+        name: 'Bruno',
+        breed: 'Zwergesel',
+        enclosure: 'Gehege E1 · Huftierkoppel',
+        healthy: true,
+        statusText: 'Gesund',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBP0j4aQuy6DPzTsJrTsK8wTyHok_4hLT29KjRkQZQrBGyTpnDLCfurBiDbinHt3M5ikJCip1J8OKV8qL0UwR4fHJPIP5o69Z-SYb750DeKhJ_Td9x0KG9-X4aZqPYZGbdmcLY0cahjfjd0Gc9QQ2r_EHYEZA9FczwDFj-R8zlv7mk74hzP9FEjq_2cG2_jDwXu4_iV2i-vKWpLqku89Jhi012hxkh-SzqvDrg-OJyFOK8DyQ'
+      }
+    ];
+
+    const deck = document.getElementById('cardDeck');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    function createCardElement(animal) {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const healthClass = animal.healthy ? 'health-box--healthy' : 'health-box--ailment';
+      const ampelClass = animal.healthy ? 'ampel--green' : 'ampel--red';
+
+      card.innerHTML = `
+        <div class="card-image-wrap">
+          <img class="card-image" src="${animal.image}" alt="${animal.name}" draggable="false" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h2 class="animal-name">${animal.name}</h2>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span class="meta-label">Rasse</span>
+                <span class="meta-value">${animal.breed}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Gehege</span>
+                <span class="meta-value">${animal.enclosure}</span>
+              </div>
+            </div>
+          </div>
+          <div class="health-box ${healthClass}">
+            <span class="ampel ${ampelClass}" aria-hidden="true"></span>
+            <span>${animal.statusText}</span>
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderDeck() {
+      deck.innerHTML = '';
+      const total = animals.length;
+
+      // Render back-to-front so stacking order is natural
+      for (let offset = 2; offset >= 0; offset--) {
+        const idx = (currentIndex + offset) % total;
+        const card = createCardElement(animals[idx]);
+        card.classList.add('animate');
+
+        if (offset === 0) {
+          card.classList.add('is-top');
+          attachDrag(card);
+        } else if (offset === 1) {
+          card.classList.add('is-next');
+        } else {
+          card.classList.add('is-back');
+        }
+
+        deck.appendChild(card);
+      }
+    }
+
+    function slideOut(direction) {
+      if (isAnimating) return;
+      const topCard = deck.querySelector('.card.is-top');
+      if (!topCard) return;
+
+      isAnimating = true;
+      const flyX = direction === 'right' ? 460 : -460;
+      const rot = direction === 'right' ? 18 : -18;
+
+      topCard.classList.add('animate');
+      topCard.style.transform = `translate3d(${flyX}px, 24px, 0) rotate(${rot}deg)`;
+      topCard.style.opacity = '0';
+
+      const nextCard = deck.querySelector('.card.is-next');
+      if (nextCard) {
+        nextCard.style.transform = 'scale(1) translateY(0)';
+        nextCard.style.opacity = '1';
+      }
+
+      setTimeout(() => {
+        if (direction === 'right') {
+          currentIndex = (currentIndex + 1) % animals.length;
+        } else {
+          currentIndex = (currentIndex - 1 + animals.length) % animals.length;
+        }
+        renderDeck();
+        isAnimating = false;
+      }, 280);
+    }
+
+    function attachDrag(card) {
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let dragging = false;
+
+      card.addEventListener('pointerdown', (e) => {
+        if (isAnimating) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        currentX = 0;
+        currentY = 0;
+        card.classList.remove('animate');
+        card.setPointerCapture(e.pointerId);
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        currentY = (e.clientY - startY) * 0.25;
+        const rotate = currentX * 0.055;
+        card.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) rotate(${rotate}deg)`;
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+
+        const threshold = 95;
+        if (currentX > threshold) {
+          slideOut('right');
+        } else if (currentX < -threshold) {
+          slideOut('left');
+        } else {
+          card.classList.add('animate');
+          card.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+        }
+      };
+
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
+    }
+
+    prevBtn.addEventListener('click', () => slideOut('left'));
+    nextBtn.addEventListener('click', () => slideOut('right'));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') slideOut('left');
+      if (e.key === 'ArrowRight') slideOut('right');
+    });
+
+    renderDeck();
+  </script>
+
+
+</body></html>

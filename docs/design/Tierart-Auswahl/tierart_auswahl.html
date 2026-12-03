@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tierart wählen — Tierheim &amp; Gehege</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #F4F4F1;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 48px 24px;
+    }
+
+    .intro { text-align: center; max-width: 420px; }
+
+    .intro h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .intro p {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #71717A;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    /* Big species button = card language from code.html */
+    .choice {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(24, 24, 27, 0.07);
+      box-shadow: 0 18px 40px -12px rgba(24, 24, 27, 0.14), 0 4px 12px rgba(24, 24, 27, 0.05);
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+
+    .choice:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 24px 48px -12px rgba(24, 24, 27, 0.18), 0 6px 16px rgba(24, 24, 27, 0.06);
+    }
+
+    .choice:active { transform: scale(0.98); }
+
+    .choice:focus-visible {
+      outline: 3px solid #104337;
+      outline-offset: 3px;
+    }
+
+    .choice-image-wrap {
+      width: 100%;
+      height: 180px;
+      background: #E7E5E4;
+      overflow: hidden;
+    }
+
+    .choice-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .choice-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+    }
+
+    .choice-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .choice-count {
+      font-size: 14px;
+      font-weight: 500;
+      color: #71717A;
+      margin-top: 2px;
+    }
+
+    /* Same round arrow as .nav-arrow in code.html */
+    .choice-arrow {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .choice-arrow svg { width: 20px; height: 20px; stroke-width: 2.2; }
+
+    /* Desktop: side by side, taller images */
+    @media (min-width: 768px) {
+      .intro h1 { font-size: 40px; }
+      .choices { flex-direction: row; max-width: 744px; gap: 24px; }
+      .choice-image-wrap { height: 270px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .choice { transition: none; }
+      .choice:hover, .choice:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>Wen möchtest du kennenlernen?</h1>
+      <p>Wähle eine Tierart. Du kannst sie jederzeit wechseln.</p>
+    </header>
+
+    <nav class="choices" aria-label="Tierart wählen">
+      <!-- COMPONENT: species-choice (dog) -->
+      <a class="choice" href="#/matching/dog" aria-label="Hunde ansehen">
+        <div class="choice-image-wrap">
+          <img class="choice-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDoAmnG5i_wrprRbuohu5WMP3Jw2lyVDDJIqwGJ1Ms8jT1Rs87dPgEAyA48KbZoxOKfs6Li8BJJM9BlcBdgeKbgNBXretIhgACkCI719IH6hXFKP27NGfUOjx7tYUgS5FZTlD3_XQXEnAgsT-9GglcHA94U0SeIL5NUXpZA37OCdM2mMu6q339ctcqxZnhAylx1K3A_396tkOj7aAx9bjnYRyamwEtTtLgRu9Cqn-A_NRI" alt="" draggable="false">
+        </div>
+        <div class="choice-body">
+          <div>
+            <div class="choice-title">Hunde</div>
+            <div class="choice-count">12 warten auf dich</div>
+          </div>
+          <span class="choice-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- COMPONENT: species-choice (cat) -->
+      <a class="choice" href="#/matching/cat" aria-label="Katzen ansehen">
+        <div class="choice-image-wrap">
+          <img class="choice-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAtC5X9aOR26x6hQ3i8NNYRTko6zac2_kfU2JqbWEQznv3YTEM425mxHPux0qRWbYH_au4e-ELQSOkvAWycm4GS_L8cqHqizftYUwi4vtYMygghQqooh-I4mHgTNv8DQpPe3yyn1lERMtTeH8CE06NMHklbrIv5PtKLOyTF8E4VlIdWBhjSfzqSW9X2s9_Ld9HjlclemSlxgqAnDfRZB1Mo3q-82gXlJ4vGBZQBpVO6Ltoy" alt="" draggable="false">
+        </div>
+        <div class="choice-body">
+          <div>
+            <div class="choice-title">Katzen</div>
+            <div class="choice-count">8 warten auf dich</div>
+          </div>
+          <span class="choice-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+        </div>
+      </a>
+    </nav>
+  </main>
+</body></html>

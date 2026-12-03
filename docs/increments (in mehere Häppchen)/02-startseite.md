@@ -29,10 +29,10 @@ Die Startseite „Tierheim Waldblick“ nach `docs/design/startpage/screen.png` 
 - [x] T4 Seite `/` zusammensetzen, Name oben links; visueller Abgleich mit `screen.png`
 
 ## 02c Unterseiten + Top-Navigation
-- [ ] T1 `TopNav` (Glas-Leiste oben, Handy unten, Name → `/`, aktiver Eintrag als forest-Pill via `usePathname`) + Test
-- [ ] T2 `ComingSoon` + Test
-- [ ] T3 `/animals`, `/boxes`, `/humans` als Platzhalter mit TopNav (gemeinsames Layout `(sections)/layout.tsx`)
-- [ ] T4 `npm test`, `npm run lint`, `npm run build` grün
+- [x] T1 `TopNav` (Glas-Leiste oben, Handy unten, Name → `/`, aktiver Eintrag als forest-Pill via `usePathname`) + Test
+- [x] T2 `ComingSoon` + Test
+- [x] T3 `/animals`, `/boxes`, `/humans` als Platzhalter mit TopNav (gemeinsames Layout `(sections)/layout.tsx`)
+- [x] T4 `npm test`, `npm run lint`, `npm run build` grün
 
 ## Lernziel
 Next.js App Router (Layouts, Route Groups, Routen als Ordner), `next/link`, `next/image`, `next/font`,

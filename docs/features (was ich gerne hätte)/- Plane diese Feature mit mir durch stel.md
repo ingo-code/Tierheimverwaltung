@@ -1,2 +1,0 @@
-- Plane jedes Feature mit mir durch stelle bei unkarheiten und Ziel gerichtet Fragen
--Speichere das Ergebnis was ich haben wollte zum Schluss ab das damit weiter entwickelt werden kann.

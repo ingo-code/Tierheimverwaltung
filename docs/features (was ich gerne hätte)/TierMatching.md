@@ -1,0 +1,2 @@
+Gestalte eine Tier Matching APP ++F++ ist Tierslider. Diese soll genau so aufbebaut und dargestellt sein wie die code.html
+links und rechts soll jweils noch ein Pfeils zum hin und her swipen sein um zwischen den verschenen Tieren zu wechseln. Schreibe ein Desktop und eine Handy Optimierte Version

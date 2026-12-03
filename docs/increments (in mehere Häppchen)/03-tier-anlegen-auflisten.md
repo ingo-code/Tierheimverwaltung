@@ -1,10 +1,11 @@
-# Inkrement 03: Hund anlegen & auflisten
+# Inkrement 03: Tier (Hund/Katze) anlegen & auflisten
 
 Geteilt in **03a Backend** und **03b Frontend**, mit Freigabe-Stopp dazwischen.
 
 ## Entscheidungen (Planung 2026-11-29)
 - Code & API auf **Englisch** (Model `Animal`, `/api/animals`), Oberflächentexte deutsch
-- Tierart: Feld `species`, vorerst nur `dog`
+- ~~Tierart: Feld `species`, vorerst nur `dog`~~
+- **2026-12-03 (Tierslider F9): `species` = `dog` | `cat`, Pflichtfeld** (siehe `docs/architektur/Tierslider/ARCHITEKTUR.md`)
 - Felder: `name`* , `breed`* (Freitext), `sex`* (`male` | `female` | `unknown`), `color` (Freitext),
   `birth_date` (optional) + `birth_date_estimated` (ja/nein) — * = Pflicht
 - Altersanzeige rechnet das Backend aus (`age_label`, z. B. „ca. 3 Jahre“, „5 Monate“)
@@ -13,23 +14,23 @@ Geteilt in **03a Backend** und **03b Frontend**, mit Freigabe-Stopp dazwischen.
 - Frontend spricht serverseitig mit Laravel (Server Actions + zentraler API-Client), kein CORS
 - Formular auf eigener Seite `/animals/new`; `/animals` zeigt vorerst eine schlichte Liste
   (wird später durch den Tier-Slider ersetzt)
-- 10 Demo-Hunde per Seeder
+- 10 Demo-Tiere per Seeder (6 Hunde, 4 Katzen)
 
 ## 03a Backend – Akzeptanzkriterien
-- [ ] Migration `animals` mit allen Feldern, Enums `Species`, `Sex`
-- [ ] `POST /api/animals` legt einen Hund an → `201` + JSON des Hundes
+- [ ] Migration `animals` mit allen Feldern, Enums `Species` (`dog`|`cat`), `Sex`
+- [ ] `POST /api/animals` legt ein Tier an → `201` + JSON des Tieres
 - [ ] Validierung (FormRequest): Pflichtfelder, `sex` nur erlaubte Werte, `birth_date` nicht in der Zukunft,
       Texte max. 100 Zeichen → bei Fehlern `422` mit Fehlern pro Feld
-- [ ] `species` optional, Standard `dog`
+- [ ] `species` Pflicht, nur `dog` oder `cat`
 - [ ] `GET /api/animals` → neueste zuerst, 20 pro Seite, mit `meta`/`links` zur Pagination
 - [ ] JSON-Form über API Resource, inkl. `age_label`
 - [ ] Logik in Action `CreateAnimal`, Controller dünn; Altersberechnung als Value Object `Age` (Unit-Tests)
-- [ ] Factory + Seeder mit 10 Demo-Hunden
+- [ ] Factory (mit States `dog()`/`cat()`) + Seeder mit 6 Hunden und 4 Katzen
 - [ ] `php artisan test` und `pint --test` grün
 
 ## 03b Frontend – Akzeptanzkriterien
 - [ ] Zentraler API-Client `src/lib/api` (Basis-URL aus Umgebungsvariable)
-- [ ] `/animals`: Liste (Name, Rasse, Geschlecht, Alter), Button „Hund anlegen“, Pagination
+- [ ] `/animals`: Liste (Name, Tierart, Rasse, Geschlecht, Alter), Button „Tier anlegen“, Pagination
 - [ ] `/animals/new`: Formular, Fehler aus Laravel pro Feld anzeigen, nach Erfolg zurück zur Liste
 - [ ] Komponenten-Tests, `npm test`/`lint`/`build` grün
 
