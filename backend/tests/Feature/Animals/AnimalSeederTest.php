@@ -1,7 +1,7 @@
 <?php
 
 use App\Domain\Animal\Animal;
-use App\Domain\Animal\Species;
+use App\Domain\Shared\Species;
 use Database\Seeders\AnimalSeeder;
 
 it('seeds 6 dogs and 4 cats', function () {

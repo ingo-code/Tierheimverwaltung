@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Animal;
+namespace App\Domain\Shared;
 
 enum Species: string
 {
@@ -12,6 +12,14 @@ enum Species: string
         return match ($this) {
             self::Dog => 'Hund',
             self::Cat => 'Katze',
+        };
+    }
+
+    public function pluralLabel(): string
+    {
+        return match ($this) {
+            self::Dog => 'Hunde',
+            self::Cat => 'Katzen',
         };
     }
 }

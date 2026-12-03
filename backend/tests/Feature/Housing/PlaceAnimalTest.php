@@ -4,14 +4,15 @@ use App\Domain\Animal\Animal;
 use App\Domain\Housing\Area;
 use App\Domain\Housing\Enclosure;
 use App\Domain\Housing\Placement;
+use App\Domain\Shared\Species;
 use Illuminate\Support\Carbon;
 
 beforeEach(function () {
     Carbon::setTestNow('2026-12-03 10:00:00');
-    $area = Area::factory()->create(['name' => 'Hundeauslauf']);
+    $area = Area::factory()->create(['name' => 'Hundeauslauf', 'allowed_species' => [Species::Dog]]);
     $this->a1 = Enclosure::factory()->for($area)->create(['code' => 'A1', 'capacity' => 2]);
     $this->a4 = Enclosure::factory()->for($area)->create(['code' => 'A4', 'capacity' => 1]);
-    $this->animal = Animal::factory()->create();
+    $this->animal = Animal::factory()->dog()->create();
 });
 
 function placeAnimal(Animal $animal, array $payload)
@@ -77,4 +78,12 @@ it('returns 404 for an unknown animal', function () {
         ->assertNotFound();
 });
 
-it('rejects an animal whose species the area does not take')->todo();
+it('rejects an animal whose species the area does not take', function () {
+    $cat = Animal::factory()->cat()->create();
+
+    placeAnimal($cat, ['enclosure_id' => $this->a1->id])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['enclosure_id' => 'Im Bereich Hundeauslauf sind nur Hunde erlaubt.']);
+
+    expect($cat->fresh()->currentPlacement)->toBeNull();
+});

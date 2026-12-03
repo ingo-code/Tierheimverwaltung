@@ -4,7 +4,7 @@ namespace Database\Factories;
 
 use App\Domain\Animal\Animal;
 use App\Domain\Animal\Sex;
-use App\Domain\Animal\Species;
+use App\Domain\Shared\Species;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<Animal> */

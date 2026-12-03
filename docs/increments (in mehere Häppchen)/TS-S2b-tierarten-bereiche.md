@@ -12,12 +12,12 @@ Eine Katze im Hundeauslauf wird abgelehnt.
 - `PlacementSeeder` wählt Gehege anhand von `allowed_species` statt fest verdrahteter Bereichsnamen
 
 ## Akzeptanzkriterien
-- [ ] `Species` in `App\Domain\Shared`, alle Verwendungen angepasst, Suite grün
-- [ ] Migration `allowed_species` (Standard `["dog","cat"]`), `Area::allows(Species)`
-- [ ] `PlaceAnimal` lehnt unerlaubte Tierart ab → 422 „Im Bereich Hundeauslauf sind nur Hunde erlaubt.“
-- [ ] `GET /api/areas` liefert `allowed_species`
-- [ ] Seeder: Hundeauslauf `dog`, Katzenhaus `cat`, Quarantäne `dog`+`cat`
-- [ ] Tests grün, Pint grün
+- [x] `Species` in `App\Domain\Shared`, alle Verwendungen angepasst, Suite grün
+- [x] Migration `allowed_species` (Standard `["dog","cat"]`), `Area::allows(Species)`
+- [x] `PlaceAnimal` lehnt unerlaubte Tierart ab → 422 „Im Bereich Hundeauslauf sind nur Hunde erlaubt.“
+- [x] `GET /api/areas` liefert `allowed_species`
+- [x] Seeder: Hundeauslauf `dog`, Katzenhaus `cat`, Quarantäne `dog`+`cat`
+- [x] Tests grün, Pint grün
 
 ## Lernziel (Laravel)
 JSON-Spalten, `AsEnumCollection`, `whereJsonContains`, Refactoring mit grüner Testsuite

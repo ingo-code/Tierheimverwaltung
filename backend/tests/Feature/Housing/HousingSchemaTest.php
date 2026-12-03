@@ -4,6 +4,7 @@ use App\Domain\Animal\Animal;
 use App\Domain\Housing\Area;
 use App\Domain\Housing\Enclosure;
 use App\Domain\Housing\Placement;
+use App\Domain\Shared\Species;
 use Illuminate\Database\QueryException;
 
 it('rejects duplicate enclosure codes', function () {
@@ -41,4 +42,12 @@ it('allows only one open placement per animal', function () {
         ->toThrow(QueryException::class);
 });
 
-it('knows which species an area takes')->todo();
+it('knows which species an area takes', function () {
+    $quarantine = Area::factory()->create(['allowed_species' => [Species::Dog, Species::Cat]]);
+    $dogsOnly = Area::factory()->create(['allowed_species' => [Species::Dog]]);
+
+    expect($quarantine->fresh()->allows(Species::Cat))->toBeTrue()
+        ->and($dogsOnly->fresh()->allows(Species::Dog))->toBeTrue()
+        ->and($dogsOnly->fresh()->allows(Species::Cat))->toBeFalse()
+        ->and($dogsOnly->fresh()->allowed_species->first())->toBe(Species::Dog);
+});

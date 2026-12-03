@@ -15,6 +15,7 @@ final class AreaResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'allowed_species' => $this->allowed_species->map->value->values(),
             'enclosures' => EnclosureResource::collection($this->whenLoaded('enclosures')),
         ];
     }

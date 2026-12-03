@@ -10,6 +10,8 @@ it('seeds three areas with three to four enclosures each', function () {
 
     expect($areas->pluck('name')->all())->toBe(['Hundeauslauf', 'Katzenhaus', 'Quarantäne']);
     $areas->each(fn (Area $area) => expect($area->enclosures->count())->toBeBetween(3, 4));
+    expect($areas->map(fn (Area $area) => $area->allowed_species->map->value->all())->all())
+        ->toBe([['dog'], ['cat'], ['dog', 'cat']]);
 });
 
 it('can run twice without duplicates', function () {

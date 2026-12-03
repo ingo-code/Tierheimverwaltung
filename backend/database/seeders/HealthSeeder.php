@@ -4,8 +4,8 @@ namespace Database\Seeders;
 
 use App\Application\Health\Actions\RecordHealthCondition;
 use App\Domain\Animal\Animal;
-use App\Domain\Animal\Species;
 use App\Domain\Health\HealthCondition;
+use App\Domain\Shared\Species;
 use Illuminate\Database\Seeder;
 
 /** Demo-Gesundheitsdaten: einige Tiere mit Leiden, die meisten gesund. Mehrfach ausführbar. */

@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Domain\Animal\Sex;
-use App\Domain\Animal\Species;
+use App\Domain\Shared\Species;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 

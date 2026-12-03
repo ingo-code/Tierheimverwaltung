@@ -1,9 +1,9 @@
 <?php
 
 use App\Domain\Animal\Animal;
-use App\Domain\Animal\Species;
 use App\Domain\Housing\Enclosure;
 use App\Domain\Housing\Placement;
+use App\Domain\Shared\Species;
 use Database\Seeders\AnimalSeeder;
 use Database\Seeders\HousingSeeder;
 use Database\Seeders\PlacementSeeder;

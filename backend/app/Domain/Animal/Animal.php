@@ -6,6 +6,7 @@ use App\Domain\Health\HealthCondition;
 use App\Domain\Health\HealthSummary;
 use App\Domain\Housing\Placement;
 use App\Domain\Media\AnimalPhoto;
+use App\Domain\Shared\Species;
 use Carbon\CarbonImmutable;
 use Database\Factories\AnimalFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

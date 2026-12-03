@@ -9,6 +9,7 @@ Nach jedem Inkrement: Freigabe-Stopp (CLAUDE.md 2.5).
 |---|---|---|
 | `TS-S1-bereiche-gehege.md` | Bereiche + Gehege (Stammdaten) | 03 |
 | `TS-S2-gehege-zuweisen.md` | Tier einem Gehege zuweisen, mit Historie | S1 |
+| `TS-S2b-tierarten-bereiche.md` | Bereiche nehmen nur bestimmte Tierarten auf (Nachtrag) | S2 |
 | `TS-S3-gesundheit.md` | Gesundheitszustände + `HealthSummary` | 03 |
 | `TS-S4-fotos.md` | Fotos hochladen + WebP-Komprimierung | 03 |
 | `TS-S5-karten-api-intern.md` | `GET /api/animal-cards` | S2, S3, S4 |

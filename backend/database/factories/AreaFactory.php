@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Domain\Housing\Area;
+use App\Domain\Shared\Species;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<Area> */
@@ -15,6 +16,7 @@ class AreaFactory extends Factory
     {
         return [
             'name' => fake()->unique()->randomElement(['Hundeauslauf', 'Katzenhaus', 'Quarantäne', 'Kleintierhaus', 'Außengehege']),
+            'allowed_species' => [Species::Dog, Species::Cat],
         ];
     }
 }

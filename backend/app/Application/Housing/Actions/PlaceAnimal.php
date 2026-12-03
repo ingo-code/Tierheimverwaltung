@@ -18,6 +18,10 @@ final class PlaceAnimal
             // Zeilensperre: zwei gleichzeitige Anfragen können das Gehege nicht überbelegen
             $enclosure = Enclosure::query()->lockForUpdate()->findOrFail($enclosureId);
 
+            if (! $enclosure->area->allows($animal->species)) {
+                throw PlacementRejected::speciesNotAllowed($enclosure->area);
+            }
+
             $current = $animal->currentPlacement()->first();
 
             if ($current?->enclosure_id === $enclosure->id) {

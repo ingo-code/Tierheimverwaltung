@@ -11,6 +11,11 @@ final class PlacementRejected extends DomainRuleViolation
         return new self("Gehege {$enclosure->code} ist voll ({$occupied}/{$enclosure->capacity}).");
     }
 
+    public static function speciesNotAllowed(Area $area): self
+    {
+        return new self("Im Bereich {$area->name} sind nur {$area->allowedSpeciesLabel()} erlaubt.");
+    }
+
     public static function alreadyThere(Enclosure $enclosure): self
     {
         return new self("Das Tier ist bereits in Gehege {$enclosure->code}.");

@@ -17,6 +17,7 @@ it('lists areas with their enclosures', function () {
         ->assertJsonPath('data.0.name', 'Hundeauslauf')
         ->assertJsonPath('data.0.enclosures.0.code', 'A1')
         ->assertJsonPath('data.0.enclosures.1.code', 'A2')
+        ->assertJsonPath('data.0.allowed_species', ['dog', 'cat'])
         ->assertJsonPath('data.1.name', 'Katzenhaus')
         ->assertJsonCount(1, 'data.1.enclosures');
 });
