@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Domain\Animal\Sex;
+use App\Domain\Animal\Species;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+final class StoreAnimalRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true; // Login kommt mit TS-M1
+    }
+
+    /** @return array<string, mixed> */
+    public function rules(): array
+    {
+        return [
+            'species' => ['required', Rule::enum(Species::class)],
+            'name' => ['required', 'string', 'max:100'],
+            'breed' => ['required', 'string', 'max:100'],
+            'sex' => ['required', Rule::enum(Sex::class)],
+            'color' => ['nullable', 'string', 'max:100'],
+            'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
+            'birth_date_estimated' => ['sometimes', 'boolean'],
+        ];
+    }
+}

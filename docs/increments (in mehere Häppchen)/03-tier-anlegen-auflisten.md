@@ -17,16 +17,16 @@ Geteilt in **03a Backend** und **03b Frontend**, mit Freigabe-Stopp dazwischen.
 - 10 Demo-Tiere per Seeder (6 Hunde, 4 Katzen)
 
 ## 03a Backend – Akzeptanzkriterien
-- [ ] Migration `animals` mit allen Feldern, Enums `Species` (`dog`|`cat`), `Sex`
-- [ ] `POST /api/animals` legt ein Tier an → `201` + JSON des Tieres
-- [ ] Validierung (FormRequest): Pflichtfelder, `sex` nur erlaubte Werte, `birth_date` nicht in der Zukunft,
+- [x] Migration `animals` mit allen Feldern, Enums `Species` (`dog`|`cat`), `Sex`
+- [x] `POST /api/animals` legt ein Tier an → `201` + JSON des Tieres
+- [x] Validierung (FormRequest): Pflichtfelder, `sex` nur erlaubte Werte, `birth_date` nicht in der Zukunft,
       Texte max. 100 Zeichen → bei Fehlern `422` mit Fehlern pro Feld
-- [ ] `species` Pflicht, nur `dog` oder `cat`
-- [ ] `GET /api/animals` → neueste zuerst, 20 pro Seite, mit `meta`/`links` zur Pagination
-- [ ] JSON-Form über API Resource, inkl. `age_label`
-- [ ] Logik in Action `CreateAnimal`, Controller dünn; Altersberechnung als Value Object `Age` (Unit-Tests)
-- [ ] Factory (mit States `dog()`/`cat()`) + Seeder mit 6 Hunden und 4 Katzen
-- [ ] `php artisan test` und `pint --test` grün
+- [x] `species` Pflicht, nur `dog` oder `cat`
+- [x] `GET /api/animals` → neueste zuerst, 20 pro Seite, mit `meta`/`links` zur Pagination
+- [x] JSON-Form über API Resource, inkl. `age_label`
+- [x] Logik in Action `CreateAnimal`, Controller dünn; Altersberechnung als Value Object `Age` (Unit-Tests)
+- [x] Factory (mit States `dog()`/`cat()`) + Seeder mit 6 Hunden und 4 Katzen
+- [x] `php artisan test` und `pint --test` grün
 
 ## 03b Frontend – Akzeptanzkriterien
 - [ ] Zentraler API-Client `src/lib/api` (Basis-URL aus Umgebungsvariable)
