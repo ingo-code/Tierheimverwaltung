@@ -17,12 +17,17 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 pest()->use(RefreshDatabase::class)
-    ->in('Feature/Animals', 'Feature/Housing', 'Feature/Health', 'Feature/Media', 'Feature/Slider', 'Feature/Auth');
+    ->in('Feature/Animals', 'Feature/Housing', 'Feature/Health', 'Feature/Media', 'Feature/Slider', 'Feature/Auth', 'Feature/Matching');
 
 // Personal-Bereiche: jeder Test läuft mit einem Personal-Token (Ability „staff“).
 // Zugriffsschutz selbst wird in Feature/Auth getestet.
 pest()->beforeEach(fn () => actingAsStaff())
     ->in('Feature/Animals', 'Feature/Housing', 'Feature/Health', 'Feature/Media', 'Feature/Slider');
+
+// Matching-Bereiche: jeder Test läuft als angemeldete Interessentin (Ability „adopter“).
+pest()->beforeEach(function () {
+    $this->adopter = actingAsAdopter();
+})->in('Feature/Matching');
 
 function actingAsStaff(?User $user = null): User
 {
