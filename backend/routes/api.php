@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalHealthConditionController;
+use App\Http\Controllers\AnimalPhotoController;
 use App\Http\Controllers\AnimalPlacementController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\HealthController;
@@ -19,4 +20,8 @@ Route::post('/animals/{animal}/placements', [AnimalPlacementController::class, '
 Route::scopeBindings()->group(function () {
     Route::post('/animals/{animal}/health-conditions', [AnimalHealthConditionController::class, 'store']);
     Route::patch('/animals/{animal}/health-conditions/{healthCondition}/resolve', [AnimalHealthConditionController::class, 'resolve']);
+
+    Route::post('/animals/{animal}/photos', [AnimalPhotoController::class, 'store']);
+    Route::patch('/animals/{animal}/photos/{photo}/primary', [AnimalPhotoController::class, 'primary']);
+    Route::delete('/animals/{animal}/photos/{photo}', [AnimalPhotoController::class, 'destroy']);
 });

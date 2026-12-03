@@ -5,6 +5,7 @@ namespace App\Domain\Animal;
 use App\Domain\Health\HealthCondition;
 use App\Domain\Health\HealthSummary;
 use App\Domain\Housing\Placement;
+use App\Domain\Media\AnimalPhoto;
 use Carbon\CarbonImmutable;
 use Database\Factories\AnimalFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property CarbonImmutable|null $birth_date
  * @property bool $birth_date_estimated
  * @property-read Placement|null $currentPlacement
+ * @property-read AnimalPhoto|null $primaryPhoto
  */
 class Animal extends Model
 {
@@ -87,6 +89,18 @@ class Animal extends Model
         return HealthSummary::fromConditions(
             $this->activeConditions->map(fn (HealthCondition $condition) => $condition->toCondition()),
         );
+    }
+
+    /** @return HasMany<AnimalPhoto, $this> */
+    public function photos(): HasMany
+    {
+        return $this->hasMany(AnimalPhoto::class)->orderBy('sort_order');
+    }
+
+    /** @return HasOne<AnimalPhoto, $this> */
+    public function primaryPhoto(): HasOne
+    {
+        return $this->hasOne(AnimalPhoto::class)->where('is_primary', true);
     }
 
     public function age(?CarbonImmutable $today = null): ?Age
