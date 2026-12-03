@@ -1,8 +1,10 @@
 <?php
 
+use App\Domain\Shared\DomainRuleViolation;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Validation\ValidationException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,5 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Verletzte Geschäftsregeln sehen für das Frontend aus wie Validierungsfehler (422, Fehler pro Feld)
+        $exceptions->map(
+            DomainRuleViolation::class,
+            fn (DomainRuleViolation $e) => ValidationException::withMessages([$e->field() => $e->getMessage()]),
+        );
     })->create();

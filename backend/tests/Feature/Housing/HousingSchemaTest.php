@@ -1,7 +1,9 @@
 <?php
 
+use App\Domain\Animal\Animal;
 use App\Domain\Housing\Area;
 use App\Domain\Housing\Enclosure;
+use App\Domain\Housing\Placement;
 use Illuminate\Database\QueryException;
 
 it('rejects duplicate enclosure codes', function () {
@@ -30,4 +32,11 @@ it('relates areas and enclosures in both directions', function () {
         ->and($enclosure->label()->full())->toBe('B1 · Katzenhaus');
 });
 
-it('allows only one open placement per animal')->todo();
+it('allows only one open placement per animal', function () {
+    $animal = Animal::factory()->create();
+    Placement::factory()->state(['animal_id' => $animal->id])->create(['removed_at' => now()]);
+    Placement::factory()->state(['animal_id' => $animal->id])->create(); // offen – erlaubt
+
+    expect(fn () => Placement::factory()->state(['animal_id' => $animal->id])->create())
+        ->toThrow(QueryException::class);
+});

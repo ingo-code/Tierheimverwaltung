@@ -6,6 +6,7 @@ use Database\Factories\EnclosureFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Gehege, z. B. „A3“ mit Platz für 4 Tiere.
@@ -32,6 +33,23 @@ class Enclosure extends Model
     public function area(): BelongsTo
     {
         return $this->belongsTo(Area::class);
+    }
+
+    /** @return HasMany<Placement, $this> */
+    public function placements(): HasMany
+    {
+        return $this->hasMany(Placement::class);
+    }
+
+    /** Anzahl der Tiere, die gerade in diesem Gehege sind. */
+    public function occupiedCount(): int
+    {
+        return $this->placements()->open()->count();
+    }
+
+    public function isFull(): bool
+    {
+        return $this->occupiedCount() >= $this->capacity;
     }
 
     public function label(): EnclosureLabel

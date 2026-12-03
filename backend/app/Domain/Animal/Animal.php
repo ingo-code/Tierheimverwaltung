@@ -2,10 +2,13 @@
 
 namespace App\Domain\Animal;
 
+use App\Domain\Housing\Placement;
 use Carbon\CarbonImmutable;
 use Database\Factories\AnimalFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property int $id
@@ -16,6 +19,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $color
  * @property CarbonImmutable|null $birth_date
  * @property bool $birth_date_estimated
+ * @property-read Placement|null $currentPlacement
  */
 class Animal extends Model
 {
@@ -44,6 +48,23 @@ class Animal extends Model
             'birth_date' => 'immutable_date',
             'birth_date_estimated' => 'boolean',
         ];
+    }
+
+    /** @return HasMany<Placement, $this> */
+    public function placements(): HasMany
+    {
+        return $this->hasMany(Placement::class)->latest('placed_at')->latest('id');
+    }
+
+    /**
+     * Aktuelles Gehege. Dass es höchstens eines gibt, garantiert die Datenbank
+     * (Partial Unique Index placements_one_open_per_animal).
+     *
+     * @return HasOne<Placement, $this>
+     */
+    public function currentPlacement(): HasOne
+    {
+        return $this->hasOne(Placement::class)->whereNull('removed_at');
     }
 
     public function age(?CarbonImmutable $today = null): ?Age
