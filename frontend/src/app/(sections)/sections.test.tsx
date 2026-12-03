@@ -1,11 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import AnimalsPage from "./animals/page";
 import BoxesPage from "./boxes/page";
 import HumansPage from "./humans/page";
 
+// /animals zeigt seit Inkrement 03b die Bestandsliste (siehe components/animals).
 describe.each([
-  ["/animals", AnimalsPage, "Tier"],
   ["/boxes", BoxesPage, "Box"],
   ["/humans", HumansPage, "Mensch"],
 ])("%s", (_route, Page, title) => {

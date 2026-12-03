@@ -1,7 +1,56 @@
-import { describe, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ApiError, apiFetch } from "./client";
+
+function jsonResponse(status: number, body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
 
 describe("apiFetch", () => {
-  it.todo("prefixes the path with API_URL and asks for JSON");
-  it.todo("returns validation errors for 422 responses");
-  it.todo("throws an ApiError for other failed responses");
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    vi.stubEnv("API_URL", "http://api.test");
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    fetchMock.mockReset();
+  });
+
+  it("prefixes the path with API_URL and asks for JSON", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: [] }));
+
+    const result = await apiFetch("/api/animals?page=2");
+
+    expect(result).toEqual({ ok: true, data: { data: [] } });
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("http://api.test/api/animals?page=2");
+    expect(new Headers(init.headers).get("Accept")).toBe("application/json");
+    expect(init.cache).toBe("no-store");
+  });
+
+  it("returns validation errors for 422 responses", async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse(422, { message: "invalid", errors: { name: ["The name field is required."] } }),
+    );
+
+    const result = await apiFetch("/api/animals", { method: "POST", body: {} });
+
+    expect(result).toEqual({ ok: false, errors: { name: ["The name field is required."] } });
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.method).toBe("POST");
+    expect(init.body).toBe("{}");
+    expect(new Headers(init.headers).get("Content-Type")).toBe("application/json");
+  });
+
+  it("throws an ApiError for other failed responses", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(500, { message: "boom" }));
+
+    await expect(apiFetch("/api/animals")).rejects.toThrow(ApiError);
+  });
 });

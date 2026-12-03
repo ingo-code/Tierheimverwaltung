@@ -29,10 +29,10 @@ Geteilt in **03a Backend** und **03b Frontend**, mit Freigabe-Stopp dazwischen.
 - [x] `php artisan test` und `pint --test` grün
 
 ## 03b Frontend – Akzeptanzkriterien
-- [ ] Zentraler API-Client `src/lib/api` (Basis-URL aus Umgebungsvariable)
-- [ ] `/animals`: Liste (Name, Tierart, Rasse, Geschlecht, Alter), Button „Tier anlegen“, Pagination
-- [ ] `/animals/new`: Formular, Fehler aus Laravel pro Feld anzeigen, nach Erfolg zurück zur Liste
-- [ ] Komponenten-Tests, `npm test`/`lint`/`build` grün
+- [x] Zentraler API-Client `src/lib/api` (Basis-URL aus Umgebungsvariable)
+- [x] `/animals`: Liste (Name, Tierart, Rasse, Geschlecht, Alter), Button „Tier anlegen“, Pagination
+- [x] `/animals/new`: Formular, Fehler aus Laravel pro Feld anzeigen, nach Erfolg zurück zur Liste
+- [x] Komponenten-Tests, `npm test`/`lint`/`build` grün
 
 ## Lernziel (Laravel)
 Migration, Eloquent Model + Casts, PHP-Enums, Factory, Seeder, FormRequest, API Resource,
