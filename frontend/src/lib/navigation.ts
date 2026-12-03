@@ -8,8 +8,10 @@ export type NavigationIcon = "paw" | "person" | "grid";
 /** Farbton des runden Icon-Buttons – Klassen dazu liegen in der Komponente. */
 export type NavigationTone = "forest" | "light" | "terracotta";
 
+export type NavigationKey = "animals" | "boxes" | "humans";
+
 export type NavigationItem = {
-  key: "animals" | "boxes" | "humans";
+  key: NavigationKey;
   label: string;
   href: string;
   icon: NavigationIcon;
@@ -44,6 +46,23 @@ export const navigationItems: readonly NavigationItem[] = [
     arcPosition: 1,
   },
 ];
+
+export function navigationItem(key: NavigationKey): NavigationItem {
+  const item = navigationItems.find((candidate) => candidate.key === key);
+  if (!item) {
+    throw new Error(`Unbekannter Navigationseintrag: ${key}`);
+  }
+  return item;
+}
+
+/** Bereich, zu dem ein Pfad gehört – auch für Unterseiten wie /animals/new. */
+export function activeNavigationKey(
+  pathname: string,
+): NavigationKey | undefined {
+  return navigationItems.find(
+    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+  )?.key;
+}
 
 /** Einträge in der Reihenfolge des Startseiten-Bogens (oben → unten). */
 export function arcOrder(): NavigationItem[] {

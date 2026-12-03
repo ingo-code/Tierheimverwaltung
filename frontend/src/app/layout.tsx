@@ -14,7 +14,10 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tierheim Waldblick",
+  title: {
+    default: "Tierheim Waldblick",
+    template: "%s · Tierheim Waldblick",
+  },
   description: "Verwaltung für das Tierheim Waldblick",
 };
 

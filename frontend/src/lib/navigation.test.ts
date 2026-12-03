@@ -1,5 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { arcOrder, navigationItems } from "./navigation";
+import {
+  activeNavigationKey,
+  arcOrder,
+  navigationItem,
+  navigationItems,
+} from "./navigation";
+
+describe("navigationItem", () => {
+  it("finds an item by its key", () => {
+    expect(navigationItem("boxes").label).toBe("Box");
+  });
+});
+
+describe("activeNavigationKey", () => {
+  it.each([
+    ["/animals", "animals"],
+    ["/animals/new", "animals"],
+    ["/boxes", "boxes"],
+    ["/humans", "humans"],
+  ])("marks %s as %s", (pathname, key) => {
+    expect(activeNavigationKey(pathname)).toBe(key);
+  });
+
+  it.each(["/", "/animalsfoo", "/unknown"])(
+    "marks nothing active on %s",
+    (pathname) => {
+      expect(activeNavigationKey(pathname)).toBeUndefined();
+    },
+  );
+});
 
 describe("navigation", () => {
   it("lists Tier, Box and Mensch with their routes", () => {
