@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnimalController;
+use App\Http\Controllers\AnimalHealthConditionController;
 use App\Http\Controllers\AnimalPlacementController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\HealthController;
@@ -14,3 +15,8 @@ Route::get('/areas', AreaController::class);
 
 Route::get('/animals/{animal}/placements', [AnimalPlacementController::class, 'index']);
 Route::post('/animals/{animal}/placements', [AnimalPlacementController::class, 'store']);
+
+Route::scopeBindings()->group(function () {
+    Route::post('/animals/{animal}/health-conditions', [AnimalHealthConditionController::class, 'store']);
+    Route::patch('/animals/{animal}/health-conditions/{healthCondition}/resolve', [AnimalHealthConditionController::class, 'resolve']);
+});

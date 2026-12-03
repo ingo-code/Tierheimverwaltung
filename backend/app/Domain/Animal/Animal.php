@@ -2,6 +2,8 @@
 
 namespace App\Domain\Animal;
 
+use App\Domain\Health\HealthCondition;
+use App\Domain\Health\HealthSummary;
 use App\Domain\Housing\Placement;
 use Carbon\CarbonImmutable;
 use Database\Factories\AnimalFactory;
@@ -65,6 +67,26 @@ class Animal extends Model
     public function currentPlacement(): HasOne
     {
         return $this->hasOne(Placement::class)->whereNull('removed_at');
+    }
+
+    /** @return HasMany<HealthCondition, $this> */
+    public function healthConditions(): HasMany
+    {
+        return $this->hasMany(HealthCondition::class);
+    }
+
+    /** @return HasMany<HealthCondition, $this> */
+    public function activeConditions(): HasMany
+    {
+        return $this->healthConditions()->whereNull('resolved_at');
+    }
+
+    /** Ampel-Aussage aus den offenen Zuständen (nutzt geladene Relation, falls vorhanden). */
+    public function healthSummary(): HealthSummary
+    {
+        return HealthSummary::fromConditions(
+            $this->activeConditions->map(fn (HealthCondition $condition) => $condition->toCondition()),
+        );
     }
 
     public function age(?CarbonImmutable $today = null): ?Age
