@@ -4,8 +4,10 @@ namespace App\Application\Matching\Actions;
 
 use App\Domain\Matching\AnimalMatch;
 use App\Domain\Matching\MatchStatus;
+use App\Domain\Matching\MatchTransitionNotAllowed;
 use App\Domain\Matching\RejectionReason;
 use App\Models\User;
+use App\Notifications\MatchRejectedNotification;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -25,12 +27,22 @@ final class HandleMatch
             // Frisch und gesperrt lesen: zwei Mitarbeitende gleichzeitig oder eine parallele Vermittlung
             $match = AnimalMatch::query()->lockForUpdate()->findOrFail($match->id);
 
-            // Nur aus „new“ heraus: das erzwingt MatchStatus::canTransitionTo() (sonst 422)
+            // Das Personal entscheidet nur über neue Likes (sonst 422).
+            // confirmed → rejected gibt es nur über eine Vermittlung (MarkAnimalAdopted).
+            if ($match->status !== MatchStatus::New) {
+                throw new MatchTransitionNotAllowed($match->status, $decision);
+            }
+
             $match->transitionTo(
                 $decision,
                 $staff,
                 $decision === MatchStatus::Rejected ? RejectionReason::Declined : null,
             );
+
+            // F35: Mail geht erst nach dem Commit raus (afterCommit in der Notification)
+            if ($match->status === MatchStatus::Rejected) {
+                $match->adopter->notify(new MatchRejectedNotification($match));
+            }
 
             return $match;
         });

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Application\Matching\Actions\RecordSwipe;
+use App\Application\Matching\Actions\SendMatchMessage;
 use App\Application\Matching\Queries\ListCandidatesForAdopter;
 use App\Application\Matching\Queries\ListMatchingSpecies;
 use App\Application\Matching\Queries\ListUnseenMatches;
@@ -10,6 +11,7 @@ use App\Domain\Matching\AnimalMatch;
 use App\Domain\Matching\Decision;
 use App\Domain\Shared\Species;
 use App\Http\Requests\ListCandidatesRequest;
+use App\Http\Requests\SendMatchMessageRequest;
 use App\Http\Requests\StoreSwipeRequest;
 use App\Http\Resources\ConfirmedMatchResource;
 use App\Http\Resources\PublicAnimalCardResource;
@@ -61,5 +63,13 @@ final class MatchingController extends Controller
         $match->markSeenByAdopter();
 
         return response()->noContent();
+    }
+
+    /** 202: angenommen – verschickt wird über die Queue. Autorisierung über die Policy an der Route. */
+    public function sendMessage(SendMatchMessageRequest $request, AnimalMatch $match, SendMatchMessage $sendMessage): Response
+    {
+        $sendMessage->execute($match, $request->string('text')->trim()->value());
+
+        return response()->noContent(202);
     }
 }

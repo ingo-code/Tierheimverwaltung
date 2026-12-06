@@ -10,6 +10,7 @@ use App\Domain\Matching\MatchStatus;
 use App\Domain\Matching\MatchTransitionNotAllowed;
 use App\Domain\Matching\RejectionReason;
 use App\Models\User;
+use App\Notifications\MatchRejectedNotification;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -38,16 +39,18 @@ final class MarkAnimalAdopted
 
             $match->transitionTo(MatchStatus::Adopted, $staff);
 
-            AnimalMatch::query()
+            // Einzeln statt Massen-Update: gleiche Übergangsregel und je eine Mail pro Person (F35)
+            $openMatches = AnimalMatch::query()
+                ->with('adopter')
                 ->where('animal_id', $animal->id)
                 ->whereIn('status', MatchStatus::open())
-                ->update([
-                    'status' => MatchStatus::Rejected,
-                    'rejection_reason' => RejectionReason::AnimalAdopted,
-                    'handled_by' => $staff->id,
-                    'handled_at' => now(),
-                    'updated_at' => now(),
-                ]);
+                ->lockForUpdate()
+                ->get();
+
+            foreach ($openMatches as $openMatch) {
+                $openMatch->transitionTo(MatchStatus::Rejected, $staff, RejectionReason::AnimalAdopted);
+                $openMatch->adopter->notify(new MatchRejectedNotification($openMatch->setRelation('animal', $animal)));
+            }
 
             return $animal;
         });

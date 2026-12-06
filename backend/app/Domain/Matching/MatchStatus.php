@@ -5,7 +5,7 @@ namespace App\Domain\Matching;
 /**
  * Lebenszyklus eines Matches. Erlaubte Übergänge:
  *   new → confirmed | rejected | adopted
- *   confirmed → adopted
+ *   confirmed → adopted | rejected (nur über eine Vermittlung, F33)
  * rejected und adopted sind endgültig.
  */
 enum MatchStatus: string
@@ -29,7 +29,7 @@ enum MatchStatus: string
     {
         return in_array($target, match ($this) {
             self::New => [self::Confirmed, self::Rejected, self::Adopted],
-            self::Confirmed => [self::Adopted],
+            self::Confirmed => [self::Adopted, self::Rejected],
             self::Rejected, self::Adopted => [],
         }, true);
     }

@@ -12,13 +12,13 @@ vermittelt, erfährt sie es per E-Mail.
 - Versand über die Queue, **erst nach dem Commit** (`afterCommit`); lokal `MAIL_MAILER=log`
 
 ## Akzeptanzkriterien
-- [ ] `POST /api/matching/matches/{match}/message` `{text}` (Adopter): FormRequest Pflicht, max. 2000; Policy: nur eigener, bestätigter Match
-- [ ] Action `SendMatchMessage` + Mailable `MatchMessageMail` (Markdown-Mail, deutsch). Test mit `Mail::fake()`: Empfänger, Reply-To, Inhalt
-- [ ] Notification `MatchRejectedNotification` (Kanal `mail`, `ShouldQueue`, `afterCommit`)
-- [ ] Wird ausgelöst von `HandleMatch` (declined) **und** `MarkAnimalAdopted` (animal_adopted). Test mit `Notification::fake()` für beide Fälle
-- [ ] Wird die Transaktion zurückgerollt, geht keine Mail raus (Test)
-- [ ] Queue-Treiber `database`, Hinweis `php artisan queue:work` in CLAUDE.md-Befehlen
-- [ ] Tests grün, Pint grün
+- [x] `POST /api/matching/matches/{match}/message` `{text}` (Adopter): FormRequest Pflicht, max. 2000; Policy: nur eigener, bestätigter Match
+- [x] Action `SendMatchMessage` + Mailable `MatchMessageMail` (Markdown-Mail, deutsch). Test mit `Mail::fake()`: Empfänger, Reply-To, Inhalt
+- [x] Notification `MatchRejectedNotification` (Kanal `mail`, `ShouldQueue`, `afterCommit`)
+- [x] Wird ausgelöst von `HandleMatch` (declined) **und** `MarkAnimalAdopted` (animal_adopted). Test mit `Notification::fake()` für beide Fälle
+- [x] Wird die Transaktion zurückgerollt, geht keine Mail raus (Test)
+- [x] Queue-Treiber `database`, Hinweis `php artisan queue:work` in CLAUDE.md-Befehlen
+- [x] Tests grün, Pint grün
 
 ## Lernziel (Laravel)
 Mailables, Notifications, Queues, `afterCommit`, `Mail::fake()` / `Notification::fake()`

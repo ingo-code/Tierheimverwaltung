@@ -5,6 +5,7 @@ namespace App\Domain\Matching;
 use Database\Factories\AdopterFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\URL;
 use Laravel\Sanctum\HasApiTokens;
 
@@ -22,7 +23,7 @@ use Laravel\Sanctum\HasApiTokens;
 class Adopter extends Authenticatable
 {
     /** @use HasFactory<AdopterFactory> */
-    use HasApiTokens, HasFactory;
+    use HasApiTokens, HasFactory, Notifiable;
 
     public const PHOTO_DISK = 'local';
 

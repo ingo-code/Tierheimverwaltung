@@ -71,4 +71,5 @@ Route::middleware(['auth:sanctum', 'abilities:adopter'])->group(function () {
     // Match-Screen (F27)
     Route::get('/matching/matches/unseen', [MatchingController::class, 'unseenMatches']);
     Route::post('/matching/matches/{match}/seen', [MatchingController::class, 'markSeen'])->can('markSeen', 'match');
+    Route::post('/matching/matches/{match}/message', [MatchingController::class, 'sendMessage'])->can('sendMessage', 'match');
 });
