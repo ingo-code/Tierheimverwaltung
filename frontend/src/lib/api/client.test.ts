@@ -85,3 +85,7 @@ describe("apiFetch", () => {
     await expect(apiFetch("/api/animals")).rejects.toThrow(ApiError);
   });
 });
+
+describe("apiFetch without body", () => {
+  it.todo("accepts 202 and 204 responses without a body");
+});

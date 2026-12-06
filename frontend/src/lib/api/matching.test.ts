@@ -27,3 +27,9 @@ describe("matching api", () => {
     await expect(listCandidates("goat")).resolves.toBeNull();
   });
 });
+
+describe("matching api (TS-F2)", () => {
+  it.todo("lists the species with their open count");
+  it.todo("lists unseen confirmed matches");
+  it.todo("marks a match as seen and sends a message");
+});
