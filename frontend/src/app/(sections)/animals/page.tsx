@@ -16,7 +16,13 @@ export default function AnimalsPage() {
     <>
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-serif text-display-mobile text-forest lg:text-display">{label}</h1>
-        <ButtonLink href="/animals/new">Tier anlegen</ButtonLink>
+        <div className="flex flex-wrap gap-3">
+          {/* Öffentliche Ansicht der Interessent:innen (Tierart-Auswahl → Slider → Match) */}
+          <ButtonLink href="/matching" variant="ghost">
+            Matching
+          </ButtonLink>
+          <ButtonLink href="/animals/new">Tier anlegen</ButtonLink>
+        </div>
       </header>
       {/* Daten kommen bei jedem Aufruf frisch aus Laravel → dynamischer Teil in Suspense */}
       {/* Handy: Bühne randlos (gegen px-5 des Layouts), damit die Karte so breit wie möglich bleibt (F25) */}
