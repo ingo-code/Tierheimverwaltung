@@ -121,6 +121,12 @@
   border-radius: 9999px 9999px 1.5rem 1.5rem;
 }
 
+/* Tierfoto füllt die Fläche; Hochformat wird oben ausgerichtet, damit der Kopf sichtbar bleibt */
+@utility object-animal {
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
 /* Glas-Fläche für Navigation und Overlays */
 @utility glass {
   background-color: rgb(255 255 255 / 0.76);

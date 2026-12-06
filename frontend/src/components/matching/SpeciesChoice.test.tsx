@@ -17,6 +17,16 @@ describe("SpeciesChoice", () => {
     expect(screen.getByText("8 warten auf dich")).toBeInTheDocument();
   });
 
+  it.each([
+    ["dog", "/species/dog.jpg"],
+    ["cat", "/species/cat.jpg"],
+  ] as const)("shows the title image for %s", (species, src) => {
+    const { container } = render(<SpeciesChoice option={{ species, label: "Tiere", open_count: 1 }} />);
+
+    // dekorativ (alt=""), der Name steht im Link-Label
+    expect(container.querySelector("img")).toHaveAttribute("src", src);
+  });
+
   it("says when there are no new animals", () => {
     render(<SpeciesChoice option={{ species: "cat", label: "Katzen", open_count: 0 }} />);
 

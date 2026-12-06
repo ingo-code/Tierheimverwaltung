@@ -112,7 +112,7 @@ function Portrait({ src, alt, className }: { src: string | null; alt: string; cl
       {src ? (
         // Signierte bzw. bereits komprimierte Bilder aus Laravel
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} className="size-full rounded-full object-cover" />
+        <img src={src} alt={alt} className="size-full rounded-full object-animal" />
       ) : (
         <div role="img" aria-label={alt} className="size-full rounded-full bg-deck-photo" />
       )}

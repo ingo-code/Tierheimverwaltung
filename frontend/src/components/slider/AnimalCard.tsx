@@ -13,7 +13,7 @@ export function AnimalCard({ card }: { card: DeckCard }) {
             src={card.photo_url}
             alt={card.name}
             draggable={false}
-            className="pointer-events-none block size-full object-cover"
+            className="pointer-events-none block size-full object-animal"
           />
         )}
       </div>

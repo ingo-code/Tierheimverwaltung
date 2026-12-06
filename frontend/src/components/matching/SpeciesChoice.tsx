@@ -2,10 +2,13 @@ import Link from "next/link";
 import type { SpeciesOption } from "@/lib/api/matching";
 
 /**
- * Titelbilder je Tierart (DESIGN.md: vom Tierheim gewählt, statische Assets).
- * Bis die Bilder in public/species/ liegen, bleibt die Platzhalterfarbe stehen.
+ * Titelbilder je Tierart (DESIGN.md: vom Tierheim gewählt, statische Assets in public/species/).
+ * Quellen und Lizenzen: backend/database/seeders/photos/CREDITS.md. null = Platzhalterfarbe.
  */
-const TITLE_IMAGES: Record<SpeciesOption["species"], string | null> = { dog: null, cat: null };
+const TITLE_IMAGES: Record<SpeciesOption["species"], string | null> = {
+  dog: "/species/dog.jpg",
+  cat: "/species/cat.jpg",
+};
 
 /** Großer Bild-Button der Tierart-Auswahl (tierart_auswahl.html: .choice) – die ganze Karte ist ein Link. */
 export function SpeciesChoice({ option }: { option: SpeciesOption }) {
@@ -21,7 +24,7 @@ export function SpeciesChoice({ option }: { option: SpeciesOption }) {
         {image && (
           // Feste Titelbilder aus public/ – keine Optimierung nötig
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt="" draggable={false} className="block size-full object-cover" />
+          <img src={image} alt="" draggable={false} className="block size-full object-animal" />
         )}
       </div>
       <div className="flex items-center justify-between gap-3 px-[22px] py-[18px]">
