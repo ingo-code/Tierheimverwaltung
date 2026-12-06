@@ -17,4 +17,12 @@ it('lists species with the number of animals not yet swiped', function () {
         ]]);
 });
 
-it('does not count adopted animals')->todo();
+it('does not count adopted animals', function () {
+    Animal::factory()->dog()->adopted()->count(2)->create();
+    Animal::factory()->dog()->create();
+
+    $this->getJson('/api/matching/species')
+        ->assertOk()
+        ->assertJsonPath('data.0.species', 'dog')
+        ->assertJsonPath('data.0.open_count', 1);
+});

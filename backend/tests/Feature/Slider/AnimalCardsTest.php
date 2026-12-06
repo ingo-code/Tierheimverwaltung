@@ -109,4 +109,12 @@ it('keeps the number of queries constant', function () {
     expect($countQueriesFor(3))->toBe($countQueriesFor(20));
 });
 
-it('hides adopted animals')->todo();
+it('hides adopted animals', function () {
+    Animal::factory()->adopted()->create();
+    $inShelter = Animal::factory()->create();
+
+    $this->getJson('/api/animal-cards')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.id', $inShelter->id);
+});

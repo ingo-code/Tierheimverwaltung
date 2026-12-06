@@ -54,4 +54,12 @@ it('allows only one swipe per adopter and animal in the database', function () {
     expect(fn () => Swipe::factory()->state($attributes)->create())->toThrow(UniqueConstraintViolationException::class);
 });
 
-it('answers 410 when swiping an adopted animal')->todo();
+it('answers 410 when swiping an adopted animal', function () {
+    $adopted = Animal::factory()->adopted()->create();
+
+    $this->postJson('/api/matching/swipes', ['animal_id' => $adopted->id, 'decision' => 'like'])
+        ->assertGone()
+        ->assertJsonPath('message', 'Dieses Tier hat bereits ein neues Zuhause gefunden.');
+
+    expect(Swipe::count())->toBe(0)->and(AnimalMatch::count())->toBe(0);
+});

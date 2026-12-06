@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdopterAuthController;
 use App\Http\Controllers\AdopterPhotoController;
+use App\Http\Controllers\AnimalAdoptionController;
 use App\Http\Controllers\AnimalCardController;
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\AnimalHealthConditionController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\AnimalPhotoController;
 use App\Http\Controllers\AnimalPlacementController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\MatchController;
 use App\Http\Controllers\MatchingController;
 use App\Http\Controllers\StaffAuthController;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +41,11 @@ Route::middleware(['auth:sanctum', 'abilities:staff'])->group(function () {
     // Interner Tierslider
     Route::get('/animal-cards', AnimalCardController::class);
 
+    // Eingegangene Likes (F23, F34) und Vermittlung (F28, F33)
+    Route::get('/matches', [MatchController::class, 'index']);
+    Route::patch('/matches/{match}', [MatchController::class, 'update']);
+    Route::post('/animals/{animal}/adopt', AnimalAdoptionController::class);
+
     Route::get('/animals/{animal}/placements', [AnimalPlacementController::class, 'index']);
     Route::post('/animals/{animal}/placements', [AnimalPlacementController::class, 'store']);
 
@@ -60,4 +67,8 @@ Route::middleware(['auth:sanctum', 'abilities:adopter'])->group(function () {
     Route::get('/matching/species', [MatchingController::class, 'species']);
     Route::get('/matching/candidates', [MatchingController::class, 'candidates']);
     Route::post('/matching/swipes', [MatchingController::class, 'swipe']);
+
+    // Match-Screen (F27)
+    Route::get('/matching/matches/unseen', [MatchingController::class, 'unseenMatches']);
+    Route::post('/matching/matches/{match}/seen', [MatchingController::class, 'markSeen'])->can('markSeen', 'match');
 });

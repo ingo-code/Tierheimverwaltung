@@ -5,15 +5,19 @@ namespace App\Http\Controllers;
 use App\Application\Matching\Actions\RecordSwipe;
 use App\Application\Matching\Queries\ListCandidatesForAdopter;
 use App\Application\Matching\Queries\ListMatchingSpecies;
+use App\Application\Matching\Queries\ListUnseenMatches;
+use App\Domain\Matching\AnimalMatch;
 use App\Domain\Matching\Decision;
 use App\Domain\Shared\Species;
 use App\Http\Requests\ListCandidatesRequest;
 use App\Http\Requests\StoreSwipeRequest;
+use App\Http\Resources\ConfirmedMatchResource;
 use App\Http\Resources\PublicAnimalCardResource;
 use App\Http\Resources\SwipeResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 
 final class MatchingController extends Controller
 {
@@ -44,5 +48,18 @@ final class MatchingController extends Controller
         );
 
         return SwipeResource::make($swipe)->response()->setStatusCode(201);
+    }
+
+    public function unseenMatches(Request $request, ListUnseenMatches $listUnseen): AnonymousResourceCollection
+    {
+        return ConfirmedMatchResource::collection($listUnseen->execute($request->user()));
+    }
+
+    /** Autorisierung (nur der eigene Match) erledigt die Route über die Policy. */
+    public function markSeen(AnimalMatch $match): Response
+    {
+        $match->markSeenByAdopter();
+
+        return response()->noContent();
     }
 }

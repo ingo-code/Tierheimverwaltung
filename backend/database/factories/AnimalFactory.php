@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Domain\Animal\Animal;
+use App\Domain\Animal\AnimalStatus;
 use App\Domain\Animal\Sex;
 use App\Domain\Shared\Species;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -36,6 +37,11 @@ class AnimalFactory extends Factory
             'species' => Species::Dog,
             'breed' => fake()->randomElement(self::DOG_BREEDS),
         ]);
+    }
+
+    public function adopted(): static
+    {
+        return $this->state(fn () => ['status' => AnimalStatus::Adopted]);
     }
 
     public function cat(): static

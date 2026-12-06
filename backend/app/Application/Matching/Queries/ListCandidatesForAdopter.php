@@ -25,12 +25,12 @@ final class ListCandidatesForAdopter
 
     /**
      * Noch offene Tiere für diese Person – auch Grundlage für die Zählung pro Tierart.
-     * F28: nur Tiere im Bestand – der Status kommt mit TS-M3.
+     * F28: nur Tiere im Bestand.
      *
      * @return Builder<Animal>
      */
     public static function open(Adopter $adopter): Builder
     {
-        return Animal::query()->whereDoesntHave('swipes', fn ($swipe) => $swipe->where('adopter_id', $adopter->id));
+        return Animal::query()->inShelter()->whereDoesntHave('swipes', fn ($swipe) => $swipe->where('adopter_id', $adopter->id));
     }
 }

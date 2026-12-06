@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string|null $color
  * @property CarbonImmutable|null $birth_date
  * @property bool $birth_date_estimated
+ * @property AnimalStatus $status
  * @property-read Placement|null $currentPlacement
  * @property-read AnimalPhoto|null $primaryPhoto
  */
@@ -45,6 +46,7 @@ class Animal extends Model
 
     protected $attributes = [
         'birth_date_estimated' => false,
+        'status' => 'in_shelter',
     ];
 
     protected function casts(): array
@@ -54,6 +56,7 @@ class Animal extends Model
             'sex' => Sex::class,
             'birth_date' => 'immutable_date',
             'birth_date_estimated' => 'boolean',
+            'status' => AnimalStatus::class,
         ];
     }
 
@@ -65,6 +68,21 @@ class Animal extends Model
     public function scopeWithCardData(Builder $query): void
     {
         $query->with(['currentPlacement.enclosure.area', 'activeConditions', 'primaryPhoto']);
+    }
+
+    /**
+     * F28: nur Tiere im Bestand – Slider, Kandidaten und Zähler zeigen vermittelte Tiere nicht mehr.
+     *
+     * @param  Builder<Animal>  $query
+     */
+    public function scopeInShelter(Builder $query): void
+    {
+        $query->where('status', AnimalStatus::InShelter);
+    }
+
+    public function isAdopted(): bool
+    {
+        return $this->status === AnimalStatus::Adopted;
     }
 
     /** @return HasMany<Placement, $this> */

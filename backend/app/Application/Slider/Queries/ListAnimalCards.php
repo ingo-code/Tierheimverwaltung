@@ -16,8 +16,8 @@ final class ListAnimalCards
      */
     public function execute(array $filter = []): CursorPaginator
     {
-        // F28: nur Tiere im Bestand – der Status kommt mit TS-M3, bis dahin alle Tiere
         return Animal::query()
+            ->inShelter() // F28: vermittelte Tiere verschwinden aus dem Slider
             ->withCardData()
             ->when($filter['species'] ?? null, fn ($query, $species) => $query->where('species', $species))
             ->when($filter['area'] ?? null, fn ($query, $areaId) => $query->whereHas(
