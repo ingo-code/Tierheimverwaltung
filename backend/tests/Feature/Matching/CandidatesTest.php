@@ -75,3 +75,5 @@ it('keeps the number of queries constant', function () {
 
     expect($countQueriesFor(3))->toBe($countQueriesFor(20));
 });
+
+it('hides adopted animals')->todo();

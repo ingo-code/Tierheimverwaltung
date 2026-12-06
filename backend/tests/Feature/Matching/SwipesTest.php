@@ -53,3 +53,5 @@ it('allows only one swipe per adopter and animal in the database', function () {
 
     expect(fn () => Swipe::factory()->state($attributes)->create())->toThrow(UniqueConstraintViolationException::class);
 });
+
+it('answers 410 when swiping an adopted animal')->todo();

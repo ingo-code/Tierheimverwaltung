@@ -16,3 +16,5 @@ it('lists species with the number of animals not yet swiped', function () {
             ['species' => 'cat', 'label' => 'Katzen', 'open_count' => 2],
         ]]);
 });
+
+it('does not count adopted animals')->todo();
