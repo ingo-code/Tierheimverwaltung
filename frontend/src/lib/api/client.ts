@@ -71,5 +71,7 @@ export async function apiFetch<T>(
     throw new ApiError(response.status, `API ${method} ${path} antwortete mit ${response.status}`);
   }
 
-  return { ok: true, data: (await response.json()) as T };
+  // 202/204 (z. B. „Nachricht angenommen“) kommen ohne Inhalt
+  const text = await response.text();
+  return { ok: true, data: (text ? JSON.parse(text) : null) as T };
 }

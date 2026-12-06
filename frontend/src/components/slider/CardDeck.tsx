@@ -6,7 +6,7 @@ import type { Decision } from "@/lib/api/matching";
 import { AnimalCard } from "./AnimalCard";
 import type { DeckCard, SwipeDirection } from "./types";
 import { dragTransform, useSwipe, type DragOffset } from "./useSwipe";
-import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
+import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 
 /** DESIGN.md → Motion */
 export const CARD_SWIPE_MS = 320;

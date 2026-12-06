@@ -87,5 +87,15 @@ describe("apiFetch", () => {
 });
 
 describe("apiFetch without body", () => {
-  it.todo("accepts 202 and 204 responses without a body");
+  const fetchMock = vi.fn();
+
+  beforeEach(() => vi.stubGlobal("fetch", fetchMock));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("accepts 202 and 204 responses without a body", async () => {
+    for (const status of [202, 204]) {
+      fetchMock.mockResolvedValue(new Response(null, { status }));
+      await expect(apiFetch("/api/x", { method: "POST" })).resolves.toEqual({ ok: true, data: null });
+    }
+  });
 });

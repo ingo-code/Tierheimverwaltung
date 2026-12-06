@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiFetch } from "./client";
-import { listCandidates, type PublicAnimalCard } from "./matching";
+import { listCandidates, listSpecies, listUnseenMatches, markMatchSeen, sendMatchMessage, type PublicAnimalCard } from "./matching";
 
 vi.mock("./client", () => ({ apiFetch: vi.fn() }));
 const apiFetchMock = vi.mocked(apiFetch);
@@ -29,7 +29,34 @@ describe("matching api", () => {
 });
 
 describe("matching api (TS-F2)", () => {
-  it.todo("lists the species with their open count");
-  it.todo("lists unseen confirmed matches");
-  it.todo("marks a match as seen and sends a message");
+  beforeEach(() => apiFetchMock.mockReset());
+
+  it("lists the species with their open count", async () => {
+    const species = [{ species: "dog", label: "Hunde", open_count: 3 }];
+    apiFetchMock.mockResolvedValue({ ok: true, data: { data: species } });
+
+    await expect(listSpecies()).resolves.toEqual(species);
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/matching/species", { as: "adopter" });
+  });
+
+  it("lists unseen confirmed matches", async () => {
+    apiFetchMock.mockResolvedValue({ ok: true, data: { data: [] } });
+
+    await expect(listUnseenMatches()).resolves.toEqual([]);
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/matching/matches/unseen", { as: "adopter" });
+  });
+
+  it("marks a match as seen and sends a message", async () => {
+    apiFetchMock.mockResolvedValue({ ok: true, data: null });
+
+    await markMatchSeen(31);
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/matching/matches/31/seen", { method: "POST", as: "adopter" });
+
+    await expect(sendMatchMessage(31, "Hallo")).resolves.toEqual({ ok: true, data: null });
+    expect(apiFetchMock).toHaveBeenLastCalledWith("/api/matching/matches/31/message", {
+      method: "POST",
+      body: { text: "Hallo" },
+      as: "adopter",
+    });
+  });
 });

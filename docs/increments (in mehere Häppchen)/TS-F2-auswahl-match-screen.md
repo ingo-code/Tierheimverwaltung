@@ -14,14 +14,14 @@ erscheint vorher der Match-Screen.
 - Titelbilder Hund/Katze als statische Assets in `public/` (bis dahin Platzhalter)
 
 ## Akzeptanzkriterien
-- [ ] `/matching`: lädt unseen Matches → falls vorhanden, Match-Screen zuerst, sonst Auswahl
-- [ ] `SpeciesChoice`-Komponente (ganze Karte = Link, Anzahl bzw. „Gerade keine neuen Tiere“) + Test
-- [ ] Match-Screen: Sterne, Überschrift, zwei Porträts (Person = signierte URL, Tier), Stern-Verbinder, Tier-Info mit Badge, zwei Buttons
-- [ ] Mehrere ungesehene Matches → nacheinander anzeigen
-- [ ] Nachrichten-Formular: Pflichtfeld, max. 2000, Fehler aus Laravel anzeigen
-- [ ] Route-Segment-Layouts mit eigenen `next/font`-Schriften (F31)
-- [ ] Komponenten-Tests + visueller Abgleich mit beiden HTML-Vorlagen (Desktop)
-- [ ] `npm test` / `lint` / `build` grün
+- [x] `/matching`: lädt unseen Matches → falls vorhanden, Match-Screen zuerst, sonst Auswahl
+- [x] `SpeciesChoice`-Komponente (ganze Karte = Link, Anzahl bzw. „Gerade keine neuen Tiere“) + Test
+- [x] Match-Screen: Sterne, Überschrift, zwei Porträts (Person = signierte URL, Tier), Stern-Verbinder, Tier-Info mit Badge, zwei Buttons
+- [x] Mehrere ungesehene Matches → nacheinander anzeigen
+- [x] Nachrichten-Formular: Pflichtfeld, max. 2000, Fehler aus Laravel anzeigen
+- [x] Route-Segment-Layouts mit eigenen `next/font`-Schriften (F31)
+- [x] Komponenten-Tests + visueller Abgleich mit beiden HTML-Vorlagen (Desktop)
+- [x] `npm test` / `lint` / `build` grün
 
 ## Lernziel (Next.js)
 Verschachtelte Layouts, `next/font` pro Segment, dynamische Routen `[species]`, Formulare mit Server Actions
