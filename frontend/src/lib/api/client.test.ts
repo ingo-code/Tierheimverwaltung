@@ -44,6 +44,17 @@ describe("apiFetch", () => {
     expect(new Headers(init.headers).get("Authorization")).toBe("Bearer 1|geheim");
   });
 
+  it("sends the adopter token from ADOPTER_API_TOKEN when asked as adopter", async () => {
+    vi.stubEnv("API_TOKEN", "1|personal");
+    vi.stubEnv("ADOPTER_API_TOKEN", "2|interessentin");
+    fetchMock.mockResolvedValue(jsonResponse(200, { data: [] }));
+
+    await apiFetch("/api/matching/species", { as: "adopter" });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(new Headers(init.headers).get("Authorization")).toBe("Bearer 2|interessentin");
+  });
+
   it("sends no Authorization header without API_TOKEN", async () => {
     vi.stubEnv("API_TOKEN", "");
     fetchMock.mockResolvedValue(jsonResponse(200, { data: [] }));

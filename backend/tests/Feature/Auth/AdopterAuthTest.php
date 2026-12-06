@@ -1,6 +1,7 @@
 <?php
 
 use App\Domain\Matching\Adopter;
+use Illuminate\Support\Facades\Artisan;
 use Laravel\Sanctum\PersonalAccessToken;
 
 beforeEach(function () {
@@ -45,4 +46,15 @@ it('throttles repeated login attempts', function () {
     $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'sicher12345'])->assertTooManyRequests();
 });
 
-it('creates a dev token for an adopter via artisan')->todo();
+it('creates a dev token for an adopter via artisan', function () {
+    $adopter = Adopter::factory()->create(['email' => 'mia@example.org']);
+
+    $exitCode = Artisan::call('adopter:token', ['email' => 'mia@example.org']);
+    $plain = trim(collect(explode("\n", Artisan::output()))->last(fn ($line) => str_contains($line, '|')));
+
+    $token = PersonalAccessToken::findToken($plain);
+    expect($exitCode)->toBe(0)
+        ->and($token?->abilities)->toBe(['adopter'])
+        ->and($token?->tokenable->is($adopter))->toBeTrue();
+    expect(Artisan::call('adopter:token', ['email' => 'unbekannt@example.org']))->toBe(1);
+});

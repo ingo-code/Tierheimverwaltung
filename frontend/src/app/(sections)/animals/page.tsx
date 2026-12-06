@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AnimalTable } from "@/components/animals/AnimalTable";
+import { CardDeck } from "@/components/slider/CardDeck";
 import { ButtonLink } from "@/components/ui/Button";
-import { Pagination } from "@/components/ui/Pagination";
-import { listAnimals } from "@/lib/api/animals";
+import { listAnimalCards } from "@/lib/api/animalCards";
 import { navigationItem } from "@/lib/navigation";
+import { loadMoreAnimalCardsAction } from "./actions";
 
-const { label, href } = navigationItem("animals");
+const { label } = navigationItem("animals");
 
 export const metadata: Metadata = { title: label };
 
-/** Bestandsliste (Übergang bis zum Tierslider, TS-F1). */
-export default function AnimalsPage({ searchParams }: PageProps<"/animals">) {
+/** Interner Tierslider (TS-F1): Personal blättert durch alle Tiere im Bestand. */
+export default function AnimalsPage() {
   return (
     <>
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -20,21 +20,21 @@ export default function AnimalsPage({ searchParams }: PageProps<"/animals">) {
       </header>
       {/* Daten kommen bei jedem Aufruf frisch aus Laravel → dynamischer Teil in Suspense */}
       <Suspense fallback={<p className="text-body-md text-ink-muted">Tiere werden geladen …</p>}>
-        <AnimalList searchParams={searchParams} />
+        <AnimalDeck />
       </Suspense>
     </>
   );
 }
 
-async function AnimalList({ searchParams }: Pick<PageProps<"/animals">, "searchParams">) {
-  const { page } = await searchParams;
-  const currentPage = Math.max(1, Number(page) || 1);
-  const { data, meta } = await listAnimals(currentPage);
+async function AnimalDeck() {
+  const firstPage = await listAnimalCards();
 
   return (
-    <div className="flex flex-col gap-6">
-      <AnimalTable animals={data} />
-      <Pagination currentPage={meta.current_page} lastPage={meta.last_page} basePath={href} />
-    </div>
+    <CardDeck
+      mode="browse"
+      initialCards={firstPage.data}
+      initialCursor={firstPage.nextCursor}
+      loadMore={loadMoreAnimalCardsAction}
+    />
   );
 }

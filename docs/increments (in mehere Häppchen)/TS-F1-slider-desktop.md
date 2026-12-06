@@ -14,15 +14,15 @@ Der Kartenstapel aus `docs/design/Tierslider/code.html` exakt nachgebaut, mit Da
 - `/animals` ersetzt die schlichte Liste aus Inkr. 03
 
 ## Akzeptanzkriterien
-- [ ] API-Client `src/lib/api/animalCards.ts`, `src/lib/api/matching.ts` + TS-Typen `AnimalCard`, `PublicAnimalCard`
-- [ ] Hook `useSwipe` (Pointer Events, Schwelle 95 px, Rotation wie in `code.html`) + Vitest
-- [ ] `AnimalCard` (reine Anzeige), `HealthBox` (status → Farbe), `CardDeck` (Stapel top/next/back, Pfeile, Tastatur ← →)
-- [ ] Animationen nach DESIGN.md (`card-swipe` 320 ms, `card-snap` 280 ms), `prefers-reduced-motion` respektiert
-- [ ] Server Action für den Swipe; `409`/`410` → Karte still überspringen; Fehler → „Tierdaten konnten nicht geladen werden – erneut versuchen“
-- [ ] Foto-Platzhalter `#E7E5E4`, wenn `photo_url` null ist
-- [ ] Komponenten-Tests: Gehege-Zeile nur bei vorhandenem `enclosure`; Pfeil rechts im Match-Modus löst `like` aus
-- [ ] Visueller Abgleich mit `code.html` (Desktop)
-- [ ] `npm test` / `lint` / `build` grün
+- [x] API-Client `src/lib/api/animalCards.ts`, `src/lib/api/matching.ts` + TS-Typen `AnimalCard`, `PublicAnimalCard`
+- [x] Hook `useSwipe` (Pointer Events, Schwelle 95 px, Rotation wie in `code.html`) + Vitest
+- [x] `AnimalCard` (reine Anzeige), `HealthBox` (status → Farbe), `CardDeck` (Stapel top/next/back, Pfeile, Tastatur ← →)
+- [x] Animationen nach DESIGN.md (`card-swipe` 320 ms, `card-snap` 280 ms), `prefers-reduced-motion` respektiert
+- [x] Server Action für den Swipe; `409`/`410` → Karte still überspringen; Fehler → „Tierdaten konnten nicht geladen werden – erneut versuchen“
+- [x] Foto-Platzhalter `#E7E5E4`, wenn `photo_url` null ist
+- [x] Komponenten-Tests: Gehege-Zeile nur bei vorhandenem `enclosure`; Pfeil rechts im Match-Modus löst `like` aus
+- [x] Visueller Abgleich mit `code.html` (Desktop)
+- [x] `npm test` / `lint` / `build` grün
 
 ## Lernziel (Next.js)
 Client vs. Server Components, Server Actions, eigener Hook, Pointer Events, testbare Animationen

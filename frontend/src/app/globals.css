@@ -29,6 +29,26 @@
   --color-status-alert: #99231f;
   --color-status-alert-tint: #fbeaea;
 
+  /* Tierslider – Quelle: docs/design/Tierslider/code.html + DESIGN.md */
+  --color-deck-stage: #f4f4f1;
+  --color-deck-ink: #18181b;
+  --color-deck-label: #71717a;
+  --color-deck-value: #27272a;
+  --color-deck-photo: #e7e5e4;
+  --color-deck-arrow-hover: #fafafa;
+  --color-deck-healthy: #22c55e;
+  --color-deck-healthy-tint: #ecfdf5;
+  --color-deck-healthy-ink: #14532d;
+  --color-deck-healthy-line: #bbf7d0;
+  --color-deck-ailment: #ef4444;
+  --color-deck-ailment-tint: #fef2f2;
+  --color-deck-ailment-ink: #7f1d1d;
+  --color-deck-ailment-line: #fecaca;
+  --shadow-deck-card: 0 18px 40px -12px rgb(24 24 27 / 0.14), 0 4px 12px rgb(24 24 27 / 0.05);
+  --shadow-deck-arrow: 0 6px 20px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.05);
+  --shadow-deck-arrow-hover: 0 10px 24px rgb(0 0 0 / 0.11), 0 2px 6px rgb(0 0 0 / 0.06);
+  --ease-deck: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Schriften (Variablen kommen aus next/font in layout.tsx) */
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;

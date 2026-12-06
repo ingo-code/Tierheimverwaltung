@@ -2,7 +2,9 @@
  * Einziger Zugang zur Laravel-API – nur serverseitig verwenden
  * (Server Components, Server Actions). API_URL ist bewusst ohne
  * NEXT_PUBLIC_-Präfix und gelangt so nie in den Browser.
- * API_TOKEN (Personal-Token aus `php artisan staff:token`) ebenso.
+ * Tokens ebenso – bis es Login-Oberflächen gibt (Design fehlt), kommen sie aus der Umgebung:
+ *   API_TOKEN          Personal         (`php artisan staff:token <email>`)
+ *   ADOPTER_API_TOKEN  Interessent:in   (`php artisan adopter:token <email>`)
  */
 
 export type FieldErrors = Record<string, string[]>;
@@ -11,9 +13,18 @@ export type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; errors: FieldErrors };
 
+/** Als wer fragt der Next-Server bei Laravel an? */
+export type ApiActor = "staff" | "adopter";
+
 type ApiRequest = {
   method?: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
   body?: unknown;
+  as?: ApiActor;
+};
+
+const TOKEN_ENV: Record<ApiActor, string> = {
+  staff: "API_TOKEN",
+  adopter: "ADOPTER_API_TOKEN",
 };
 
 /** Unerwartete Antwort (z. B. 500, 404) – wird von error.tsx bzw. dem Aufrufer behandelt. */
@@ -33,10 +44,10 @@ function baseUrl(): string {
 
 export async function apiFetch<T>(
   path: string,
-  { method = "GET", body }: ApiRequest = {},
+  { method = "GET", body, as = "staff" }: ApiRequest = {},
 ): Promise<ApiResult<T>> {
   const headers = new Headers({ Accept: "application/json" });
-  const token = process.env.API_TOKEN;
+  const token = process.env[TOKEN_ENV[as]];
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }

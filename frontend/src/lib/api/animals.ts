@@ -16,25 +16,8 @@ export type Animal = {
   created_at: string;
 };
 
-export type PageMeta = {
-  current_page: number;
-  last_page: number;
-  per_page: number;
-  total: number;
-};
-
-export type Paginated<T> = { data: T[]; meta: PageMeta };
-
 /** Rohe Formulareingaben – geprüft wird ausschließlich in Laravel. */
 export type AnimalInput = Record<string, string | boolean | null>;
-
-export async function listAnimals(page = 1): Promise<Paginated<Animal>> {
-  const result = await apiFetch<Paginated<Animal>>(`/api/animals?page=${page}`);
-  if (!result.ok) {
-    throw new Error("Unerwartete Validierungsantwort beim Auflisten");
-  }
-  return result.data;
-}
 
 export async function createAnimal(input: AnimalInput): Promise<ApiResult<Animal>> {
   const result = await apiFetch<{ data: Animal }>("/api/animals", {

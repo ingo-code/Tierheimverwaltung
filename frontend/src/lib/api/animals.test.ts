@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAnimal, listAnimals, type Animal } from "./animals";
+import { createAnimal, type Animal } from "./animals";
 import { apiFetch } from "./client";
 
 vi.mock("./client", () => ({ apiFetch: vi.fn() }));
@@ -22,14 +22,6 @@ const luna: Animal = {
 
 describe("animals api", () => {
   beforeEach(() => apiFetchMock.mockReset());
-
-  it("lists a page of animals", async () => {
-    const page = { data: [luna], meta: { current_page: 2, last_page: 3, per_page: 20, total: 41 } };
-    apiFetchMock.mockResolvedValue({ ok: true, data: page });
-
-    await expect(listAnimals(2)).resolves.toEqual(page);
-    expect(apiFetchMock).toHaveBeenCalledWith("/api/animals?page=2");
-  });
 
   it("creates an animal and returns it", async () => {
     apiFetchMock.mockResolvedValue({ ok: true, data: { data: luna } });
