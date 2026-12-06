@@ -37,6 +37,16 @@ it('rejects all other new matches of the animal with reason animal_adopted', fun
     }
 });
 
+it('also rejects confirmed matches of other adopters so no match screen shows an adopted animal', function () {
+    $otherConfirmed = AnimalMatch::factory()->confirmed()->for($this->animal)->create();
+
+    $this->postJson("/api/animals/{$this->animal->id}/adopt", ['match_id' => $this->match->id])->assertOk();
+
+    expect($otherConfirmed->fresh())
+        ->status->toBe(MatchStatus::Rejected)
+        ->rejection_reason->toBe(RejectionReason::AnimalAdopted);
+});
+
 it('leaves matches of other animals untouched', function () {
     $foreign = AnimalMatch::factory()->create();
 
@@ -71,5 +81,5 @@ it('refuses to adopt an animal twice', function () {
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['match_id' => 'Dieses Tier ist bereits vermittelt.']);
 
-    expect($second->fresh()->status)->toBe(MatchStatus::Confirmed);
+    expect($second->fresh()->status)->toBe(MatchStatus::Rejected);
 });

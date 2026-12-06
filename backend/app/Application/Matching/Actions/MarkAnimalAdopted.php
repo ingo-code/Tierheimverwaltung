@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Use Case: Vermittlung. Alles oder nichts in EINER Transaktion:
- * Tier → adopted, auslösender Match → adopted, alle übrigen neuen Matches → rejected (F33).
+ * Tier → adopted, auslösender Match → adopted, alle übrigen offenen Matches (new + confirmed) → rejected (F33).
+ * Auch bestätigte, damit kein Match-Screen ein vermitteltes Tier zeigt.
  */
 final class MarkAnimalAdopted
 {
@@ -39,7 +40,7 @@ final class MarkAnimalAdopted
 
             AnimalMatch::query()
                 ->where('animal_id', $animal->id)
-                ->where('status', MatchStatus::New)
+                ->whereIn('status', MatchStatus::open())
                 ->update([
                     'status' => MatchStatus::Rejected,
                     'rejection_reason' => RejectionReason::AnimalAdopted,

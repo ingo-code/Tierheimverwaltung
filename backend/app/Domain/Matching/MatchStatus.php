@@ -15,6 +15,16 @@ enum MatchStatus: string
     case Rejected = 'rejected';
     case Adopted = 'adopted';
 
+    /**
+     * Noch nicht abgeschlossen – solche Matches werden bei einer Vermittlung abgelehnt (F33).
+     *
+     * @return list<self>
+     */
+    public static function open(): array
+    {
+        return [self::New, self::Confirmed];
+    }
+
     public function canTransitionTo(self $target): bool
     {
         return in_array($target, match ($this) {

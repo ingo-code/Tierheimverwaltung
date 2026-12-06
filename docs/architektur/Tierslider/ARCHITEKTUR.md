@@ -108,7 +108,7 @@ matches                      entsteht automatisch aus einem Like
 ```
 
 **Vermittlung (F33):** Wechselt ein Tier auf „vermittelt“, setzt die Action `MarkAnimalAdopted` in derselben Transaktion
-alle offenen Matches (`new`) dieses Tiers auf `rejected` (`handled_by` = die handelnde Person). Der Match, der zur Vermittlung
+alle offenen Matches (`new` und `confirmed`) dieses Tiers auf `rejected` (`handled_by` = die handelnde Person). Der Match, der zur Vermittlung
 geführt hat, wird `adopted`.
 
 **Benachrichtigung (F35):** Wechselt ein Match auf `rejected` (durch das Personal oder automatisch über F33), wird nach dem

@@ -8,7 +8,7 @@ genau einmal im Match-Screen. Wird ein Tier vermittelt, verschwindet es und offe
 - F23: das Personal bestätigt; F34: **alle** Mitarbeitenden dürfen das
 - F27/F29: Match-Screen-Daten inkl. Gehege (`ConfirmedMatchResource`), Gesundheit weiter öffentlich
 - F28: vermittelte Tiere erscheinen nicht mehr als Kandidat; Swipe darauf → `410 Gone`
-- F33: bei Vermittlung werden offene Matches automatisch `rejected` (`rejection_reason = animal_adopted`)
+- F33: bei Vermittlung werden offene Matches (`new` und `confirmed`) automatisch `rejected` (`rejection_reason = animal_adopted`) – auch bestätigte, damit kein Match-Screen ein vermitteltes Tier zeigt
 - Minimaler Tier-Status `in_shelter` | `adopted` (Inkr. 06 erweitert ihn später)
 
 ## Akzeptanzkriterien
@@ -17,7 +17,7 @@ genau einmal im Match-Screen. Wird ein Tier vermittelt, verschwindet es und offe
 - [x] Action `HandleMatch`: `confirmed` oder `rejected` (`rejection_reason = declined`), setzt `handled_by`/`handled_at`;
       nur aus `new` heraus erlaubt, sonst `422`
 - [x] `PATCH /api/matches/{match}` `{status}` (Personal)
-- [x] Action `MarkAnimalAdopted` (Transaktion): Tier → `adopted`, der auslösende Match → `adopted`, alle übrigen `new` → `rejected`
+- [x] Action `MarkAnimalAdopted` (Transaktion): Tier → `adopted`, der auslösende Match → `adopted`, alle übrigen `new` und `confirmed` → `rejected`
 - [x] `POST /api/animals/{animal}/adopt` `{match_id}` (Personal)
 - [x] `POST /api/matching/swipes` auf ein vermitteltes Tier → `410`
 - [x] `GET /api/matching/matches/unseen` (Adopter) → `ConfirmedMatchResource` (nur eigene, `confirmed`, `seen_by_adopter_at` NULL)
