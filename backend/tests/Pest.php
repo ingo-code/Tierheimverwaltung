@@ -17,7 +17,7 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 pest()->use(RefreshDatabase::class)
-    ->in('Feature/Animals', 'Feature/Housing', 'Feature/Health', 'Feature/Media', 'Feature/Slider', 'Feature/Auth', 'Feature/Matching', 'Feature/Matches');
+    ->in('Feature/Animals', 'Feature/Housing', 'Feature/Health', 'Feature/Media', 'Feature/Slider', 'Feature/Auth', 'Feature/Matching', 'Feature/Matches', 'Feature/Console');
 
 // Personal-Bereiche: jeder Test läuft mit einem Personal-Token (Ability „staff“).
 // Zugriffsschutz selbst wird in Feature/Auth getestet.
