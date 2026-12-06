@@ -19,9 +19,12 @@ export default function AnimalsPage() {
         <ButtonLink href="/animals/new">Tier anlegen</ButtonLink>
       </header>
       {/* Daten kommen bei jedem Aufruf frisch aus Laravel → dynamischer Teil in Suspense */}
-      <Suspense fallback={<p className="text-body-md text-ink-muted">Tiere werden geladen …</p>}>
-        <AnimalDeck />
-      </Suspense>
+      {/* Handy: Bühne randlos (gegen px-5 des Layouts), damit die Karte so breit wie möglich bleibt (F25) */}
+      <div className="-mx-5 lg:mx-0">
+        <Suspense fallback={<p className="px-5 text-body-md text-ink-muted lg:px-0">Tiere werden geladen …</p>}>
+          <AnimalDeck />
+        </Suspense>
+      </div>
     </>
   );
 }

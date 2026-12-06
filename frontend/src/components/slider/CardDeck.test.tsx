@@ -37,6 +37,24 @@ describe("CardDeck", () => {
     expect(stack.map((el) => el.style.zIndex)).toEqual(["20", "10", "5"]);
   });
 
+  it("only lets the top card take over touch gestures", () => {
+    render(<CardDeck mode="browse" initialCards={cards(1, 3)} initialCursor={null} loadMore={neverLoad} />);
+
+    const [top, ...rest] = screen.getAllByRole("article", { hidden: true });
+    expect(top).toHaveClass("touch-none");
+    rest.forEach((el) => expect(el).not.toHaveClass("touch-none"));
+  });
+
+  it("reads left arrow, card, right arrow in that order (keyboard and screen reader)", () => {
+    render(<CardDeck mode="match" initialCards={cards(1, 3)} initialCursor={null} loadMore={neverLoad} decide={vi.fn()} />);
+
+    const left = screen.getByRole("button", { name: "Passt nicht" });
+    const article = screen.getByRole("article");
+    const right = screen.getByRole("button", { name: "Interessiert" });
+    expect(left.compareDocumentPosition(article) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(article.compareDocumentPosition(right) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("browses forward and back with arrows and keyboard", () => {
     render(<CardDeck mode="browse" initialCards={cards(1, 5)} initialCursor={null} loadMore={neverLoad} />);
 

@@ -134,18 +134,21 @@ export function CardDeck<T extends DeckCard>({ mode, initialCards, initialCursor
 
   const labels = ARROW_LABELS[mode];
 
+  // Bühne = Container (cqw): Karte min(360px, 100cqw − 2·(40px Pfeil + 8px Abstand)); cqw zählt ohne die 24px Bühnenrand, F15/F25.
+  // Handy: Pfeile 40px direkt neben der Karte; ab md 48px am Bühnenrand wie in code.html.
+
   return (
-    <div className="relative flex h-[580px] w-full items-center justify-center overflow-hidden bg-deck-stage select-none">
+    <div className="@container relative flex w-full items-center justify-center gap-2 overflow-hidden bg-deck-stage px-6 py-10 select-none md:px-0">
       <DeckArrow side="left" label={labels.left} onClick={() => slideOut("left")} disabled={mode === "browse" && !canGoBack} />
 
-      <div className="relative h-[500px] w-[360px]" aria-live="polite">
+      <div className="relative aspect-[360/500] w-[min(360px,100cqw-96px)] shrink-0 md:w-[360px]" aria-live="polite">
         {visible.map((card, offsetInStack) => (
           <article
             key={card.id}
             aria-hidden={offsetInStack > 0}
             aria-label={offsetInStack === 0 ? card.name : undefined}
-            className={`absolute inset-0 flex touch-none flex-col overflow-hidden rounded-[24px] border border-[rgb(24_24_27/0.07)] bg-white shadow-deck-card will-change-transform ${
-              offsetInStack === 0 ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"
+            className={`@container absolute inset-0 flex flex-col overflow-hidden rounded-[24px] border border-[rgb(24_24_27/0.07)] bg-white shadow-deck-card will-change-transform ${
+              offsetInStack === 0 ? "cursor-grab touch-none active:cursor-grabbing" : "pointer-events-none"
             }`}
             style={cardStyle(offsetInStack, { drag: offset, leaving, reducedMotion })}
             {...(offsetInStack === 0 ? handlers : {})}
@@ -220,8 +223,8 @@ function DeckArrow({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className={`focus-ring absolute top-1/2 z-30 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[rgb(24_24_27/0.08)] bg-white text-deck-ink shadow-deck-arrow transition-[scale,background-color,box-shadow] duration-[180ms] ease-deck hover:scale-[1.06] hover:bg-deck-arrow-hover hover:shadow-deck-arrow-hover active:scale-95 disabled:cursor-default disabled:opacity-40 disabled:hover:scale-100 ${
-        side === "left" ? "left-[18px]" : "right-[18px]"
+      className={`focus-ring relative z-30 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[rgb(24_24_27/0.08)] bg-white text-deck-ink shadow-deck-arrow transition-[scale,background-color,box-shadow] duration-[180ms] ease-deck hover:scale-[1.06] hover:bg-deck-arrow-hover hover:shadow-deck-arrow-hover active:scale-95 disabled:cursor-default disabled:opacity-40 disabled:hover:scale-100 md:absolute md:top-1/2 md:size-12 md:-translate-y-1/2 ${
+        side === "left" ? "md:left-[18px]" : "md:right-[18px]"
       }`}
     >
       <svg
