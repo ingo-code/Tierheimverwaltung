@@ -44,3 +44,5 @@ it('throttles repeated login attempts', function () {
 
     $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'sicher12345'])->assertTooManyRequests();
 });
+
+it('creates a dev token for an adopter via artisan')->todo();
