@@ -17,19 +17,13 @@ final class AnimalCardResource extends JsonResource
     /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
-        $enclosure = $this->currentPlacement?->enclosure;
-
         return [
             'id' => $this->id,
             'name' => $this->name,
             'breed' => $this->breed,
             'species' => $this->species->value,
             'photo_url' => $this->primaryPhoto?->url(),
-            'enclosure' => $enclosure === null ? null : [
-                'code' => $enclosure->code,
-                'area' => $enclosure->area->name,
-                'label' => $enclosure->label()->full(),
-            ],
+            'enclosure' => EnclosureLocationResource::makeOrNull($this->currentPlacement?->enclosure),
             'health' => $this->healthSummary()->toArray(),
         ];
     }

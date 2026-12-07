@@ -26,6 +26,20 @@ final class AnimalResource extends JsonResource
             'age_label' => $this->age()?->label(),
             'status' => $this->status->value,
             'created_at' => $this->created_at?->toIso8601String(),
+
+            // Nur in der Detailansicht (ShowAnimal lädt die Relationen) – die Liste bleibt schlank
+            'enclosure' => $this->when(
+                $this->relationLoaded('currentPlacement'),
+                fn () => EnclosureLocationResource::makeOrNull($this->currentPlacement?->enclosure),
+            ),
+            'health' => $this->when(
+                $this->relationLoaded('activeConditions'),
+                fn () => [
+                    ...$this->healthSummary()->toArray(),
+                    'conditions' => HealthConditionResource::collection($this->activeConditions),
+                ],
+            ),
+            'photos' => AnimalPhotoResource::collection($this->whenLoaded('photos')),
         ];
     }
 }

@@ -19,17 +19,18 @@ Geteilt in **04a Backend** und **04b Frontend**, mit Freigabe-Stopp dazwischen.
 - Wiederherstellen (Restore) gibt es vorerst nicht
 
 ## 04a Backend – Akzeptanzkriterien
-- [ ] `GET /api/animals/{animal}` → `200` mit Stammdaten + `enclosure`, `health` (Ampel + offene Zustände), `photos`
-- [ ] Liste `GET /api/animals` bleibt unverändert (keine zusätzlichen Felder / Abfragen)
-- [ ] `PATCH /api/animals/{animal}` → `200` mit aktualisiertem Tier; Validierung wie beim Anlegen (Regeln geteilt)
-- [ ] Tierart-Wechsel bei Tier im Gehege → `422` (`errors.species`)
-- [ ] `DELETE /api/animals/{animal}` → `204`; Soft Delete; offene Gehege-Zuweisung beendet
-- [ ] Gelöschte Tiere: 404 bei Detail/Bearbeiten/Löschen; nicht in Liste, Karten, Kandidaten, Zählern
-- [ ] Matches gelöschter Tiere: nicht in `GET /api/matches` und `unseen`, Bearbeiten/Gesehen/Nachricht → 404
-- [ ] Swipe auf gelöschtes Tier → `422`
-- [ ] Logik in Actions `UpdateAnimal`, `DeleteAnimal`, Query `ShowAnimal`; Controller dünn
-- [ ] Nur Personal (Token mit Ability `staff`)
-- [ ] `php artisan test` und `pint --test` grün
+- [x] `GET /api/animals/{animal}` → `200` mit Stammdaten + `enclosure`, `health` (Ampel + offene Zustände), `photos`
+- [x] Liste `GET /api/animals` bleibt unverändert (keine zusätzlichen Felder / Abfragen)
+- [x] `PATCH /api/animals/{animal}` → `200` mit aktualisiertem Tier; Validierung wie beim Anlegen (Regeln geteilt)
+- [x] Tierart-Wechsel bei Tier im Gehege → `422` (`errors.species`)
+- [x] `DELETE /api/animals/{animal}` → `204`; Soft Delete; offene Gehege-Zuweisung beendet
+- [x] Gelöschte Tiere: 404 bei Detail/Bearbeiten/Löschen; nicht in Liste, Karten, Kandidaten, Zählern
+- [x] Matches gelöschter Tiere: nicht in `GET /api/matches` und `unseen`, Bearbeiten/Gesehen/Nachricht → 404
+- [x] Swipe auf gelöschtes Tier → `422`
+- [x] Logik in Actions `UpdateAnimal`, `DeleteAnimal`, Query `ShowAnimal`; Controller dünn
+- [x] Nur Personal (Token mit Ability `staff`); Rechte werden **vor** dem Route Model Binding geprüft
+      (sonst verrät ein 404 Interessent:innen, welche Tier-IDs es gibt)
+- [x] `php artisan test` und `pint --test` grün
 
 ## 04b Frontend – Akzeptanzkriterien (wartet auf Design)
 - [ ] `/animals/[id]`: Detailseite nach Design

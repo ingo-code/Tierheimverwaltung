@@ -5,9 +5,11 @@ namespace App\Domain\Matching;
 use App\Domain\Animal\Animal;
 use App\Models\User;
 use Database\Factories\AnimalMatchFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Carbon;
 
 /**
@@ -59,6 +61,28 @@ class AnimalMatch extends Model
     public function animal(): BelongsTo
     {
         return $this->belongsTo(Animal::class);
+    }
+
+    /**
+     * 04: Matches zu gelöschten Tieren sind ausgeblendet – in Listen und beim Route Model Binding.
+     * (Der SoftDeletes-Scope von Animal greift nur bei Abfragen, die vom Tier ausgehen.)
+     *
+     * @param  Builder<AnimalMatch>  $query
+     */
+    public function scopeOfExistingAnimal(Builder $query): void
+    {
+        $query->whereHas('animal');
+    }
+
+    /**
+     * {match} in Routen findet nur Matches zu nicht gelöschten Tieren, sonst 404.
+     *
+     * @param  Builder<AnimalMatch>|Relation<AnimalMatch, *, *>  $query
+     * @return Builder<AnimalMatch>|Relation<AnimalMatch, *, *>
+     */
+    public function resolveRouteBindingQuery($query, $value, $field = null)
+    {
+        return parent::resolveRouteBindingQuery($query, $value, $field)->ofExistingAnimal();
     }
 
     /**

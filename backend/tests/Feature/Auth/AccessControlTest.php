@@ -8,6 +8,9 @@ it('requires a token for staff routes', function () {
         $this->getJson($route)->assertUnauthorized();
     }
     $this->postJson('/api/animals', [])->assertUnauthorized();
+    $this->getJson('/api/animals/1')->assertUnauthorized();
+    $this->patchJson('/api/animals/1', [])->assertUnauthorized();
+    $this->deleteJson('/api/animals/1')->assertUnauthorized();
 });
 
 it('forbids adopter tokens on staff routes', function () {
@@ -15,6 +18,7 @@ it('forbids adopter tokens on staff routes', function () {
 
     $this->withToken($token)->getJson('/api/animal-cards')->assertForbidden();
     $this->withToken($token)->getJson('/api/animals')->assertForbidden();
+    $this->withToken($token)->deleteJson('/api/animals/1')->assertForbidden();
 });
 
 it('forbids staff tokens on adopter routes', function () {

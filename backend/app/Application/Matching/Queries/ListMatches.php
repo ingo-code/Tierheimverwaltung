@@ -15,6 +15,7 @@ final class ListMatches
     public function execute(?MatchStatus $status = null): CursorPaginator
     {
         return AnimalMatch::query()
+            ->ofExistingAnimal()
             ->with(['adopter', 'animal.primaryPhoto'])
             ->when($status, fn ($query, $status) => $query->where('status', $status))
             ->orderBy('created_at')

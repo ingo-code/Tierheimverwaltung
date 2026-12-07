@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
@@ -33,6 +34,9 @@ class Animal extends Model
 {
     /** @use HasFactory<AnimalFactory> */
     use HasFactory;
+
+    // 04: delete() setzt nur deleted_at; ein globaler Scope blendet gelöschte Tiere überall aus
+    use SoftDeletes;
 
     protected $fillable = [
         'species',

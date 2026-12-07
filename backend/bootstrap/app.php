@@ -7,6 +7,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
@@ -22,6 +23,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // abilities:staff → Token muss diese Ability haben, sonst 403
         $middleware->alias(['abilities' => CheckAbilities::class]);
+
+        // Erst Rechte prüfen, dann {animal} usw. laden – sonst verrät ein 404, welche IDs es gibt
+        $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: CheckAbilities::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Die API antwortet immer mit JSON (401 statt Weiterleitung auf eine Login-Seite)

@@ -14,6 +14,7 @@ final class ListUnseenMatches
     public function execute(Adopter $adopter): Collection
     {
         return AnimalMatch::query()
+            ->ofExistingAnimal()
             ->with(['adopter', 'animal' => fn ($animal) => $animal->withCardData()])
             ->where('adopter_id', $adopter->id)
             ->where('status', MatchStatus::Confirmed)

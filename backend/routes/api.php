@@ -34,7 +34,7 @@ Route::middleware(['auth:sanctum', 'abilities:staff'])->group(function () {
     Route::get('/staff/me', [StaffAuthController::class, 'me']);
     Route::post('/staff/logout', [StaffAuthController::class, 'logout']);
 
-    Route::apiResource('animals', AnimalController::class)->only(['index', 'store']);
+    Route::apiResource('animals', AnimalController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
     Route::get('/areas', AreaController::class);
 

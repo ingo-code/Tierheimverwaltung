@@ -17,7 +17,8 @@ final class StoreSwipeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'animal_id' => ['required', 'integer', 'exists:animals,id'],
+            // exists prüft die Tabelle direkt – gelöschte Tiere (04) ausdrücklich ausschließen
+            'animal_id' => ['required', 'integer', Rule::exists('animals', 'id')->withoutTrashed()],
             'decision' => ['required', Rule::enum(Decision::class)],
         ];
     }

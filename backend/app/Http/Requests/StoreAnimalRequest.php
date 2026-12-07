@@ -17,6 +17,16 @@ final class StoreAnimalRequest extends FormRequest
     /** @return array<string, mixed> */
     public function rules(): array
     {
+        return self::fieldRules();
+    }
+
+    /**
+     * Regeln pro Feld – EINE Stelle für Anlegen und Bearbeiten (UpdateAnimalRequest).
+     *
+     * @return array<string, list<mixed>>
+     */
+    public static function fieldRules(): array
+    {
         return [
             'species' => ['required', Rule::enum(Species::class)],
             'name' => ['required', 'string', 'max:100'],
