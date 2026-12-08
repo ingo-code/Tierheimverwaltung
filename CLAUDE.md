@@ -25,6 +25,7 @@ docker compose down                        # stoppen
 # Backend (in backend/)
 php artisan migrate                        # Migrationen gegen Dev-DB
 php artisan serve                          # API auf http://localhost:8000
+php artisan queue:work                     # Queue-Worker (Mails, TS-M4) – lokal landen Mails im Log
 php artisan test                           # alle Tests (gegen tierheim_test)
 php artisan test --filter=NameDesTests     # einzelner Test
 ./vendor/bin/pint                          # Code-Style (Lint)
@@ -47,7 +48,15 @@ Datenfluss: Next.js → HTTP/JSON → Route → FormRequest (Validierung) → Co
 → Action (Use Case) → Model → DB, Antwort als API Resource.
 Tests laufen gegen die separate DB `tierheim_test` (siehe `backend/phpunit.xml`).
 
-
+Jedes Teil hat eine Aufgabe. Ein Baustein kümmert sich um genau eine Sache und nicht um alles gleichzeitig.
+Was zusammengehört, kommt zusammen. Alles zu einem Thema (z. B. "Rechnung") liegt an einem Ort.
+Teile wissen wenig voneinander. Sie reden nur über feste Schnittstellen, so wie Steckdose und Stecker.
+Der Kern ist unabhängig. Die eigentlichen Geschäftsregeln hängen nicht von Datenbank, Framework oder Oberfläche ab.
+Abhängigkeiten gehen in eine Richtung. Das, was sich oft ändert, hängt vom Stabilen ab, nicht umgekehrt.
+Keine Kreise. Wenn A von B abhängt, darf B nicht auch von A abhängen.
+Die Struktur spiegelt das Geschäft. Man erkennt am Aufbau, was die Software fachlich tut.
+So einfach wie möglich. Man baut nur das, was wirklich gebraucht wird, und nicht das, was gerade modern ist.
+Änderungen bleiben klein. Eine neue Anforderung soll nur wenige Stellen betreffen.
 
 ## Entwicklungsregeln  
 
