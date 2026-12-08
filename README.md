@@ -6,7 +6,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-266%20gr%C3%BCn-2ea44f)
+![Tests](https://img.shields.io/badge/Tests-268%20gr%C3%BCn-2ea44f)
 
 Eine Full-Stack-Webanwendung für Tierheime: Tiere erfassen, Gehege belegen, Gesundheit im Blick behalten –
 und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ Tier finden.
@@ -22,16 +22,34 @@ und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ 
 
 ## Inhalt
 
+- [Die Idee](#die-idee)
 - [Highlights](#highlights)
 - [Screenshots](#screenshots)
 - [Funktionen](#funktionen)
-- [Architektur](#architektur)
+- [Architektur & Architekturentscheidungen](#architektur--architekturentscheidungen)
 - [Tech-Stack](#tech-stack)
-- [Schnellstart](#schnellstart)
-- [Tests & Qualität](#tests--qualität)
-- [Arbeitsweise](#arbeitsweise)
+- [Schnellstart (Startanleitung)](#schnellstart-startanleitung)
+- [Qualitätssicherung](#qualitätssicherung)
+- [Vorgehen & eingesetzte KI-Werkzeuge](#vorgehen--eingesetzte-ki-werkzeuge)
+- [Bekannte Grenzen der Demo](#bekannte-grenzen-der-demo)
 - [Projektstruktur](#projektstruktur)
 - [Roadmap](#roadmap)
+
+---
+
+## Die Idee
+
+Im Tierheim-Alltag liegt das Wissen über ein Tier oft verstreut: auf Zetteln am Gehege, in Ordnern, in den Köpfen
+einzelner Mitarbeitender. Wer gerade wo untergebracht ist, welches Tier besondere Pflege braucht und wer sich für
+welches Tier interessiert, ist schwer zu überblicken.
+
+Die Demo setzt an zwei Stellen an:
+
+1. **Verwaltung für das Personal** – jedes Tier hat eine zentrale digitale Akte (Stammdaten, Fotos, Gesundheit,
+   Gehege mit Historie). Fachliche Regeln verhindern Fehlbelegungen, z. B. dass eine Katze in einem Hundebereich landet.
+2. **Tierslider für Interessent:innen** – statt einer langen Liste wischen Interessierte wie bei einer Dating-App
+   durch die Tiere. Ein „Like“ wird zum Match, das Personal bestätigt es, und die Person kann dem Tierheim direkt
+   schreiben. So kommt der erste Kontakt niedrigschwellig zustande, und das Personal behält die Kontrolle.
 
 ---
 
@@ -40,7 +58,7 @@ und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ 
 | | |
 |---|---|
 | 🧱 **Clean Architecture in Laravel** | Schichten `Domain` → `Application` (Use Cases) → `Http`. Geschäftsregeln (z. B. erlaubte Match-Übergänge, Gehege-Belegung) liegen im Domain-Kern, nicht im Controller. |
-| ✅ **Konsequent testgetrieben** | **165 Backend-Tests** (Pest, 722 Assertions) und **101 Frontend-Tests** (Vitest + Testing Library). Jedes Feature beginnt mit einem Test-Commit (`test: scaffold …`), dann folgt die Umsetzung (`feat: …`). |
+| ✅ **Konsequent testgetrieben** | **167 Backend-Tests** (Pest, 724 Assertions) und **101 Frontend-Tests** (Vitest + Testing Library). Jedes Feature beginnt mit einem Test-Commit (`test: scaffold …`), dann folgt die Umsetzung (`feat: …`). |
 | 🔀 **Klare Trennung Backend / Frontend** | Laravel enthält die gesamte Logik als REST-API, Next.js ist reine Darstellung (Server Components + Server Actions, Tokens bleiben serverseitig). |
 | 💘 **Tierslider & Matching** | Swipe-Gesten (Maus, Touch, Tastatur), Match-Screen, Nachricht ans Tierheim, Status-Workflow mit Mails über Queues. |
 | 🐘 **PostgreSQL-Features gezielt genutzt** | Partial Unique Indexes (z. B. „ein Tier ist immer nur in *einem* Gehege“), Cursor-Pagination, konstante Query-Anzahl per Test abgesichert (kein N+1). |
@@ -83,7 +101,7 @@ und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ 
 
 ---
 
-## Architektur
+## Architektur & Architekturentscheidungen
 
 ```mermaid
 flowchart LR
@@ -121,6 +139,21 @@ flowchart LR
 
 Die Fachbereiche sind nach dem Geschäft geschnitten: **Animal, Housing, Health, Media, Matching, Slider, Auth**.
 
+### Wichtige Entscheidungen und ihre Gründe
+
+| Entscheidung | Begründung |
+|---|---|
+| **Laravel als reine REST-API, Next.js nur für die Darstellung** | Die gesamte Logik liegt an einer Stelle und wird dort getestet. Das Frontend lässt sich austauschen (z. B. später eine App), ohne Regeln doppelt zu bauen. |
+| **Schichten `Domain` → `Application` → `Http`, Abhängigkeiten nur nach innen** | Geschäftsregeln (Match-Übergänge, Gehege-Belegung, Tierart pro Bereich) hängen nicht von HTTP oder Framework ab und sind ohne Controller testbar. Controller bleiben dünn. |
+| **Ordner nach Fachbereichen** (Animal, Housing, Health, Media, Matching, …) | Alles zu einem Thema liegt zusammen. Eine neue Anforderung betrifft meist nur einen Ordner. |
+| **Actions (schreiben) und Queries (lesen) als Use Cases** | Jeder Use Case hat genau eine Aufgabe und einen sprechenden Namen (`RecordSwipe`, `MarkAnimalAdopted`). |
+| **PostgreSQL statt MySQL/SQLite** | Partial Unique Indexes sichern Regeln direkt in der Datenbank ab (ein Tier ist immer nur in einem Gehege, ein Swipe pro Person und Tier). Tests laufen gegen dieselbe Datenbank wie die Entwicklung. |
+| **Sanctum mit zwei getrennten Guards** (`web` fürs Personal, `adopter` für Interessent:innen) | Personal und Interessent:innen sind fachlich verschiedene Nutzergruppen mit eigenen Daten. Eine Verwechslung der Rechte ist so technisch ausgeschlossen. |
+| **Tokens bleiben serverseitig** (Server Components / Server Actions) | Der Browser sieht nie ein API-Token. |
+| **Gehege-Zuweisung als Historie** (`placements`) statt nur aktuelles Gehege | Nachvollziehbar, wer wann wo war, z. B. für Hygiene und Krankheitsfälle. |
+| **Mails über Queues** | Requests bleiben schnell. Fällt der Mailversand aus, wird er wiederholt. |
+| **Bewusst einfaches Matching** (nur nach Tierart, kein Score) | „So einfach wie möglich“: erst prüfen, ob das Konzept trägt, statt einen Algorithmus auf Vorrat zu bauen. |
+
 Ausführliche Architektur- und Designentscheidungen: [`docs/architektur/Tierslider/ARCHITEKTUR.md`](docs/architektur/Tierslider/ARCHITEKTUR.md),
 Konzept: [`docs/KONZEPT.md`](docs/KONZEPT.md), Design-System: [`docs/Design.md`](docs/Design.md).
 
@@ -138,20 +171,21 @@ Konzept: [`docs/KONZEPT.md`](docs/KONZEPT.md), Design-System: [`docs/Design.md`]
 
 ---
 
-## Schnellstart
+## Schnellstart (Startanleitung)
 
 **Voraussetzungen:** Docker Desktop, PHP 8.2+ mit `pdo_pgsql` und `gd` ([Hinweise](docs/setup/php-gd-bildverarbeitung.md)), Composer, Node.js 20+.
 
 ```bash
 # 1. Datenbank starten (Postgres auf Port 5433, legt auch tierheim_test an)
+cp .env.example .env               # POSTGRES_PASSWORD frei wählen
 docker compose up -d
 
 # 2. Backend
 cd backend
 composer install
-cp .env.example .env
+cp .env.example .env               # DB_PASSWORD = POSTGRES_PASSWORD, optional DEMO_STAFF_PASSWORD
 php artisan key:generate
-php artisan migrate --seed          # Demo-Tiere, Gehege, Fotos, Personal-Konto
+php artisan migrate --seed          # Demo-Tiere, Gehege, Fotos, Personal-Konto (Passwort wird ausgegeben, falls nicht gesetzt)
 php artisan storage:link
 php artisan serve                   # → http://localhost:8000/api/health
 
@@ -170,12 +204,23 @@ Mehr zu den Tokens: [`docs/setup/api-token.md`](docs/setup/api-token.md).
 
 ---
 
-## Tests & Qualität
+## Qualitätssicherung
+
+- **Testgetrieben (TDD):** Jedes Inkrement beginnt mit einem Test-Commit (`test: scaffold …`), danach folgt die
+  Umsetzung (`feat: …`). Merge erst, wenn alle Tests grün sind.
+- **Backend:** 167 Pest-Tests. Feature-Tests prüfen die API von außen (Validierung, Rechte, Statuscodes, JSON-Form),
+  Unit-Tests die Domain-Regeln. Sie laufen gegen eine echte PostgreSQL-Testdatenbank, damit Constraints mitgeprüft werden.
+- **Performance-Regressionen:** Tests prüfen die Anzahl der SQL-Queries (kein N+1).
+- **Frontend:** 101 Vitest-Tests mit React Testing Library (Komponenten, Swipe-Gesten, Formulare, API-Client).
+- **Statische Prüfung:** Laravel Pint (Code-Style), ESLint, TypeScript-Build.
+- **CI:** GitHub Actions führt bei jedem Push und Pull Request Tests, Lint und Build für Backend und Frontend aus.
+- **Review:** Jedes Inkrement wird nach der Umsetzung von mir geprüft und erst dann freigegeben. KI-Code wird nicht ungesehen übernommen.
+- **Keine Geheimnisse im Repository:** Passwörter kommen aus `.env`-Dateien, die nicht versioniert werden.
 
 ```bash
 # Backend (gegen die Datenbank tierheim_test)
 cd backend
-php artisan test                    # 165 Tests
+php artisan test                    # 167 Tests
 ./vendor/bin/pint --test            # Code-Style
 
 # Frontend
@@ -189,10 +234,20 @@ Bei jedem Push und Pull Request laufen alle Tests, Lint und der Build automatisc
 
 ---
 
-## Arbeitsweise
+## Vorgehen & eingesetzte KI-Werkzeuge
 
-Das Projekt ist bewusst als **Lernprojekt** entstanden: Laravel und Next.js lernen, indem ein realistisches Produkt
-in kleinen, überprüfbaren Schritten mit einem KI-Coding-Agenten (Claude Code) gebaut wird.
+### Eingesetzte KI-Werkzeuge
+
+| Werkzeug | Wofür |
+|---|---|
+| **Claude Code** (Anthropic) | Pair-Programmer im Terminal: Konzept und Architektur in Frage-Antwort-Runden schärfen, Inkremente schneiden, Tests und Code schreiben, Reviews, Dokumentation. Gesteuert über feste Regeln in [`CLAUDE.md`](CLAUDE.md) (TDD, Logik nur im Backend, DRY, kein Push auf `main` ohne Freigabe). |
+| **Google Stitch** | Design-Vorlagen je Seite (HTML + Bild), die als verbindliche Vorgabe in `docs/design/` liegen und im Frontend umgesetzt werden. |
+
+### Vorgehen
+
+Das Projekt ist bewusst auch als **Lernprojekt** entstanden: Laravel und Next.js lernen, indem ein realistisches Produkt
+in kleinen, überprüfbaren Schritten mit KI-Unterstützung gebaut wird. Die Entscheidungen treffe ich, die KI setzt um
+und erklärt neue Konzepte.
 
 1. **Konzept & Vision** – [`docs/KONZEPT.md`](docs/KONZEPT.md)
 2. **Feature-Wünsche** – grob beschrieben in `docs/features (was ich gerne hätte)/`
@@ -202,6 +257,22 @@ in kleinen, überprüfbaren Schritten mit einem KI-Coding-Agenten (Claude Code) 
 6. **TDD-Zyklus** – grünes Test-Gerüst → Umsetzung → Tests grün → Freigabe
 
 Die Git-Historie spiegelt das wider: zu jedem Inkrement gibt es einen `test:`- und einen `feat:`-Commit.
+
+---
+
+## Bekannte Grenzen der Demo
+
+- **Kein Login im Frontend:** Login und Registrierung gibt es als API, aber noch nicht als Oberfläche. Das Frontend
+  nutzt feste Tokens aus `.env.local` (eine Mitarbeiterin, eine Interessentin), die per Artisan-Befehl erzeugt werden.
+- **Teilweise nur API:** Gehege, Gesundheitszustände, Fotos und Matches lassen sich bisher nur über die API pflegen.
+  Eine Anfragen-Übersicht für das Personal fehlt noch.
+- **Keine Rollen:** Alle Mitarbeitenden haben bewusst dieselben Rechte (F34).
+- **Nur Hunde und Katzen**, Matching nur nach Tierart, ohne Passungs-Score.
+- **Mails landen lokal im Log** (`MAIL_MAILER=log`). Für echten Versand muss ein SMTP-Dienst eingetragen werden.
+- **Kein Deployment:** Die Demo läuft lokal. Fotos liegen auf der lokalen Disk, nicht in einem Objektspeicher.
+- **Aufnahme-Workflow** (Neuzugang mit Herkunft und Zustand) und Datenschutzfunktionen (z. B. Löschung von Konten)
+  sind noch nicht umgesetzt.
+- **PostgreSQL ist Pflicht**, weil einige Regeln über Postgres-spezifische Indizes abgesichert sind.
 
 ---
 
