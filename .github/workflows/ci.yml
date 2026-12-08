@@ -16,7 +16,8 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_USER: tierheim
-          POSTGRES_PASSWORD: tierheim
+          # Wegwerf-Container nur für die Tests: kein Passwort nötig
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: tierheim_test
         ports:
           - 5433:5432

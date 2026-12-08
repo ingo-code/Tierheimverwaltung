@@ -9,3 +9,6 @@ Thumbs.db
 
 # Lokale Altstände / Experimente
 frontend_kaputt/
+
+# Lokale Geheimnisse (docker compose)
+/.env

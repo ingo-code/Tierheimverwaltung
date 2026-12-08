@@ -9,4 +9,6 @@
 return [
     'mail' => env('SHELTER_MAIL', 'tierheim@example.org'),
     'frontend_url' => rtrim(env('FRONTEND_URL', 'http://localhost:3000'), '/'),
+    // Nur für den StaffSeeder (lokale Entwicklung); niemals einen festen Wert committen
+    'demo_staff_password' => env('DEMO_STAFF_PASSWORD'),
 ];
