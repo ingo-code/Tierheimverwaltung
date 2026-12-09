@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/ui/ComingSoon";
+import { Suspense } from "react";
+import { NewEnclosureForm } from "@/components/boxes/NewEnclosureForm";
+import { getEnclosureFormOptions } from "@/lib/api/enclosures";
+import { createEnclosureAction } from "./actions";
 
 export const metadata: Metadata = { title: "Neues Gehege anlegen" };
 
-/** Platzhalter bis zum Design der Anlegen-Seite (BX-5). */
+/** Neues Gehege anlegen (BX-5): Bereiche und freie Tiere kommen frisch aus Laravel. */
 export default function NewEnclosurePage() {
   return (
-    <div className="p-8">
-      <ComingSoon title="Neues Gehege anlegen" />
-    </div>
+    <Suspense fallback={<p className="p-8 text-sm text-file-ink-muted">Formular wird geladen …</p>}>
+      <NewEnclosureLoader />
+    </Suspense>
   );
+}
+
+async function NewEnclosureLoader() {
+  const options = await getEnclosureFormOptions();
+
+  return <NewEnclosureForm options={options} save={createEnclosureAction} />;
 }

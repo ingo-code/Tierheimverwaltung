@@ -27,6 +27,11 @@ class Enclosure extends Model
 
     use SoftDeletes;
 
+    /** Gehegegröße in m² (BX-5) – gleiche Grenzen wie der Check in der Datenbank. */
+    public const MIN_SIZE = 1;
+
+    public const MAX_SIZE = 99;
+
     protected $fillable = ['area_id', 'code', 'size_m2'];
 
     protected function casts(): array

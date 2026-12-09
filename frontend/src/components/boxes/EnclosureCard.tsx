@@ -12,14 +12,15 @@ import { SupplyGauge } from "./SupplyGauge";
 type EnclosureCardProps = {
   enclosure: EnclosureCardData;
   /** Server Actions je Vorrat: auf 100 % setzen. */
-  refill: Record<SupplyKind, () => Promise<void>>;
+  refill?: Record<SupplyKind, () => Promise<void>>;
   /** Server Action: freies Gehege löschen. */
-  remove: () => Promise<void>;
+  remove?: () => Promise<void>;
 };
 
 /**
  * Gehege-Karte (box_gehege_management.html): Kopf mit Name, Größe, Status und Löschen;
  * links das Gehege als Grundriss mit Tier, rechts oben Wasser, darunter Futter.
+ * Ohne Actions (Live-Vorschau beim Anlegen, neues_gehege_anlegen.html) fehlen Lösch- und Auffüll-Buttons.
  */
 export function EnclosureCard({ enclosure, refill, remove }: EnclosureCardProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -40,6 +41,7 @@ export function EnclosureCard({ enclosure, refill, remove }: EnclosureCardProps)
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <StatusBadge occupied={enclosure.occupied} />
+          {remove && (
           <button
             type="button"
             onClick={() => setConfirmingDelete(true)}
@@ -50,6 +52,7 @@ export function EnclosureCard({ enclosure, refill, remove }: EnclosureCardProps)
           >
             <DeleteIcon size={18} />
           </button>
+          )}
         </div>
       </header>
 
@@ -72,12 +75,12 @@ export function EnclosureCard({ enclosure, refill, remove }: EnclosureCardProps)
         </div>
 
         <div className="col-span-5 flex flex-col justify-between gap-2">
-          <SupplyGauge kind="water" level={enclosure.water} refill={refill.water} />
-          <SupplyGauge kind="food" level={enclosure.food} refill={refill.food} />
+          <SupplyGauge kind="water" level={enclosure.water} refill={refill?.water} />
+          <SupplyGauge kind="food" level={enclosure.food} refill={refill?.food} />
         </div>
       </div>
 
-      {confirmingDelete && (
+      {confirmingDelete && remove && (
         <ConfirmDeleteDialog
           title={`${enclosure.name} entfernen?`}
           text="Das Gehege wird aus der Box-Verwaltung entfernt. Zugewiesene Tiere bleiben erhalten."

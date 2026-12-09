@@ -13,8 +13,8 @@ const KIND = {
 type SupplyGaugeProps = {
   kind: SupplyKind;
   level: SupplyLevel;
-  /** Server Action: Vorrat auf 100 % setzen. */
-  refill: () => Promise<void>;
+  /** Server Action: Vorrat auf 100 % setzen. Fehlt sie (Live-Vorschau), gibt es keinen Button. */
+  refill?: () => Promise<void>;
 };
 
 /** Kachel „Wasser“ bzw. „Futter“ einer Gehege-Karte: Füllstand als Balken + Button „aufgefüllt“. */
@@ -30,9 +30,11 @@ export function SupplyGauge({ kind, level, refill }: SupplyGaugeProps) {
         </div>
         <div className="flex items-center gap-1">
           <span className="font-stitch-mono text-xs leading-4 font-medium tabular-nums text-file-ink">{level.percent}%</span>
-          <form action={refill}>
-            <RefillButton label={label} />
-          </form>
+          {refill && (
+            <form action={refill}>
+              <RefillButton label={label} />
+            </form>
+          )}
         </div>
       </div>
 

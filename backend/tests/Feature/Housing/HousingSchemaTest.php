@@ -7,11 +7,17 @@ use App\Domain\Housing\Placement;
 use App\Domain\Shared\Species;
 use Illuminate\Database\QueryException;
 
-it('rejects duplicate enclosure codes', function () {
+it('rejects duplicate codes among active enclosures', function () {
     Enclosure::factory()->create(['code' => 'A3']);
 
     expect(fn () => Enclosure::factory()->create(['code' => 'A3']))
         ->toThrow(QueryException::class);
+});
+
+it('allows reusing the code of a deleted enclosure', function () {
+    Enclosure::factory()->create(['code' => 'A3'])->delete();
+
+    expect(Enclosure::factory()->create(['code' => 'A3'])->exists)->toBeTrue();
 });
 
 it('rejects enclosures without an existing area', function () {
@@ -19,10 +25,10 @@ it('rejects enclosures without an existing area', function () {
         ->toThrow(QueryException::class);
 });
 
-it('rejects a size outside 1–999 m²', function (int $size) {
+it('rejects a size outside 1–99 m²', function (int $size) {
     expect(fn () => Enclosure::factory()->create(['size_m2' => $size]))
         ->toThrow(QueryException::class);
-})->with([0, 1000]);
+})->with([0, 100]);
 
 it('allows only one open placement per enclosure', function () {
     $enclosure = Enclosure::factory()->create();

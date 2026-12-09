@@ -55,3 +55,26 @@ export async function refillSupply(enclosureId: number, kind: SupplyKind): Promi
 export async function deleteEnclosure(enclosureId: number): Promise<ApiResult<null>> {
   return apiFetch<null>(`/api/enclosures/${enclosureId}`, { method: "DELETE" });
 }
+
+/** Tier ohne Gehege, das in einen Bereich darf (für „Tier zuweisen“). */
+export type PlaceableAnimal = NonNullable<EnclosureCard["animal"]>;
+
+/** Auswahl für „Neues Gehege anlegen“ – Regeln und Grenzen kommen aus Laravel. */
+export type EnclosureFormOptions = {
+  areas: { id: number; name: string; placeable_animals: PlaceableAnimal[] }[];
+  size: { min: number; max: number };
+  /** Ab diesem Wert (≤) gilt ein Vorrat als niedrig – für die Live-Vorschau. */
+  low_threshold: number;
+};
+
+export async function getEnclosureFormOptions(): Promise<EnclosureFormOptions> {
+  const result = await apiFetch<{ data: EnclosureFormOptions }>("/api/enclosures/form-options");
+  if (!result.ok) throw new Error("GET liefert keine Validierungsfehler");
+  return result.data.data;
+}
+
+/** Neues Gehege anlegen – rohe Formulareingaben, geprüft wird ausschließlich in Laravel. */
+export async function createEnclosure(input: FormData): Promise<ApiResult<EnclosureCard>> {
+  const result = await apiFetch<{ data: EnclosureCard }>("/api/enclosures", { method: "POST", body: input });
+  return result.ok ? { ok: true, data: result.data.data } : result;
+}

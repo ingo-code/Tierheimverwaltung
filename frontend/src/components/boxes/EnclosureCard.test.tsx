@@ -76,4 +76,11 @@ describe("EnclosureCard", () => {
     await waitFor(() => expect(refill.food).toHaveBeenCalledOnce());
     expect(refill.water).not.toHaveBeenCalled();
   });
+
+  it("shows no buttons as a preview without actions", () => {
+    render(<EnclosureCard enclosure={free} />);
+
+    expect(screen.getByRole("heading", { level: 2, name: "Gehege F2" })).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
 });

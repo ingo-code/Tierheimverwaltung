@@ -21,6 +21,10 @@ Nach jedem Inkrement: Freigabe-Stopp (CLAUDE.md 2.5).
 | B10 | Tier zuweisen | beim **Gehege anlegen** (optional ein Tier ohne Gehege wählen) |
 | B11 | Anlegen-Seite | eigene Seite `/boxes/new` – **Design lieferst du**, bis dahin Platzhalter |
 | B12 | Top-Navigation | bestehende `TopNav` (Tierheimname · Tier · Mensch · Box), darunter Header aus dem Design |
+| B13 | Gehegename | Feld = Code („G1“), Anzeige „Gehege G1“ |
+| B14 | Tierauswahl | passt sich dem Bereich an (Liste aus Laravel) |
+| B15 | Code nach Löschen | wieder verwendbar |
+| B16 | Größe | 1–99 m² (ersetzt 1–999 aus B9) |
 
 ## Inkremente
 
@@ -30,4 +34,4 @@ Nach jedem Inkrement: Freigabe-Stopp (CLAUDE.md 2.5).
 | `BX-2-fuellstaende.md` | Wasser/Futter: Berechnung + „Aufgefüllt“ | BX-1 |
 | `BX-3-gehege-api.md` | `GET /api/enclosures` (Seiten + Zähler), `DELETE` | BX-1, BX-2 |
 | `BX-4-box-seite.md` | Next.js-Seite `/boxes` nach Design | BX-3 |
-| `BX-5-gehege-anlegen.md` | `/boxes/new` + `POST /api/enclosures` | BX-4, **dein Design** |
+| `BX-5-gehege-anlegen.md` | `/boxes/new` + `POST /api/enclosures` | BX-4, Design `neues_gehege_anlegen.html` |

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiFetch } from "./client";
-import { deleteEnclosure, listEnclosures, refillSupply, type EnclosurePage } from "./enclosures";
+import { createEnclosure, deleteEnclosure, getEnclosureFormOptions, listEnclosures, refillSupply, type EnclosurePage } from "./enclosures";
 
 vi.mock("./client", () => ({ apiFetch: vi.fn() }));
 const apiFetchMock = vi.mocked(apiFetch);
@@ -46,5 +46,23 @@ describe("enclosures api", () => {
 
     await expect(deleteEnclosure(3)).resolves.toEqual({ ok: false, errors });
     expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures/3", { method: "DELETE" });
+  });
+
+  it("loads the form options", async () => {
+    const options = { areas: [], size: { min: 1, max: 99 }, low_threshold: 25 };
+    apiFetchMock.mockResolvedValue({ ok: true, data: { data: options } });
+
+    await expect(getEnclosureFormOptions()).resolves.toEqual(options);
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures/form-options");
+  });
+
+  it("creates an enclosure or passes field errors on", async () => {
+    const input = new FormData();
+    input.set("code", "G1");
+    const errors = { code: ["vergeben"] };
+    apiFetchMock.mockResolvedValue({ ok: false, errors });
+
+    await expect(createEnclosure(input)).resolves.toEqual({ ok: false, errors });
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures", { method: "POST", body: input });
   });
 });

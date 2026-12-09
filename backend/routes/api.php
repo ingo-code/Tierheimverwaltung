@@ -10,6 +10,7 @@ use App\Http\Controllers\AnimalPhotoController;
 use App\Http\Controllers\AnimalPlacementController;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\EnclosureController;
+use App\Http\Controllers\EnclosureFormOptionsController;
 use App\Http\Controllers\EnclosureRefillController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MatchController;
@@ -39,7 +40,8 @@ Route::middleware(['auth:sanctum', 'abilities:staff'])->group(function () {
     Route::apiResource('animals', AnimalController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
     Route::get('/areas', AreaController::class);
-    Route::apiResource('enclosures', EnclosureController::class)->only(['index', 'destroy']);
+    Route::get('/enclosures/form-options', EnclosureFormOptionsController::class);
+    Route::apiResource('enclosures', EnclosureController::class)->only(['index', 'store', 'destroy']);
     Route::post('/enclosures/{enclosure}/refills', EnclosureRefillController::class);
 
     // Interner Tierslider

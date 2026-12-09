@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState, type ReactNode } from "react";
+import { useActionState, useState } from "react";
 import { ConfirmDeleteDialog } from "@/components/ui/ConfirmDeleteDialog";
-import { FieldErrors } from "@/components/ui/FileDropzone";
+import { Field } from "@/components/ui/StitchField";
 import { sexOptions, speciesOptions } from "@/lib/animalOptions";
 import { primaryPhoto, type AnimalDetail } from "@/lib/api/animals";
 import type { AnimalFormState } from "./AnimalForm";
@@ -196,49 +196,4 @@ export function AnimalFile({ animal, save, remove }: AnimalFileProps) {
   );
 }
 
-type FieldAttributes = {
-  id: string;
-  name: string;
-  required?: boolean;
-  "aria-invalid"?: true;
-  "aria-describedby"?: string;
-};
-
 /** Label + Feld + Fehler in der Optik der Tierakte (barrierefrei verknüpft wie FormField). */
-function Field({
-  label,
-  name,
-  error,
-  hint,
-  required,
-  children,
-}: {
-  label: string;
-  name: string;
-  error?: string;
-  /** Zusatzinfo unter dem Feld (z. B. Trinkwasser aus Laravel), per aria-describedby verknüpft. */
-  hint?: string;
-  required?: boolean;
-  children: (field: FieldAttributes) => ReactNode;
-}) {
-  const id = `field-${name}`;
-  const errorId = `${id}-error`;
-  const hintId = `${id}-hint`;
-  const describedBy = [error && errorId, hint && hintId].filter(Boolean).join(" ") || undefined;
-
-  return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm leading-[18px] tracking-[0.1px] text-file-ink">
-        {label}
-        {required && <span className="text-file-error">*</span>}
-      </label>
-      {children({ id, name, required, "aria-describedby": describedBy, ...(error ? { "aria-invalid": true } : {}) })}
-      {error && <FieldErrors id={errorId} errors={[error]} className="text-xs leading-4 text-file-error" />}
-      {hint && (
-        <p id={hintId} className="text-xs leading-4 tracking-[0.2px] text-file-ink-muted">
-          {hint}
-        </p>
-      )}
-    </div>
-  );
-}

@@ -12,6 +12,9 @@ final class ListEnclosures
 
     public const DEFAULT_PAGE_SIZE = 6;
 
+    /** Relationen, die EnclosureOverviewResource braucht (auch nach dem Anlegen). */
+    public const CARD_RELATIONS = ['area', 'placements', 'supplyReadings', 'currentPlacement.animal.primaryPhoto'];
+
     /** @return LengthAwarePaginator<int, Enclosure> */
     public function execute(int $perPage = self::DEFAULT_PAGE_SIZE): LengthAwarePaginator
     {
@@ -20,7 +23,7 @@ final class ListEnclosures
             ->join('areas', 'areas.id', '=', 'enclosures.area_id')
             ->orderBy('areas.name')
             ->orderBy('enclosures.code')
-            ->with(['area', 'placements', 'supplyReadings', 'currentPlacement.animal.primaryPhoto'])
+            ->with(self::CARD_RELATIONS)
             ->paginate($perPage);
     }
 
