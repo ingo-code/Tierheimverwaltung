@@ -8,6 +8,7 @@ function card(id: number, occupied: boolean): EnclosureCard {
     id,
     code: `A${id}`,
     name: `Gehege A${id}`,
+    area_id: 1,
     area: "Hundeauslauf",
     size_m2: 20,
     occupied,
@@ -28,6 +29,8 @@ function renderBoxes(data = page()) {
   const actions = {
     refill: vi.fn<(...args: unknown[]) => Promise<void>>(() => Promise.resolve()),
     remove: vi.fn<(...args: unknown[]) => Promise<void>>(() => Promise.resolve()),
+    assign: vi.fn<(...args: unknown[]) => Promise<{ errors: Record<string, string[]> }>>(() => Promise.resolve({ errors: {} })),
+    placeableAnimals: { 1: [{ id: 7, name: "Balu", species_label: "Hund", photo_url: null }] },
   };
   render(<BoxManagement page={data} {...actions} />);
   return actions;
@@ -92,5 +95,18 @@ describe("BoxManagement", () => {
     fireEvent.click(screen.getByRole("button", { name: "Gehege A2 löschen" }));
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Gehege löschen" }));
     await waitFor(() => expect(remove.mock.calls[0]?.[0]).toBe(2));
+  });
+
+  it("lets staff put a fitting animal into a free enclosure", async () => {
+    const { assign } = renderBoxes();
+
+    expect(screen.queryByRole("button", { name: "Tier in Gehege A1 setzen" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Tier in Gehege A2 setzen" }));
+    const dialog = screen.getByRole("dialog");
+    fireEvent.change(within(dialog).getByLabelText(/^Tier/), { target: { value: "7" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Zuweisen" }));
+
+    await waitFor(() => expect(assign).toHaveBeenCalledOnce());
+    expect(assign.mock.calls[0][0]).toBe(2); // gebunden an das Gehege
   });
 });

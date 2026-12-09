@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiFetch } from "./client";
-import { createEnclosure, deleteEnclosure, getEnclosureFormOptions, listEnclosures, refillSupply, type EnclosurePage } from "./enclosures";
+import { createEnclosure, deleteEnclosure, getEnclosureFormOptions, listEnclosures, placeAnimal, refillSupply, type EnclosurePage } from "./enclosures";
 
 vi.mock("./client", () => ({ apiFetch: vi.fn() }));
 const apiFetchMock = vi.mocked(apiFetch);
@@ -64,5 +64,15 @@ describe("enclosures api", () => {
 
     await expect(createEnclosure(input)).resolves.toEqual({ ok: false, errors });
     expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures", { method: "POST", body: input });
+  });
+
+  it("places an animal into an enclosure via the placement endpoint", async () => {
+    apiFetchMock.mockResolvedValue({ ok: true, data: { data: {} } });
+
+    await expect(placeAnimal(7, 3)).resolves.toEqual({ ok: true, data: null });
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/animals/7/placements", {
+      method: "POST",
+      body: { enclosure_id: 3, reason: "Auf der Box-Seite zugewiesen" },
+    });
   });
 });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { pillClasses } from "@/components/ui/pillClasses";
-import type { EnclosurePage, SupplyKind } from "@/lib/api/enclosures";
+import type { EnclosurePage, PlaceableAnimal, SupplyKind } from "@/lib/api/enclosures";
+import type { AssignAnimalState } from "./AssignAnimalDialog";
 import { AddIcon, ChevronLeftIcon, ChevronRightIcon, FenceIcon } from "./BoxIcons";
 import { EnclosureCard } from "./EnclosureCard";
 
@@ -10,6 +11,10 @@ type BoxManagementProps = {
   refill: (enclosureId: number, kind: SupplyKind) => Promise<void>;
   /** Server Action: freies Gehege löschen. */
   remove: (enclosureId: number) => Promise<void>;
+  /** Server Action: Tier ohne Gehege in ein freies Gehege setzen (BX-6). */
+  assign: (enclosureId: number, state: AssignAnimalState, formData: FormData) => Promise<AssignAnimalState>;
+  /** Passende Tiere ohne Gehege je Bereich (area_id) – aus Laravel (form-options). */
+  placeableAnimals: Record<number, PlaceableAnimal[]>;
 };
 
 /** Link auf die Box-Seite – Seitengröße und Seite stehen in der URL. */
@@ -18,7 +23,7 @@ function boxesHref(perPage: number, page?: number): string {
 }
 
 /** Box- & Gehege-Management (docs/design/Gehäge/box_gehege_management.html). Zeigt nur an, was Laravel liefert. */
-export function BoxManagement({ page, refill, remove }: BoxManagementProps) {
+export function BoxManagement({ page, refill, remove, assign, placeableAnimals }: BoxManagementProps) {
   const { meta } = page;
 
   return (
@@ -66,6 +71,7 @@ export function BoxManagement({ page, refill, remove }: BoxManagementProps) {
               enclosure={enclosure}
               refill={{ water: refill.bind(null, enclosure.id, "water"), food: refill.bind(null, enclosure.id, "food") }}
               remove={remove.bind(null, enclosure.id)}
+              assignable={{ animals: placeableAnimals[enclosure.area_id] ?? [], assign: assign.bind(null, enclosure.id) }}
             />
           ))}
         </div>

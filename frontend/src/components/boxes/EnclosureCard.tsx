@@ -5,8 +5,9 @@ import { useState } from "react";
 import { DeleteIcon } from "@/components/icons/DeleteIcon";
 import { ConfirmDeleteDialog } from "@/components/ui/ConfirmDeleteDialog";
 import { pillClasses } from "@/components/ui/pillClasses";
-import type { EnclosureCard as EnclosureCardData, SupplyKind } from "@/lib/api/enclosures";
-import { EmptyBoxIcon } from "./BoxIcons";
+import type { EnclosureCard as EnclosureCardData, PlaceableAnimal, SupplyKind } from "@/lib/api/enclosures";
+import { AssignAnimalDialog, type AssignAnimal } from "./AssignAnimalDialog";
+import { AddIcon, EmptyBoxIcon } from "./BoxIcons";
 import { SupplyGauge } from "./SupplyGauge";
 
 type EnclosureCardProps = {
@@ -15,6 +16,8 @@ type EnclosureCardProps = {
   refill?: Record<SupplyKind, () => Promise<void>>;
   /** Server Action: freies Gehege löschen. */
   remove?: () => Promise<void>;
+  /** Tier zuweisen (BX-6): passende Tiere ohne Gehege + Server Action. Nur bei freien Gehegen genutzt. */
+  assignable?: { animals: PlaceableAnimal[]; assign: AssignAnimal };
 };
 
 /**
@@ -22,8 +25,10 @@ type EnclosureCardProps = {
  * links das Gehege als Grundriss mit Tier, rechts oben Wasser, darunter Futter.
  * Ohne Actions (Live-Vorschau beim Anlegen, neues_gehege_anlegen.html) fehlen Lösch- und Auffüll-Buttons.
  */
-export function EnclosureCard({ enclosure, refill, remove }: EnclosureCardProps) {
+export function EnclosureCard({ enclosure, refill, remove, assignable }: EnclosureCardProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [assigning, setAssigning] = useState(false);
+  const canAssign = !enclosure.occupied && assignable !== undefined;
   const { animal } = enclosure;
   const animalLabel = animal ? `${animal.name} · ${animal.species_label}` : null;
 
@@ -41,6 +46,19 @@ export function EnclosureCard({ enclosure, refill, remove }: EnclosureCardProps)
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <StatusBadge occupied={enclosure.occupied} />
+          {canAssign && (
+            <button
+              type="button"
+              onClick={() => setAssigning(true)}
+              disabled={assignable.animals.length === 0}
+              aria-label={`Tier in ${enclosure.name} setzen`}
+              title={assignable.animals.length === 0 ? "Kein passendes Tier ohne Gehege" : `Tier in ${enclosure.name} setzen`}
+              className={`${pillClasses} gap-1 bg-match-primary px-2 py-1 text-xs leading-4 tracking-[0.2px] text-white hover:bg-match-primary-container disabled:pointer-events-none disabled:opacity-40`}
+            >
+              <AddIcon size={14} />
+              Tier
+            </button>
+          )}
           {remove && (
           <button
             type="button"
@@ -79,6 +97,15 @@ export function EnclosureCard({ enclosure, refill, remove }: EnclosureCardProps)
           <SupplyGauge kind="food" level={enclosure.food} refill={refill?.food} />
         </div>
       </div>
+
+      {assigning && canAssign && (
+        <AssignAnimalDialog
+          enclosureName={enclosure.name}
+          animals={assignable.animals}
+          assign={assignable.assign}
+          onClose={() => setAssigning(false)}
+        />
+      )}
 
       {confirmingDelete && remove && (
         <ConfirmDeleteDialog

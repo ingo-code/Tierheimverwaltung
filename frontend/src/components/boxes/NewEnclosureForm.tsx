@@ -50,6 +50,7 @@ export function NewEnclosureForm({ options, save }: NewEnclosureFormProps) {
     id: 0,
     code,
     name: code.trim() ? `Gehege ${code.trim()}` : "Neues Gehege",
+    area_id: area?.id ?? 0,
     area: area?.name ?? "",
     size_m2: Number(size) || 0,
     occupied: animal !== null,

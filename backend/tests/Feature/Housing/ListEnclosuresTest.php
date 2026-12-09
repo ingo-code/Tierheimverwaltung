@@ -38,6 +38,7 @@ it('lists an occupied enclosure with animal, photo and supplies', function () {
             'id' => $a3->id,
             'code' => 'A3',
             'name' => 'Gehege A3',
+            'area_id' => $this->dogs->id,
             'area' => 'Hundeauslauf',
             'size_m2' => 24,
             'occupied' => true,

@@ -7,6 +7,7 @@ const occupied: EnclosureCardData = {
   id: 1,
   code: "A3",
   name: "Gehege A3",
+  area_id: 1,
   area: "Hundeauslauf",
   size_m2: 24,
   occupied: true,
@@ -82,5 +83,61 @@ describe("EnclosureCard", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Gehege F2" })).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  describe("assigning an animal", () => {
+    const balu = { id: 7, name: "Balu", species_label: "Hund", photo_url: null };
+
+    function renderAssignable(animals = [balu], assign = vi.fn(() => Promise.resolve({ errors: {} }))) {
+      render(<EnclosureCard enclosure={free} assignable={{ animals, assign }} />);
+      return assign;
+    }
+
+    it("offers '+ Tier' on a free enclosure and lists only the given animals", () => {
+      renderAssignable();
+
+      fireEvent.click(screen.getByRole("button", { name: "Tier in Gehege F2 setzen" }));
+
+      const dialog = screen.getByRole("dialog", { name: "Tier in Gehege F2 setzen" });
+      expect(within(dialog).getAllByRole("option").map((option) => option.textContent)).toEqual(["Bitte wählen", "Balu · Hund"]);
+    });
+
+    it("assigns the chosen animal and closes the dialog", async () => {
+      const assign = renderAssignable();
+
+      fireEvent.click(screen.getByRole("button", { name: "Tier in Gehege F2 setzen" }));
+      const dialog = screen.getByRole("dialog");
+      fireEvent.change(within(dialog).getByLabelText(/^Tier/), { target: { value: "7" } });
+      fireEvent.click(within(dialog).getByRole("button", { name: "Zuweisen" }));
+
+      await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      expect((assign.mock.calls[0] as unknown[])[1]).toBeInstanceOf(FormData);
+      expect(((assign.mock.calls[0] as unknown[])[1] as FormData).get("animal_id")).toBe("7");
+    });
+
+    it("keeps the dialog open and shows Laravel's message on failure", async () => {
+      renderAssignable([balu], vi.fn(() => Promise.resolve({ errors: { enclosure_id: ["Gehege F2 ist bereits belegt."] } })));
+
+      fireEvent.click(screen.getByRole("button", { name: "Tier in Gehege F2 setzen" }));
+      const dialog = screen.getByRole("dialog");
+      fireEvent.change(within(dialog).getByLabelText(/^Tier/), { target: { value: "7" } });
+      fireEvent.click(within(dialog).getByRole("button", { name: "Zuweisen" }));
+
+      expect(await within(dialog).findByText("Gehege F2 ist bereits belegt.")).toBeInTheDocument();
+    });
+
+    it("disables '+ Tier' when no animal fits", () => {
+      renderAssignable([]);
+
+      const button = screen.getByRole("button", { name: "Tier in Gehege F2 setzen" });
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute("title", "Kein passendes Tier ohne Gehege");
+    });
+
+    it("shows no '+ Tier' on an occupied enclosure", () => {
+      render(<EnclosureCard enclosure={occupied} assignable={{ animals: [balu], assign: vi.fn() }} />);
+
+      expect(screen.queryByRole("button", { name: /Tier in/ })).not.toBeInTheDocument();
+    });
   });
 });

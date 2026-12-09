@@ -25,6 +25,10 @@ Nach jedem Inkrement: Freigabe-Stopp (CLAUDE.md 2.5).
 | B14 | Tierauswahl | passt sich dem Bereich an (Liste aus Laravel) |
 | B15 | Code nach Löschen | wieder verwendbar |
 | B16 | Größe | 1–99 m² (ersetzt 1–999 aus B9) |
+| B17 | Tier zuweisen (bestehendes Gehege) | Button „+ Tier“ im Kartenkopf → Dialog |
+| B18 | Auswahl | nur Tiere ohne Gehege, passend zum Bereich |
+| B19 | Herausnehmen/Umsetzen | später (Global) |
+| B20 | Dialog-Design | Stil des Lösch-Dialogs (gemeinsamer `DialogShell`) |
 
 ## Inkremente
 
@@ -35,3 +39,4 @@ Nach jedem Inkrement: Freigabe-Stopp (CLAUDE.md 2.5).
 | `BX-3-gehege-api.md` | `GET /api/enclosures` (Seiten + Zähler), `DELETE` | BX-1, BX-2 |
 | `BX-4-box-seite.md` | Next.js-Seite `/boxes` nach Design | BX-3 |
 | `BX-5-gehege-anlegen.md` | `/boxes/new` + `POST /api/enclosures` | BX-4, Design `neues_gehege_anlegen.html` |
+| `BX-6-tier-zuweisen.md` | „+ Tier“ auf freien Gehegen | BX-5 |

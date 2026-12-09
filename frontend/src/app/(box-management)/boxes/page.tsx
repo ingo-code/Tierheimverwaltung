@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BoxManagement } from "@/components/boxes/BoxManagement";
-import { listEnclosures } from "@/lib/api/enclosures";
+import { getEnclosureFormOptions, listEnclosures } from "@/lib/api/enclosures";
 import { navigationItem } from "@/lib/navigation";
-import { deleteEnclosureAction, refillSupplyAction } from "./actions";
+import { assignAnimalAction, deleteEnclosureAction, refillSupplyAction } from "./actions";
 
 const { label } = navigationItem("boxes");
 
@@ -21,9 +21,22 @@ export default function BoxesPage({ searchParams }: PageProps<"/boxes">) {
 
 async function BoxesLoader({ searchParams }: Pick<PageProps<"/boxes">, "searchParams">) {
   const { per_page, page } = await searchParams;
-  const enclosures = await listEnclosures({ per_page: first(per_page), page: first(page) });
+  // parallel laden: Gehege-Seite + passende Tiere ohne Gehege je Bereich (für „+ Tier“)
+  const [enclosures, options] = await Promise.all([
+    listEnclosures({ per_page: first(per_page), page: first(page) }),
+    getEnclosureFormOptions(),
+  ]);
+  const placeableAnimals = Object.fromEntries(options.areas.map((area) => [area.id, area.placeable_animals]));
 
-  return <BoxManagement page={enclosures} refill={refillSupplyAction} remove={deleteEnclosureAction} />;
+  return (
+    <BoxManagement
+      page={enclosures}
+      refill={refillSupplyAction}
+      remove={deleteEnclosureAction}
+      assign={assignAnimalAction}
+      placeableAnimals={placeableAnimals}
+    />
+  );
 }
 
 function first(value: string | string[] | undefined): string | undefined {

@@ -11,6 +11,7 @@ export type EnclosureCard = {
   id: number;
   code: string;
   name: string;
+  area_id: number;
   area: string;
   size_m2: number;
   occupied: boolean;
@@ -77,4 +78,13 @@ export async function getEnclosureFormOptions(): Promise<EnclosureFormOptions> {
 export async function createEnclosure(input: FormData): Promise<ApiResult<EnclosureCard>> {
   const result = await apiFetch<{ data: EnclosureCard }>("/api/enclosures", { method: "POST", body: input });
   return result.ok ? { ok: true, data: result.data.data } : result;
+}
+
+/** Tier ohne Gehege in ein freies Gehege setzen – nutzt den Placement-Endpunkt (TS-S2) mit allen Regeln. */
+export async function placeAnimal(animalId: number, enclosureId: number): Promise<ApiResult<null>> {
+  const result = await apiFetch(`/api/animals/${animalId}/placements`, {
+    method: "POST",
+    body: { enclosure_id: enclosureId, reason: "Auf der Box-Seite zugewiesen" },
+  });
+  return result.ok ? { ok: true, data: null } : result;
 }

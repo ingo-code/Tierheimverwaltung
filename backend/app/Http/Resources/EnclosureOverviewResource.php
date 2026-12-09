@@ -23,6 +23,7 @@ final class EnclosureOverviewResource extends JsonResource
             'id' => $this->id,
             'code' => $this->code,
             'name' => $this->label()->short(),
+            'area_id' => $this->area_id, // Frontend findet damit die passenden Tiere (form-options)
             'area' => $this->area->name,
             'size_m2' => $this->size_m2,
             'occupied' => $animal !== null,
