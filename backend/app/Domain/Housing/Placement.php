@@ -2,6 +2,7 @@
 
 namespace App\Domain\Housing;
 
+use App\Domain\Animal\Animal;
 use Carbon\CarbonImmutable;
 use Database\Factories\PlacementFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -37,6 +38,12 @@ class Placement extends Model
             'placed_at' => 'immutable_datetime',
             'removed_at' => 'immutable_datetime',
         ];
+    }
+
+    /** @return BelongsTo<Animal, $this> */
+    public function animal(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class);
     }
 
     /** @return BelongsTo<Enclosure, $this> */

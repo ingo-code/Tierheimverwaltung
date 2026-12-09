@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -43,6 +44,16 @@ class Enclosure extends Model
     public function placements(): HasMany
     {
         return $this->hasMany(Placement::class);
+    }
+
+    /**
+     * Aufenthalt des Tieres, das gerade hier wohnt (höchstens einer, BX-1).
+     *
+     * @return HasOne<Placement, $this>
+     */
+    public function currentPlacement(): HasOne
+    {
+        return $this->hasOne(Placement::class)->whereNull('removed_at');
     }
 
     /** @return HasMany<SupplyReading, $this> */
