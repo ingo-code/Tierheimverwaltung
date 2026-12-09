@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
+import { ConfirmDeleteDialog } from "@/components/ui/ConfirmDeleteDialog";
 import { FieldErrors } from "@/components/ui/FileDropzone";
 import { sexOptions, speciesOptions } from "@/lib/animalOptions";
 import { primaryPhoto, type AnimalDetail } from "@/lib/api/animals";
 import type { AnimalFormState } from "./AnimalForm";
 import { ArrowBackIcon, CheckIcon } from "./AnimalFileIcons";
-import { DeleteAnimalDialog } from "./DeleteAnimalDialog";
 import { PhotoPanel } from "./PhotoPanel";
 import { fileInputClasses, pillClasses } from "./animalFileStyles";
 
@@ -184,7 +184,13 @@ export function AnimalFile({ animal, save, remove }: AnimalFileProps) {
       </form>
 
       {confirmingDelete && (
-        <DeleteAnimalDialog name={animal.name} onCancel={() => setConfirmingDelete(false)} onConfirm={remove} />
+        <ConfirmDeleteDialog
+          title={`${animal.name} löschen?`}
+          text="Das Tier verschwindet aus Slider, Matching und Listen, ein Gehege-Platz wird frei. Die Akte bleibt im Hintergrund gespeichert."
+          confirmLabel="Tier löschen"
+          onCancel={() => setConfirmingDelete(false)}
+          onConfirm={remove}
+        />
       )}
     </>
   );

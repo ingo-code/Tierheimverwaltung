@@ -3,7 +3,8 @@
 import { FieldErrors } from "@/components/ui/FileDropzone";
 import { useFilePicker } from "@/components/ui/useFilePicker";
 import { primaryPhoto, type AnimalDetail } from "@/lib/api/animals";
-import { AddPhotoIcon, DeleteIcon, EditIcon } from "./AnimalFileIcons";
+import { DeleteIcon } from "@/components/icons/DeleteIcon";
+import { AddPhotoIcon, EditIcon } from "./AnimalFileIcons";
 import { pillClasses } from "./animalFileStyles";
 
 /** Ganzes Tier zeigen: natürliches Seitenverhältnis, nichts abgeschnitten, Höhe begrenzt. */

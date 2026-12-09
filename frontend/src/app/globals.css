@@ -69,6 +69,11 @@
   --color-file-error: #ba1a1a;
   --color-file-error-container: #ffdad6;
   --color-file-on-error-container: #93000a;
+  /* Box-Verwaltung – Quelle: docs/design/Gehäge/box_gehege_management.html
+     (Flächen/Fehler = file-*, primary = match-primary, Belegt/Frei-Grün = deck-healthy-*, Rot = deck-ailment) */
+  --color-box-secondary: #50625c;
+  --color-box-outline: #707975;
+  --font-stitch-mono: var(--font-red-hat-mono), monospace;
   --font-match-display: var(--font-instrument), sans-serif;
   --font-match-body: var(--font-alata), sans-serif;
   --animate-surface-enter: surface-enter 240ms cubic-bezier(0.2, 0, 0, 1);

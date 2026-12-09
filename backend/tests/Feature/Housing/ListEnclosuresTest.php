@@ -73,7 +73,8 @@ it('sorts by area and code, pages with 6 by default and counts all enclosures', 
         ->assertJsonPath('data.*.code', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
         ->assertJsonPath('meta.per_page', 6)
         ->assertJsonPath('meta.last_page', 2)
-        ->assertJsonPath('meta.summary', ['occupied' => 2, 'free' => 6]);
+        ->assertJsonPath('meta.summary', ['occupied' => 2, 'free' => 6])
+        ->assertJsonPath('meta.page_sizes', [2, 4, 6, 8]);
 
     $this->getJson('/api/enclosures?per_page=2&page=4')
         ->assertOk()

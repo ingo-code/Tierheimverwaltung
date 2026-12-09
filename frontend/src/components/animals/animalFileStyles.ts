@@ -1,8 +1,7 @@
 /** Gemeinsame Klassen der Tierakte (tier_detail_bearbeiten.html). */
 
-/** Runde Buttons/Links: Pill-Form, Fokusring, Farbwechsel 120 ms. */
-export const pillClasses =
-  "focus-ring inline-flex items-center justify-center rounded-full transition-colors duration-[120ms] ease-out";
+/** Runde Buttons/Links – gemeinsam mit der Box-Verwaltung, daher in components/ui. */
+export { pillClasses } from "@/components/ui/pillClasses";
 
 /** Inputs und Selects: rounded 14px, heller Hintergrund, Rahmen outline-variant, Fokus in primary. */
 export const fileInputClasses =

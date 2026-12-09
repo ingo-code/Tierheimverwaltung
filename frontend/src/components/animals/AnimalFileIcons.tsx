@@ -1,6 +1,6 @@
 import { MaterialIcon, type MaterialIconProps } from "@/components/icons/MaterialIcon";
 
-/** Icons der Tierakte (tier_detail_bearbeiten.html): arrow_back, check, edit, delete (gefüllt), add_a_photo. */
+/** Icons der Tierakte (tier_detail_bearbeiten.html): arrow_back, check, edit, add_a_photo. (delete liegt gemeinsam in components/icons/DeleteIcon) */
 
 export const ArrowBackIcon = (props: MaterialIconProps) => (
   <MaterialIcon {...props} path="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z" />
@@ -17,12 +17,6 @@ export const EditIcon = (props: MaterialIconProps) => (
   />
 );
 
-export const DeleteIcon = (props: MaterialIconProps) => (
-  <MaterialIcon
-    {...props}
-    path="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm80-160h80v-360h-80v360Zm160 0h80v-360h-80v360Z"
-  />
-);
 
 export const AddPhotoIcon = (props: MaterialIconProps) => (
   <MaterialIcon
