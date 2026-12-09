@@ -9,6 +9,7 @@ use App\Http\Controllers\AnimalHealthConditionController;
 use App\Http\Controllers\AnimalPhotoController;
 use App\Http\Controllers\AnimalPlacementController;
 use App\Http\Controllers\AreaController;
+use App\Http\Controllers\EnclosureRefillController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MatchController;
 use App\Http\Controllers\MatchingController;
@@ -37,6 +38,7 @@ Route::middleware(['auth:sanctum', 'abilities:staff'])->group(function () {
     Route::apiResource('animals', AnimalController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
     Route::get('/areas', AreaController::class);
+    Route::post('/enclosures/{enclosure}/refills', EnclosureRefillController::class);
 
     // Interner Tierslider
     Route::get('/animal-cards', AnimalCardController::class);

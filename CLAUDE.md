@@ -13,7 +13,7 @@ Vor jeder Aufgabe `docs/KONZEPT.md` und das aktuelle Inkrement in `docs/incremen
 - `backend/`  Laravel 12 REST-API (PHP 8.2, Pest) – gesamte Logik
 - `frontend/` Next.js 16 (App Router, TypeScript, Tailwind 4) – nur Darstellung
 - `docker-compose.yml` PostgreSQL 17 (DBs `tierheim` + `tierheim_test`)
-- `docs/` Konzept, Features, Inkremente, Design
+- `docs/` Konzept, Features, Inkremente, Design, `Global/` (übergreifende Aufgaben), `Tasks/` (Kleinigkeiten)
 
 ## Befehle
 
@@ -81,3 +81,9 @@ So einfach wie möglich. Man baut nur das, was wirklich gebraucht wird, und nich
 
 Halte bitte ein festes Design System ein.
 Für Design entscheidungen gibt es für jede Seite eine eigen Design.md und image das Image ist die Basis des Design muss exakt so gestaltet werden. 
+
+7. Wo Aufgaben abgelegt werden (gilt für alle zukünftigen Features)
+- `docs/Global/`: alles, was feature-übergreifend für Verwaltung und Organisation gebraucht wird
+  (z. B. Login, gemeinsame Oberflächen, Repo-Einstellungen). Eine Datei pro Aufgabe mit Herkunft, Betrifft, Checkliste – siehe `docs/Global/README.md`.
+- `docs/Tasks (kleinigkeiten die den ganzen Tag übrig bleiben)/`: nur Kleinigkeiten, die im Alltag anfallen.
+- Entsteht beim Umsetzen eines Features ein übergreifender Punkt → in `docs/Global/` ablegen, nicht im Feature-Inkrement.

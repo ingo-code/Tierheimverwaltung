@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class StorePlacementRequest extends FormRequest
 {
@@ -15,7 +16,7 @@ final class StorePlacementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'enclosure_id' => ['required', 'integer', 'exists:enclosures,id'],
+            'enclosure_id' => ['required', 'integer', Rule::exists('enclosures', 'id')->withoutTrashed()],
             'reason' => ['nullable', 'string', 'max:255'],
         ];
     }

@@ -73,6 +73,14 @@ it('validates enclosure_id and reason', function () {
         ->assertJsonValidationErrors(['reason']);
 });
 
+it('rejects a deleted enclosure', function () {
+    $this->a4->delete();
+
+    placeAnimal($this->animal, ['enclosure_id' => $this->a4->id])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['enclosure_id']);
+});
+
 it('returns 404 for an unknown animal', function () {
     $this->postJson('/api/animals/999999/placements', ['enclosure_id' => $this->a1->id])
         ->assertNotFound();

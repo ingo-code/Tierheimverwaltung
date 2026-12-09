@@ -3,6 +3,7 @@
 namespace App\Domain\Housing;
 
 use Database\Factories\EnclosureFactory;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -42,6 +43,35 @@ class Enclosure extends Model
     public function placements(): HasMany
     {
         return $this->hasMany(Placement::class);
+    }
+
+    /** @return HasMany<SupplyReading, $this> */
+    public function supplyReadings(): HasMany
+    {
+        return $this->hasMany(SupplyReading::class);
+    }
+
+    /**
+     * Aktueller Füllstand: letzter Messwert minus Verbrauch in der belegten Zeit seither.
+     * Ohne Messwert gilt das Gehege seit seiner Anlage als voll.
+     * Nutzt die Relationen als Collections → mit Eager Loading keine Zusatz-Abfragen (BX-3).
+     */
+    public function supplyLevel(SupplyKind $kind, ?DateTimeInterface $now = null): SupplyLevel
+    {
+        $reading = $this->supplyReadings
+            ->filter(fn (SupplyReading $r) => $r->kind === $kind)
+            ->sortByDesc('measured_at')
+            ->first();
+
+        return SupplyLevel::afterConsumption(
+            startPercent: $reading->level ?? 100,
+            since: $reading->measured_at ?? $this->created_at,
+            now: $now ?? now(),
+            ratePerHour: $kind->ratePerHour(),
+            occupiedPeriods: $this->placements->map(
+                fn (Placement $p) => new OccupancyPeriod($p->placed_at, $p->removed_at),
+            ),
+        );
     }
 
     /** Sitzt gerade ein Tier in diesem Gehege? */
