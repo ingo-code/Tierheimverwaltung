@@ -21,8 +21,8 @@ function cardAnimal(Enclosure $enclosure, array $attributes = []): Animal
 beforeEach(function () {
     $this->dogArea = Area::factory()->create(['name' => 'Hundeauslauf', 'allowed_species' => [Species::Dog]]);
     $this->catArea = Area::factory()->create(['name' => 'Katzenhaus', 'allowed_species' => [Species::Cat]]);
-    $this->a3 = Enclosure::factory()->for($this->dogArea)->create(['code' => 'A3', 'capacity' => 40]);
-    $this->b1 = Enclosure::factory()->for($this->catArea)->create(['code' => 'B1', 'capacity' => 40]);
+    $this->a3 = Enclosure::factory()->for($this->dogArea)->create(['code' => 'A3']);
+    $this->b1 = Enclosure::factory()->for($this->catArea)->create(['code' => 'B1']);
 });
 
 it('returns a card with photo, enclosure and health', function () {
@@ -94,7 +94,7 @@ it('keeps the number of queries constant', function () {
     $countQueriesFor = function (int $animals): int {
         DB::table('animals')->delete();
         foreach (range(1, $animals) as $i) {
-            $animal = cardAnimal($this->a3);
+            $animal = cardAnimal(Enclosure::factory()->for($this->dogArea)->create()); // 1 Tier pro Gehege
             AnimalPhoto::factory()->state(['animal_id' => $animal->id, 'is_primary' => true])->create();
             HealthCondition::factory()->state(['animal_id' => $animal->id])->create();
         }

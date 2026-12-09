@@ -22,14 +22,14 @@ it('returns 404 when deleting twice', function () {
 });
 
 it('ends the open placement so the enclosure frees up', function () {
-    $enclosure = Enclosure::factory()->create(['capacity' => 1]);
+    $enclosure = Enclosure::factory()->create();
     $animal = Animal::factory()->create();
     $placement = Placement::factory()->for($enclosure)->state(['animal_id' => $animal->id])->create();
 
     $this->deleteJson("/api/animals/{$animal->id}")->assertNoContent();
 
     expect($placement->fresh()->removed_at)->not->toBeNull()
-        ->and($enclosure->occupiedCount())->toBe(0);
+        ->and($enclosure->isOccupied())->toBeFalse();
 });
 
 it('hides a deleted animal from list, detail and cards', function () {

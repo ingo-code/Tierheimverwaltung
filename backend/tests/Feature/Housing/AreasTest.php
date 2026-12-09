@@ -22,18 +22,29 @@ it('lists areas with their enclosures', function () {
         ->assertJsonCount(1, 'data.1.enclosures');
 });
 
-it('includes the enclosure label and capacity', function () {
+it('includes the enclosure label and size', function () {
     $area = Area::factory()->create(['name' => 'Hundeauslauf']);
-    Enclosure::factory()->for($area)->create(['code' => 'A3', 'capacity' => 4]);
+    Enclosure::factory()->for($area)->create(['code' => 'A3', 'size_m2' => 24]);
 
     $this->getJson('/api/areas')
         ->assertOk()
         ->assertJsonPath('data.0.enclosures.0', [
             'id' => Enclosure::first()->id,
             'code' => 'A3',
-            'capacity' => 4,
+            'size_m2' => 24,
             'label' => 'A3 · Hundeauslauf',
         ]);
+});
+
+it('hides deleted enclosures', function () {
+    $area = Area::factory()->create();
+    Enclosure::factory()->for($area)->create(['code' => 'A1']);
+    Enclosure::factory()->for($area)->create(['code' => 'A2'])->delete();
+
+    $this->getJson('/api/areas')
+        ->assertOk()
+        ->assertJsonCount(1, 'data.0.enclosures')
+        ->assertJsonPath('data.0.enclosures.0.code', 'A1');
 });
 
 it('loads enclosures without one query per area', function () {

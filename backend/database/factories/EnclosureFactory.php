@@ -17,7 +17,7 @@ class EnclosureFactory extends Factory
         return [
             'area_id' => Area::factory(),
             'code' => strtoupper(fake()->unique()->bothify('?#')),
-            'capacity' => fake()->numberBetween(1, 4),
+            'size_m2' => fake()->numberBetween(8, 45),
         ];
     }
 }

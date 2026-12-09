@@ -36,11 +36,10 @@ it('exposes the current placement of an animal', function () {
         ->and($this->animal->placements)->toHaveCount(2);
 });
 
-it('counts only open placements as occupied', function () {
-    Placement::factory()->for($this->a1)->create();
-    Placement::factory()->for($this->a1)->create();
+it('counts only an open placement as occupied', function () {
     Placement::factory()->for($this->a1)->create(['removed_at' => now()]);
+    expect($this->a1->isOccupied())->toBeFalse();
 
-    expect($this->a1->occupiedCount())->toBe(2)
-        ->and($this->a1->isFull())->toBe($this->a1->capacity <= 2);
+    Placement::factory()->for($this->a1)->create();
+    expect($this->a1->isOccupied())->toBeTrue();
 });

@@ -42,7 +42,8 @@ class Placement extends Model
     /** @return BelongsTo<Enclosure, $this> */
     public function enclosure(): BelongsTo
     {
-        return $this->belongsTo(Enclosure::class);
+        // auch gelöschte Gehege – der Verlauf eines Tieres bleibt lesbar
+        return $this->belongsTo(Enclosure::class)->withTrashed();
     }
 
     /** @param  Builder<Placement>  $query */

@@ -30,6 +30,6 @@ class PlacementSeeder extends Seeder
             ->whereHas('area', fn ($area) => $area->whereJsonContains('allowed_species', $species->value))
             ->orderBy('code')
             ->get()
-            ->first(fn (Enclosure $enclosure) => ! $enclosure->isFull());
+            ->first(fn (Enclosure $enclosure) => ! $enclosure->isOccupied());
     }
 }

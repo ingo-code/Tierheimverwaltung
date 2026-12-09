@@ -19,9 +19,29 @@ it('rejects enclosures without an existing area', function () {
         ->toThrow(QueryException::class);
 });
 
-it('rejects a capacity below 1', function () {
-    expect(fn () => Enclosure::factory()->create(['capacity' => 0]))
+it('rejects a size outside 1–999 m²', function (int $size) {
+    expect(fn () => Enclosure::factory()->create(['size_m2' => $size]))
         ->toThrow(QueryException::class);
+})->with([0, 1000]);
+
+it('allows only one open placement per enclosure', function () {
+    $enclosure = Enclosure::factory()->create();
+    Placement::factory()->for($enclosure)->create(['removed_at' => now()]);
+    Placement::factory()->for($enclosure)->create(); // offen – erlaubt
+
+    expect(fn () => Placement::factory()->for($enclosure)->create())
+        ->toThrow(QueryException::class);
+});
+
+it('soft deletes an enclosure and keeps its placement history readable', function () {
+    $enclosure = Enclosure::factory()->create(['code' => 'A9']);
+    $placement = Placement::factory()->for($enclosure)->create(['removed_at' => now()]);
+
+    $enclosure->delete();
+
+    expect(Enclosure::find($enclosure->id))->toBeNull()
+        ->and(Enclosure::withTrashed()->find($enclosure->id))->not->toBeNull()
+        ->and($placement->fresh()->enclosure->code)->toBe('A9');
 });
 
 it('relates areas and enclosures in both directions', function () {

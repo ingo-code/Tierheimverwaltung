@@ -10,8 +10,8 @@ use Illuminate\Support\Carbon;
 beforeEach(function () {
     Carbon::setTestNow('2026-12-03 10:00:00');
     $area = Area::factory()->create(['name' => 'Hundeauslauf', 'allowed_species' => [Species::Dog]]);
-    $this->a1 = Enclosure::factory()->for($area)->create(['code' => 'A1', 'capacity' => 2]);
-    $this->a4 = Enclosure::factory()->for($area)->create(['code' => 'A4', 'capacity' => 1]);
+    $this->a1 = Enclosure::factory()->for($area)->create(['code' => 'A1']);
+    $this->a4 = Enclosure::factory()->for($area)->create(['code' => 'A4']);
     $this->animal = Animal::factory()->dog()->create();
 });
 
@@ -41,16 +41,16 @@ it('closes the previous placement when moving an animal', function () {
     expect($history)->toHaveCount(2)
         ->and($history[0]->removed_at->toDateTimeString())->toBe('2026-12-05 08:00:00')
         ->and($history[1]->removed_at)->toBeNull()
-        ->and($this->a1->occupiedCount())->toBe(0)
-        ->and($this->a4->occupiedCount())->toBe(1);
+        ->and($this->a1->isOccupied())->toBeFalse()
+        ->and($this->a4->isOccupied())->toBeTrue();
 });
 
-it('rejects a full enclosure with 422', function () {
-    Placement::factory()->for($this->a4)->create(); // A4: 1/1 belegt
+it('rejects an occupied enclosure with 422', function () {
+    Placement::factory()->for($this->a4)->create(); // A4 ist belegt
 
     placeAnimal($this->animal, ['enclosure_id' => $this->a4->id])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['enclosure_id' => 'Gehege A4 ist voll (1/1).']);
+        ->assertJsonValidationErrors(['enclosure_id' => 'Gehege A4 ist bereits belegt.']);
 
     expect($this->animal->fresh()->currentPlacement)->toBeNull();
 });

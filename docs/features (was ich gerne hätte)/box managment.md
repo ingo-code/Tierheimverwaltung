@@ -1,0 +1,3 @@
+Gestalte ein Gehäge Managment welches die Anlage in Desing Gehäge die vorgaben hat. als Top navigation nehme die bereitsbekannte Navigation Tierheimname Tier Mensch Box . Es soll die Gehäge anzeigen und welche Tiere sich darin befinden oder frei sind es sind alle Tier von http://localhost:3002/animals. Dies wird vom Personal verwaltet.
+
+Ebenso den Füllstand von Wasser und Futter. im geheäge sind sensoren die den Status messen können und das digital anzeigen. (hier simulieren). sobald ein Mitarbeiter was auffüllt ist es wieder voll. manuell ist das auch möglich einzutragen.  Jedes Gehäge kann man auch wieder löschen. 

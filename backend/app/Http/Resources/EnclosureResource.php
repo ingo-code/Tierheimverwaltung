@@ -15,7 +15,7 @@ final class EnclosureResource extends JsonResource
         return [
             'id' => $this->id,
             'code' => $this->code,
-            'capacity' => $this->capacity,
+            'size_m2' => $this->size_m2,
             'label' => $this->label()->full(),
         ];
     }

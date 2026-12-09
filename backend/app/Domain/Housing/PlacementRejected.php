@@ -6,9 +6,9 @@ use App\Domain\Shared\DomainRuleViolation;
 
 final class PlacementRejected extends DomainRuleViolation
 {
-    public static function enclosureFull(Enclosure $enclosure, int $occupied): self
+    public static function enclosureOccupied(Enclosure $enclosure): self
     {
-        return new self("Gehege {$enclosure->code} ist voll ({$occupied}/{$enclosure->capacity}).");
+        return new self("Gehege {$enclosure->code} ist bereits belegt.");
     }
 
     public static function speciesNotAllowed(Area $area): self

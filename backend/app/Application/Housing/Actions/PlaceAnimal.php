@@ -15,7 +15,7 @@ final class PlaceAnimal
     public function execute(Animal $animal, int $enclosureId, ?string $reason = null, ?int $placedBy = null): Placement
     {
         return DB::transaction(function () use ($animal, $enclosureId, $reason, $placedBy) {
-            // Zeilensperre: zwei gleichzeitige Anfragen können das Gehege nicht überbelegen
+            // Zeilensperre: zwei gleichzeitige Anfragen können das Gehege nicht doppelt belegen
             $enclosure = Enclosure::query()->lockForUpdate()->findOrFail($enclosureId);
 
             if (! $enclosure->area->allows($animal->species)) {
@@ -28,9 +28,8 @@ final class PlaceAnimal
                 throw PlacementRejected::alreadyThere($enclosure);
             }
 
-            $occupied = $enclosure->occupiedCount();
-            if ($occupied >= $enclosure->capacity) {
-                throw PlacementRejected::enclosureFull($enclosure, $occupied);
+            if ($enclosure->isOccupied()) {
+                throw PlacementRejected::enclosureOccupied($enclosure);
             }
 
             $now = now();

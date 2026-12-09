@@ -18,7 +18,8 @@ it('places every demo animal into an enclosure of its area', function () {
         $expectedArea = $animal->species === Species::Dog ? 'Hundeauslauf' : 'Katzenhaus';
         expect($animal->currentPlacement?->enclosure->area->name)->toBe($expectedArea);
     });
-    Enclosure::all()->each(fn (Enclosure $e) => expect($e->occupiedCount())->toBeLessThanOrEqual($e->capacity));
+    expect(Enclosure::count())->toBe(15)
+        ->and(Enclosure::all()->reject->isOccupied())->toHaveCount(5); // 15 Gehege − 10 Tiere
 });
 
 it('leaves already placed animals alone when run again', function () {
