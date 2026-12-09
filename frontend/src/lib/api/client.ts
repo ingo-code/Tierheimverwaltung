@@ -51,14 +51,16 @@ export async function apiFetch<T>(
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
-  if (body !== undefined) {
+  // FormData (z. B. mit Foto) geht als multipart – den Content-Type samt boundary setzt fetch selbst
+  const isMultipart = body instanceof FormData;
+  if (body !== undefined && !isMultipart) {
     headers.set("Content-Type", "application/json");
   }
 
   const response = await fetch(`${baseUrl()}${path}`, {
     method,
     headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined ? undefined : isMultipart ? body : JSON.stringify(body),
     cache: "no-store",
   });
 

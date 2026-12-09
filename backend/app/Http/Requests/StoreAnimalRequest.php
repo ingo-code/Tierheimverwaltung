@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Domain\Animal\Sex;
 use App\Domain\Shared\Species;
+use App\Http\Rules\RecognizablePhoto;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +18,8 @@ final class StoreAnimalRequest extends FormRequest
     /** @return array<string, mixed> */
     public function rules(): array
     {
-        return self::fieldRules();
+        // Foto nur beim Anlegen Pflicht – deshalb nicht in fieldRules() (gilt auch fürs Bearbeiten)
+        return [...self::fieldRules(), 'photo' => ['required', ...RecognizablePhoto::rules()]];
     }
 
     /**

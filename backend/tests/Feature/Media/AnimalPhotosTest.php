@@ -15,7 +15,7 @@ function uploadPhoto(Animal $animal, ?UploadedFile $file = null)
 {
     return test()->post(
         "/api/animals/{$animal->id}/photos",
-        ['photo' => $file ?? UploadedFile::fake()->image('foto.jpg', 1600, 1200)],
+        ['photo' => $file ?? recognizablePhoto()],
         ['Accept' => 'application/json'],
     );
 }
@@ -52,6 +52,18 @@ it('validates the upload', function () {
 
     uploadPhoto($this->animal, UploadedFile::fake()->image('riesig.jpg')->size(10_241))
         ->assertUnprocessable()->assertJsonValidationErrors(['photo']);
+});
+
+it('rejects photos on which the animal is hard to recognise', function () {
+    uploadPhoto($this->animal, UploadedFile::fake()->image('schwarz.jpg', 1600, 1200))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['photo' => 'unscharf']);
+
+    uploadPhoto($this->animal, recognizablePhoto(800, 500))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['photo' => 'zu klein']);
+
+    expect(AnimalPhoto::count())->toBe(0);
 });
 
 it('switches the primary photo', function () {

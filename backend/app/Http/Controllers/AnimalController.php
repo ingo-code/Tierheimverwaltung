@@ -29,7 +29,7 @@ final class AnimalController extends Controller
 
     public function store(StoreAnimalRequest $request, CreateAnimal $createAnimal): JsonResponse
     {
-        $animal = $createAnimal->execute($request->validated());
+        $animal = $createAnimal->execute($request->safe()->except('photo'), $request->file('photo'));
 
         return AnimalResource::make($animal)
             ->response()

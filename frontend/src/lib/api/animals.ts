@@ -17,10 +17,11 @@ export type Animal = {
   created_at: string;
 };
 
-/** Rohe Formulareingaben – geprüft wird ausschließlich in Laravel. */
-export type AnimalInput = Record<string, string | boolean | null>;
-
-export async function createAnimal(input: AnimalInput): Promise<ApiResult<Animal>> {
+/**
+ * Neues Tier anlegen – als multipart, weil das Foto mitgeht.
+ * Rohe Formulareingaben, geprüft wird ausschließlich in Laravel.
+ */
+export async function createAnimal(input: FormData): Promise<ApiResult<Animal>> {
   const result = await apiFetch<{ data: Animal }>("/api/animals", {
     method: "POST",
     body: input,

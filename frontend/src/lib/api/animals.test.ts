@@ -26,7 +26,8 @@ describe("animals api", () => {
 
   it("creates an animal and returns it", async () => {
     apiFetchMock.mockResolvedValue({ ok: true, data: { data: luna } });
-    const input = { species: "cat", name: "Luna", breed: "Europäisch Kurzhaar", sex: "female" };
+    const input = new FormData();
+    input.set("name", "Luna");
 
     await expect(createAnimal(input)).resolves.toEqual({ ok: true, data: luna });
     expect(apiFetchMock).toHaveBeenCalledWith("/api/animals", { method: "POST", body: input });
@@ -36,6 +37,6 @@ describe("animals api", () => {
     const errors = { name: ["The name field is required."] };
     apiFetchMock.mockResolvedValue({ ok: false, errors });
 
-    await expect(createAnimal({})).resolves.toEqual({ ok: false, errors });
+    await expect(createAnimal(new FormData())).resolves.toEqual({ ok: false, errors });
   });
 });

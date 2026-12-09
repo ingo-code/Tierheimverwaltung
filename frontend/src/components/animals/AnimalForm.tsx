@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { buttonClasses } from "@/components/ui/Button";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { FormField, inputClasses } from "@/components/ui/FormField";
 import { sexOptions, speciesOptions } from "@/lib/animalOptions";
 import type { FieldErrors } from "@/lib/api/client";
@@ -85,6 +86,15 @@ export function AnimalForm({ action }: AnimalFormProps) {
         />
         Geburtsdatum geschätzt
       </label>
+
+      <FileDropzone
+        label="Foto"
+        name="photo"
+        accept="image/jpeg,image/png,image/webp"
+        hint="JPG, PNG oder WebP, max. 10 MB. Das Tier sollte scharf und gut beleuchtet sein."
+        required
+        errors={state.errors.photo}
+      />
 
       <div className="flex justify-end">
         <button type="submit" disabled={pending} className={buttonClasses("primary")}>

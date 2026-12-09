@@ -1,7 +1,10 @@
 <?php
 
 use App\Domain\Animal\Animal;
+use App\Domain\Media\AnimalPhoto;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 function validAnimal(array $overrides = []): array
 {
@@ -13,11 +16,13 @@ function validAnimal(array $overrides = []): array
         'color' => 'getigert',
         'birth_date' => '2023-12-03',
         'birth_date_estimated' => true,
+        'photo' => recognizablePhoto(800, 600),
     ], $overrides);
 }
 
 beforeEach(function () {
     Carbon::setTestNow('2026-12-03 10:00:00');
+    Storage::fake('public');
 });
 
 it('creates an animal and returns 201 with its json', function () {
@@ -54,7 +59,7 @@ it('stores birth_date_estimated as false when omitted', function () {
 it('rejects missing required fields with 422', function () {
     $this->postJson('/api/animals', [])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['species', 'name', 'breed', 'sex']);
+        ->assertJsonValidationErrors(['species', 'name', 'breed', 'sex', 'photo']);
 
     expect(Animal::count())->toBe(0);
 });
@@ -94,3 +99,45 @@ it('rejects a weight outside 0.1 to 120 kg', function (mixed $weight) {
         ->assertUnprocessable()
         ->assertJsonValidationErrors('weight_kg');
 })->with([0, 0.09, 120.5, 'schwer']);
+
+it('stores the photo as primary photo of the new animal', function () {
+    $response = $this->postJson('/api/animals', validAnimal())->assertCreated();
+
+    $animal = Animal::findOrFail($response->json('data.id'));
+    expect($animal->primaryPhoto)->not->toBeNull();
+    Storage::disk('public')->assertExists($animal->primaryPhoto->path);
+});
+
+it('accepts a multipart form like the frontend sends it', function () {
+    $this->post('/api/animals', [
+        ...validAnimal(),
+        'birth_date_estimated' => '1',
+        'weight_kg' => '4.5',
+        'color' => '',
+    ], ['Accept' => 'application/json'])
+        ->assertCreated()
+        ->assertJsonPath('data.birth_date_estimated', true)
+        ->assertJsonPath('data.weight_kg', 4.5)
+        ->assertJsonPath('data.color', null);
+});
+
+it('rejects an animal without photo', function () {
+    $payload = validAnimal();
+    unset($payload['photo']);
+
+    $this->postJson('/api/animals', $payload)
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['photo']);
+
+    expect(Animal::count())->toBe(0);
+});
+
+it('rejects a photo on which the animal is hard to recognise and stores nothing', function () {
+    $this->postJson('/api/animals', validAnimal(['photo' => UploadedFile::fake()->image('dunkel.jpg', 1600, 1200)]))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['photo' => 'zu dunkel']);
+
+    expect(Animal::count())->toBe(0)
+        ->and(AnimalPhoto::count())->toBe(0)
+        ->and(Storage::disk('public')->allFiles())->toBe([]);
+});
