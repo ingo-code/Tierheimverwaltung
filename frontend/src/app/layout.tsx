@@ -26,8 +26,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="de"
       className={`${newsreader.variable} ${jakarta.variable} h-full antialiased`}
+      // Browser-Erweiterungen (LastPass, Grammarly) setzen vor der Hydration
+      // eigene Attribute auf <html>/<body>; gilt nur für dieses eine Element.
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
