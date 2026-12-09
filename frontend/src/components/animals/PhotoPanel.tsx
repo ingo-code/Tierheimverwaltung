@@ -6,6 +6,9 @@ import { primaryPhoto, type AnimalDetail } from "@/lib/api/animals";
 import { AddPhotoIcon, DeleteIcon, EditIcon } from "./AnimalFileIcons";
 import { pillClasses } from "./animalFileStyles";
 
+/** Ganzes Tier zeigen: natürliches Seitenverhältnis, nichts abgeschnitten, Höhe begrenzt. */
+const photoClasses = "mx-auto block h-auto max-h-[28rem] w-full object-contain";
+
 type PhotoPanelProps = {
   animal: AnimalDetail;
   errors?: string[];
@@ -57,9 +60,9 @@ export function PhotoPanel({ animal, errors = [], onDelete, className = "" }: Ph
       >
         {/* eslint-disable @next/next/no-img-element -- Fotos sind schon WebP aus Laravel bzw. lokale blob:-Vorschau */}
         {picked ? (
-          <img src={picked.previewUrl} alt={`Neues Tierfoto: ${picked.file.name}`} className="h-80 w-full object-cover" />
+          <img src={picked.previewUrl} alt={`Neues Tierfoto: ${picked.file.name}`} className={photoClasses} />
         ) : current ? (
-          <img src={current.url} alt={`Aktuelles Tierfoto von ${animal.name}`} className="h-80 w-full object-cover" />
+          <img src={current.url} alt={`Aktuelles Tierfoto von ${animal.name}`} className={photoClasses} />
         ) : (
           <div className="flex h-80 flex-col items-center justify-center gap-2 p-6 text-center text-file-ink-muted">
             <AddPhotoIcon size={40} />

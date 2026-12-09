@@ -93,6 +93,18 @@ describe("AnimalFile", () => {
     expect(screen.getByRole("img", { name: "Neues Tierfoto: neu.jpg" })).toHaveAttribute("src", "blob:neu");
   });
 
+  it("shows the whole photo without cropping the animal", () => {
+    renderFile();
+
+    const current = screen.getByRole("img", { name: "Aktuelles Tierfoto von Luna" });
+    expect(current).toHaveClass("object-contain");
+    expect(current).not.toHaveClass("object-cover");
+
+    const input = screen.getByLabelText(/^Foto/, { selector: "input" });
+    fireEvent.change(input, { target: { files: [new File(["x"], "neu.jpg", { type: "image/jpeg" })] } });
+    expect(screen.getByRole("img", { name: "Neues Tierfoto: neu.jpg" })).toHaveClass("object-contain");
+  });
+
   it("accepts a photo dropped onto the preview", () => {
     renderFile();
     const preview = screen.getByTestId("photo-drop");
