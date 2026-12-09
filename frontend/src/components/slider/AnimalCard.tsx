@@ -24,6 +24,7 @@ export function AnimalCard({ card }: { card: DeckCard }) {
           <dl className="flex flex-col gap-2 @max-[300px]:gap-1">
             <MetaRow label="Rasse" value={card.breed} />
             {card.enclosure && <MetaRow label="Gehege" value={card.enclosure.label} />}
+            <MetaRow label="Trinkwasser" value={card.water_need.label} />
           </dl>
         </div>
         <HealthBox health={card.health} />

@@ -28,6 +28,7 @@ class AnimalFactory extends Factory
             'color' => fake()->randomElement(['schwarz', 'braun', 'weiß', 'grau', 'getigert', 'gescheckt']),
             'birth_date' => fake()->optional(0.8)->dateTimeBetween('-12 years', '-2 months'),
             'birth_date_estimated' => fake()->boolean(),
+            'weight_kg' => fake()->randomFloat(2, 5, 40),
         ];
     }
 
@@ -36,6 +37,7 @@ class AnimalFactory extends Factory
         return $this->state(fn () => [
             'species' => Species::Dog,
             'breed' => fake()->randomElement(self::DOG_BREEDS),
+            'weight_kg' => fake()->randomFloat(2, 5, 40),
         ]);
     }
 
@@ -49,6 +51,7 @@ class AnimalFactory extends Factory
         return $this->state(fn () => [
             'species' => Species::Cat,
             'breed' => fake()->randomElement(self::CAT_BREEDS),
+            'weight_kg' => fake()->randomFloat(2, 2.5, 7),
         ]);
     }
 }

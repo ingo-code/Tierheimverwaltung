@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import type { AnimalFormState } from "@/components/animals/AnimalForm";
 import { createAnimal } from "@/lib/api/animals";
 
-const TEXT_FIELDS = ["species", "name", "breed", "sex", "color", "birth_date"] as const;
+const TEXT_FIELDS = ["species", "name", "breed", "sex", "color", "birth_date", "weight_kg"] as const;
 
 /** Server Action für „Tier anlegen“: Formular → JSON → Laravel. Keine eigene Validierung. */
 export async function createAnimalAction(

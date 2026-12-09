@@ -27,7 +27,7 @@ describe("createAnimalAction", () => {
     await expect(
       createAnimalAction(
         empty,
-        formData({ species: "dog", name: "Balu", breed: "Beagle", sex: "male", color: "", birth_date: "", birth_date_estimated: "on" }),
+        formData({ species: "dog", name: "Balu", breed: "Beagle", sex: "male", color: "", birth_date: "", weight_kg: "4.25", birth_date_estimated: "on" }),
       ),
     ).rejects.toThrow("NEXT_REDIRECT");
 
@@ -38,8 +38,17 @@ describe("createAnimalAction", () => {
       sex: "male",
       color: null,
       birth_date: null,
+      weight_kg: "4.25",
       birth_date_estimated: true,
     });
+  });
+
+  it("sends an empty weight as null", async () => {
+    createAnimalMock.mockResolvedValue({ ok: true, data: {} as never });
+
+    await expect(createAnimalAction(empty, formData({ species: "cat", weight_kg: "" }))).rejects.toThrow("NEXT_REDIRECT");
+
+    expect(createAnimalMock).toHaveBeenCalledWith(expect.objectContaining({ weight_kg: null }));
   });
 
   it("returns errors and the submitted values when Laravel rejects the input", async () => {

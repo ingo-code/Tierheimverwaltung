@@ -78,3 +78,19 @@ it('rejects texts longer than 100 characters', function () {
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['name', 'breed', 'color']);
 });
+
+it('stores an optional weight in kg', function () {
+    $this->postJson('/api/animals', validAnimal(['weight_kg' => 4.25]))
+        ->assertCreated()
+        ->assertJsonPath('data.weight_kg', 4.25);
+
+    $this->postJson('/api/animals', validAnimal(['weight_kg' => null]))
+        ->assertCreated()
+        ->assertJsonPath('data.weight_kg', null);
+});
+
+it('rejects a weight outside 0.1 to 120 kg', function (mixed $weight) {
+    $this->postJson('/api/animals', validAnimal(['weight_kg' => $weight]))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('weight_kg');
+})->with([0, 0.09, 120.5, 'schwer']);

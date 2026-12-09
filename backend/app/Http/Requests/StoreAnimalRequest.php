@@ -35,6 +35,7 @@ final class StoreAnimalRequest extends FormRequest
             'color' => ['nullable', 'string', 'max:100'],
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
             'birth_date_estimated' => ['sometimes', 'boolean'],
+            'weight_kg' => ['nullable', 'numeric', 'between:0.1,120'],
         ];
     }
 }

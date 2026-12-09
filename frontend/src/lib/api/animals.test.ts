@@ -17,6 +17,7 @@ const luna: Animal = {
   birth_date: null,
   birth_date_estimated: false,
   age_label: null,
+  weight_kg: null,
   created_at: "2026-12-03T10:00:00+00:00",
 };
 

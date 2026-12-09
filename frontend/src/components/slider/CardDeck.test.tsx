@@ -4,7 +4,7 @@ import { CardDeck, CARD_SWIPE_MS } from "./CardDeck";
 import type { DeckCard } from "./types";
 
 function card(id: number): DeckCard {
-  return { id, name: `Tier ${id}`, breed: "Mischling", photo_url: null, health: { status: "healthy", label: "Gesund" } };
+  return { id, name: `Tier ${id}`, breed: "Mischling", photo_url: null, health: { status: "healthy", label: "Gesund" }, water_need: { label: "unbekannt" } };
 }
 const cards = (from: number, count: number) => Array.from({ length: count }, (_, i) => card(from + i));
 

@@ -24,6 +24,7 @@ final class AnimalResource extends JsonResource
             'birth_date' => $this->birth_date?->toDateString(),
             'birth_date_estimated' => $this->birth_date_estimated,
             'age_label' => $this->age()?->label(),
+            'weight_kg' => $this->weightKg(),
             'status' => $this->status->value,
             'created_at' => $this->created_at?->toIso8601String(),
 

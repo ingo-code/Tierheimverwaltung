@@ -13,10 +13,19 @@ describe("AnimalForm", () => {
       "Hund",
       "Katze",
     ]);
-    for (const label of [/^Name/, /^Rasse/, /^Geschlecht/, "Farbe", "Geburtsdatum", "Geburtsdatum geschätzt"]) {
+    for (const label of [/^Name/, /^Rasse/, /^Geschlecht/, "Farbe", "Geburtsdatum", "Gewicht (kg)", "Geburtsdatum geschätzt"]) {
       expect(screen.getByLabelText(label)).toBeInTheDocument();
     }
     expect(screen.getByRole("button", { name: "Tier speichern" })).toBeInTheDocument();
+  });
+
+  it("offers the weight as an optional number field in kg", () => {
+    render(<AnimalForm action={vi.fn()} />);
+
+    const weight = screen.getByLabelText("Gewicht (kg)");
+    expect(weight).toHaveAttribute("type", "number");
+    expect(weight).toHaveAttribute("name", "weight_kg");
+    expect(weight).not.toBeRequired();
   });
 
   it("shows field errors returned by the action", async () => {

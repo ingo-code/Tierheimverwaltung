@@ -1,4 +1,4 @@
-import type { CardHealth } from "@/lib/api/animalCards";
+import type { CardHealth, CardWaterNeed } from "@/lib/api/animalCards";
 
 /**
  * Was eine Karte im Stapel anzeigen kann – passt auf AnimalCard (intern) und PublicAnimalCard.
@@ -11,6 +11,7 @@ export type DeckCard = {
   photo_url: string | null;
   enclosure?: { label: string } | null;
   health: CardHealth;
+  water_need: CardWaterNeed;
 };
 
 export type SwipeDirection = "left" | "right";

@@ -38,7 +38,24 @@ it('validates like creating an animal', function (array $payload, string $field)
     'falsches Geschlecht' => [['sex' => 'other'], 'sex'],
     'falsche Tierart' => [['species' => 'bird'], 'species'],
     'Geburt in der Zukunft' => [['birth_date' => '2026-12-08'], 'birth_date'],
+    'Gewicht zu klein' => [['weight_kg' => 0.05], 'weight_kg'],
+    'Gewicht zu groß' => [['weight_kg' => 120.01], 'weight_kg'],
+    'Gewicht keine Zahl' => [['weight_kg' => 'schwer'], 'weight_kg'],
 ]);
+
+it('updates and clears the weight', function () {
+    $animal = Animal::factory()->create(['weight_kg' => null]);
+
+    $this->patchJson("/api/animals/{$animal->id}", ['weight_kg' => 12.5])
+        ->assertOk()
+        ->assertJsonPath('data.weight_kg', 12.5);
+
+    $this->patchJson("/api/animals/{$animal->id}", ['weight_kg' => null])
+        ->assertOk()
+        ->assertJsonPath('data.weight_kg', null);
+
+    expect($animal->fresh()->weight_kg)->toBeNull();
+});
 
 it('allows changing the species when the animal is not placed', function () {
     $animal = Animal::factory()->dog()->create();

@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string|null $color
  * @property CarbonImmutable|null $birth_date
  * @property bool $birth_date_estimated
+ * @property string|null $weight_kg decimal-Cast, z. B. „4.25“ – als Zahl über weightKg()
  * @property AnimalStatus $status
  * @property-read Placement|null $currentPlacement
  * @property-read AnimalPhoto|null $primaryPhoto
@@ -46,6 +47,7 @@ class Animal extends Model
         'color',
         'birth_date',
         'birth_date_estimated',
+        'weight_kg',
     ];
 
     protected $attributes = [
@@ -60,6 +62,7 @@ class Animal extends Model
             'sex' => Sex::class,
             'birth_date' => 'immutable_date',
             'birth_date_estimated' => 'boolean',
+            'weight_kg' => 'decimal:2',
             'status' => AnimalStatus::class,
         ];
     }
@@ -142,6 +145,17 @@ class Animal extends Model
     public function primaryPhoto(): HasOne
     {
         return $this->hasOne(AnimalPhoto::class)->where('is_primary', true);
+    }
+
+    /** Gewicht als Zahl – der decimal-Cast liefert einen String („4.25“), damit exakt gespeichert wird. */
+    public function weightKg(): ?float
+    {
+        return $this->weight_kg === null ? null : (float) $this->weight_kg;
+    }
+
+    public function waterNeed(): WaterNeed
+    {
+        return WaterNeed::fromWeightKg($this->weightKg());
     }
 
     public function age(?CarbonImmutable $today = null): ?Age

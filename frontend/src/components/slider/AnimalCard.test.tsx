@@ -10,6 +10,7 @@ const balu: DeckCard = {
   photo_url: "http://api.test/storage/animals/1/a.webp",
   enclosure: { label: "A3 · Hundeauslauf" },
   health: { status: "healthy", label: "Gesund" },
+  water_need: { label: "1,500–1,800 l / Tag" },
 };
 
 describe("AnimalCard", () => {
@@ -32,6 +33,21 @@ describe("AnimalCard", () => {
 
     rerender(<AnimalCard card={{ ...balu, enclosure: undefined }} />); // öffentliche Karte ohne Feld
     expect(screen.queryByText("Gehege")).not.toBeInTheDocument();
+  });
+
+  it("shows the water need directly below the enclosure", () => {
+    render(<AnimalCard card={balu} />);
+
+    const labels = screen.getAllByRole("term").map((term) => term.textContent);
+    expect(labels).toEqual(["Rasse", "Gehege", "Trinkwasser"]);
+    expect(screen.getByText("1,500–1,800 l / Tag")).toBeInTheDocument();
+  });
+
+  it("shows the water need as delivered by Laravel, also without enclosure", () => {
+    render(<AnimalCard card={{ ...balu, enclosure: undefined, water_need: { label: "unbekannt" } }} />);
+
+    expect(screen.getByText("Trinkwasser")).toBeInTheDocument();
+    expect(screen.getByText("unbekannt")).toBeInTheDocument();
   });
 
   it("shows a placeholder when there is no photo", () => {

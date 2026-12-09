@@ -13,6 +13,7 @@ export type Animal = {
   birth_date: string | null;
   birth_date_estimated: boolean;
   age_label: string | null;
+  weight_kg: number | null;
   created_at: string;
 };
 
