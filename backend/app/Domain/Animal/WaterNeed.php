@@ -3,7 +3,7 @@
 namespace App\Domain\Animal;
 
 /**
- * Täglicher Trinkwasserbedarf eines Tieres als Spanne, z. B. „0,200–0,240 l / Tag“.
+ * Täglicher Trinkwasserbedarf eines Tieres als Spanne, z. B. „1,5–1,8 l / Tag“ oder „0,20–0,24 l / Tag“.
  * Faustregel: 50–60 ml pro kg Körpergewicht und Tag. Reine Domain-Regel: kennt weder Datenbank noch HTTP.
  */
 final readonly class WaterNeed
@@ -35,7 +35,17 @@ final readonly class WaterNeed
             return 'unbekannt';
         }
 
-        return self::litres($this->minMl()).'–'.self::litres($this->maxMl()).' l / Tag';
+        $min = $this->minMl();
+        $max = $this->maxMl();
+
+        // So wenige Nachkommastellen wie möglich – aber nie zweimal derselbe Wert („0,2–0,2“)
+        foreach ([1, 2] as $decimals) {
+            if (self::rounded($min, $decimals) !== self::rounded($max, $decimals)) {
+                return self::litres($min, $decimals).'–'.self::litres($max, $decimals).' l / Tag';
+            }
+        }
+
+        return self::litres($min, 3).'–'.self::litres($max, 3).' l / Tag';
     }
 
     /** Ganzzahlig über Gramm gerechnet – so rundet x,5 ml zuverlässig auf, ohne Gleitkomma-Fehler. */
@@ -50,8 +60,16 @@ final readonly class WaterNeed
         return intdiv($grams * $perKg + 500, 1000);
     }
 
-    private static function litres(int $millilitres): string
+    /** Millilitre auf die Nachkommastellen in Litern gerundet (kaufmännisch, ganzzahlig gerechnet). */
+    private static function rounded(int $millilitres, int $decimals): int
     {
-        return number_format($millilitres / 1000, 3, ',', '.');
+        $step = 10 ** (3 - $decimals); // 1 Stelle = 100 ml, 2 Stellen = 10 ml, 3 Stellen = 1 ml
+
+        return intdiv($millilitres + intdiv($step, 2), $step);
+    }
+
+    private static function litres(int $millilitres, int $decimals): string
+    {
+        return number_format(self::rounded($millilitres, $decimals) / 10 ** $decimals, $decimals, ',', '.');
     }
 }

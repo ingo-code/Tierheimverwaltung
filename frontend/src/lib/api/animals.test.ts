@@ -41,7 +41,7 @@ describe("animals api", () => {
   });
 
   it("loads the detail of an animal with its photos", async () => {
-    const detail: AnimalDetail = { ...luna, photos: [] };
+    const detail: AnimalDetail = { ...luna, water_need: { label: "unbekannt" }, photos: [] };
     apiFetchMock.mockResolvedValue({ ok: true, data: { data: detail } });
 
     await expect(getAnimal(1)).resolves.toEqual(detail);
@@ -69,7 +69,7 @@ describe("animals api", () => {
   it("picks the primary photo", () => {
     const photo = (id: number, is_primary: boolean) => ({ id, url: `/p/${id}.webp`, width: 1, height: 1, is_primary });
 
-    expect(primaryPhoto({ ...luna, photos: [photo(1, false), photo(2, true)] })?.id).toBe(2);
-    expect(primaryPhoto({ ...luna, photos: [] })).toBeNull();
+    expect(primaryPhoto({ ...luna, water_need: { label: "unbekannt" }, photos: [photo(1, false), photo(2, true)] })?.id).toBe(2);
+    expect(primaryPhoto({ ...luna, water_need: { label: "unbekannt" }, photos: [] })).toBeNull();
   });
 });

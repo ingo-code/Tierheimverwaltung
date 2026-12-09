@@ -9,7 +9,9 @@ Feld **Gewicht (kg)**.
 
 ## Entscheidungen
 - Faustregel **50–60 ml pro kg und Tag**, keine weiteren Faktoren (Alter, Krankheit, …)
-- Anzeige immer mit **drei Nachkommastellen** (deutsches Komma), Format `0,200–0,240 l / Tag`
+- ~~Anzeige immer mit drei Nachkommastellen~~ → **Änderung 2026-12-09:** so wenige Nachkommastellen wie
+  möglich: **eine**, außer beide Werte wären dann gleich → **zwei** (nur winzige Tiere: drei).
+  Beispiele: 30 kg „1,5–1,8 l / Tag“, 12 kg „0,6–0,7 l / Tag“, 4 kg „0,20–0,24 l / Tag“
 - Ohne Gewicht: Zeile bleibt sichtbar mit **„unbekannt“**
 - Das Backend liefert den **fertigen Text** (`water_need.label`), auch „unbekannt“. Das Frontend
   rechnet und entscheidet nichts.

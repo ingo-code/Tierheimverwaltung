@@ -11,6 +11,8 @@ export type AnimalFormState = {
   errors: FieldErrors;
   /** Zuletzt gesendete Werte, damit nach einem Fehler nichts verloren geht. */
   values: Record<string, string>;
+  /** Tierakte: Speichern hat geklappt (die Seite bleibt offen). */
+  saved?: boolean;
 };
 
 type AnimalFormProps = {

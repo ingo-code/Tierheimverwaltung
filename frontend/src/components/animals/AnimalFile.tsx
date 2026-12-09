@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState, useState, type ReactNode } from "react";
 import { FieldErrors } from "@/components/ui/FileDropzone";
 import { sexOptions, speciesOptions } from "@/lib/animalOptions";
-import type { AnimalDetail } from "@/lib/api/animals";
+import { primaryPhoto, type AnimalDetail } from "@/lib/api/animals";
 import type { AnimalFormState } from "./AnimalForm";
 import { ArrowBackIcon, CheckIcon } from "./AnimalFileIcons";
 import { DeleteAnimalDialog } from "./DeleteAnimalDialog";
@@ -65,6 +65,12 @@ export function AnimalFile({ animal, save, remove }: AnimalFileProps) {
             </div>
 
             <div className="flex items-center gap-2">
+              {state.saved && !pending && (
+                <span role="status" className="inline-flex items-center gap-1 px-2 text-sm leading-[18px] text-match-primary">
+                  <CheckIcon size={18} />
+                  Gespeichert
+                </span>
+              )}
               <Link href="/animals" className={`${pillClasses} px-6 py-2 text-sm leading-[18px] bg-file-container text-file-ink hover:bg-file-container-high`}>
                 Abbrechen
               </Link>
@@ -83,6 +89,8 @@ export function AnimalFile({ animal, save, remove }: AnimalFileProps) {
         <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">
           <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-12 lg:gap-8">
             <PhotoPanel
+              // neues Hauptfoto nach dem Speichern → Panel neu aufbauen, gewählte Datei verwerfen
+              key={primaryPhoto(animal)?.id ?? "kein-foto"}
               animal={animal}
               errors={state.errors.photo}
               onDelete={() => setConfirmingDelete(true)}
@@ -139,7 +147,7 @@ export function AnimalFile({ animal, save, remove }: AnimalFileProps) {
                   {(field) => <input {...field} type="text" defaultValue={value("color")} className={fileInputClasses} />}
                 </Field>
 
-                <Field label="Gewicht (kg)" name="weight_kg" error={error("weight_kg")}>
+                <Field label="Gewicht (kg)" name="weight_kg" error={error("weight_kg")} hint={`Trinkwasser: ${animal.water_need.label}`}>
                   {(field) => (
                     <input
                       {...field}
@@ -195,17 +203,22 @@ function Field({
   label,
   name,
   error,
+  hint,
   required,
   children,
 }: {
   label: string;
   name: string;
   error?: string;
+  /** Zusatzinfo unter dem Feld (z. B. Trinkwasser aus Laravel), per aria-describedby verknüpft. */
+  hint?: string;
   required?: boolean;
   children: (field: FieldAttributes) => ReactNode;
 }) {
   const id = `field-${name}`;
   const errorId = `${id}-error`;
+  const hintId = `${id}-hint`;
+  const describedBy = [error && errorId, hint && hintId].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className="flex flex-col gap-1">
@@ -213,8 +226,13 @@ function Field({
         {label}
         {required && <span className="text-file-error">*</span>}
       </label>
-      {children({ id, name, required, ...(error ? { "aria-invalid": true, "aria-describedby": errorId } : {}) })}
+      {children({ id, name, required, "aria-describedby": describedBy, ...(error ? { "aria-invalid": true } : {}) })}
       {error && <FieldErrors id={errorId} errors={[error]} className="text-xs leading-4 text-file-error" />}
+      {hint && (
+        <p id={hintId} className="text-xs leading-4 tracking-[0.2px] text-file-ink-muted">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

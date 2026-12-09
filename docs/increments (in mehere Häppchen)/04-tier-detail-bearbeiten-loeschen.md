@@ -43,7 +43,10 @@ Design: `docs/design/Tier-Detail/tier_detail_bearbeiten.html` + `tier_detail_bea
   **Speichern** zusammen mit den Stammdaten an Laravel, wird geprüft (`RecognizablePhoto`) und Hauptfoto.
   Alte Fotos bleiben in der DB.
 - **Foto „Löschen“** = **ganzes Tier löschen**, mit Bestätigungsdialog im Seiten-Design, danach zum Slider
-- Speichern → zurück zum Slider; Abbrechen / Zurück-Pfeil → Slider ohne Speichern
+- ~~Speichern → zurück zum Slider~~ → **Änderung 2026-12-09:** Speichern bleibt auf der Tierakte, zeigt
+  „Gespeichert“ und lädt das Tier neu. Unter „Gewicht (kg)“ steht „Trinkwasser: …“ (fertiger Text aus
+  Laravel, `water_need` in der Detail-API) – nach dem Speichern sofort mit neuem Gewicht.
+  Abbrechen / Zurück-Pfeil → Slider ohne Speichern
 - Einstieg: im **internen** Slider eigener Button **„Tierakte“** rechts neben dem Gesundheitsstatus
   (der Status selbst bleibt reine Anzeige; öffentliches Matching ohne Button). Farben nach dem Muster der
   HealthBox (Tint · Line · Ink) aus dem Tierakte-Design: `#D0E4DC`/50 %, `#D0E4DC`, `#104337`.

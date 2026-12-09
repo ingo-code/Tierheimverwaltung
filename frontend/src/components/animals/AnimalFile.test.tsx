@@ -18,6 +18,7 @@ const luna: AnimalDetail = {
   age_label: "ca. 4 Jahre",
   weight_kg: 4.2,
   created_at: "2026-12-03T10:00:00+00:00",
+  water_need: { label: "0,21–0,25 l / Tag" },
   photos: [
     { id: 1, url: "http://localhost:8000/storage/alt.webp", width: 1, height: 1, is_primary: false },
     { id: 2, url: "http://localhost:8000/storage/luna.webp", width: 1, height: 1, is_primary: true },
@@ -56,6 +57,21 @@ describe("AnimalFile", () => {
     expect(screen.getByLabelText("Gewicht (kg)")).toHaveValue(4.2);
     expect(screen.getByLabelText("Geburtsdatum")).toHaveValue("2022-05-14");
     expect(screen.getByLabelText("Geburtsdatum geschätzt")).toBeChecked();
+  });
+
+  it("shows the water need from Laravel below the weight", () => {
+    renderFile();
+
+    expect(screen.getByLabelText("Gewicht (kg)")).toHaveAccessibleDescription("Trinkwasser: 0,21–0,25 l / Tag");
+  });
+
+  it("confirms a successful save and stays on the page", async () => {
+    const save = vi.fn(async (): Promise<AnimalFormState> => ({ errors: {}, values: { name: "Luna" }, saved: true }));
+    renderFile(save);
+
+    fireEvent.click(screen.getByRole("button", { name: "Speichern" }));
+
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Gespeichert"));
   });
 
   it("shows the primary photo and replaces it with a chosen file", () => {

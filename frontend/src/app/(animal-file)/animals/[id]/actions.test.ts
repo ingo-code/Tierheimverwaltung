@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { refresh } from "next/cache";
 import { deleteAnimal, updateAnimal } from "@/lib/api/animals";
 import { deleteAnimalAction, updateAnimalAction } from "./actions";
 
 vi.mock("@/lib/api/animals", () => ({ updateAnimal: vi.fn(), deleteAnimal: vi.fn() }));
+vi.mock("next/cache", () => ({ refresh: vi.fn() }));
 vi.mock("next/navigation", () => ({
   redirect: vi.fn(() => {
     throw new Error("NEXT_REDIRECT");
@@ -22,10 +24,15 @@ function formData(entries: Record<string, string>): FormData {
 describe("updateAnimalAction", () => {
   beforeEach(() => updateMock.mockReset());
 
-  it("sends the prepared form for the animal and goes back to the slider", async () => {
+  it("sends the prepared form, stays on the page and reloads the animal (new water need)", async () => {
     updateMock.mockResolvedValue({ ok: true, data: {} as never });
 
-    await expect(updateAnimalAction(7, empty, formData({ name: "Luna", birth_date_estimated: "on" }))).rejects.toThrow("NEXT_REDIRECT");
+    await expect(updateAnimalAction(7, empty, formData({ name: "Luna", birth_date_estimated: "on" }))).resolves.toEqual({
+      errors: {},
+      values: { name: "Luna", birth_date_estimated: "on" },
+      saved: true,
+    });
+    expect(refresh).toHaveBeenCalled();
 
     const [id, payload] = updateMock.mock.calls[0];
     expect(id).toBe(7);

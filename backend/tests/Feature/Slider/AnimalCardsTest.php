@@ -41,7 +41,7 @@ it('returns a card with photo, enclosure and health', function () {
                 'photo_url' => $photo->url(),
                 'enclosure' => ['code' => 'A3', 'area' => 'Hundeauslauf', 'label' => 'A3 · Hundeauslauf'],
                 'health' => ['status' => 'ailment', 'label' => 'Ohrmilben', 'more_count' => 0],
-                'water_need' => ['label' => '1,500–1,800 l / Tag'],
+                'water_need' => ['label' => '1,5–1,8 l / Tag'],
             ]],
             'links' => ['first' => null, 'last' => null, 'prev' => null, 'next' => null],
             'meta' => ['path' => url('/api/animal-cards'), 'per_page' => 20, 'next_cursor' => null, 'prev_cursor' => null],

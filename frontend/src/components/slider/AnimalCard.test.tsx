@@ -10,7 +10,7 @@ const balu: DeckCard = {
   photo_url: "http://api.test/storage/animals/1/a.webp",
   enclosure: { label: "A3 · Hundeauslauf" },
   health: { status: "healthy", label: "Gesund" },
-  water_need: { label: "1,500–1,800 l / Tag" },
+  water_need: { label: "1,5–1,8 l / Tag" },
 };
 
 describe("AnimalCard", () => {
@@ -40,7 +40,7 @@ describe("AnimalCard", () => {
 
     const labels = screen.getAllByRole("term").map((term) => term.textContent);
     expect(labels).toEqual(["Rasse", "Gehege", "Trinkwasser"]);
-    expect(screen.getByText("1,500–1,800 l / Tag")).toBeInTheDocument();
+    expect(screen.getByText("1,5–1,8 l / Tag")).toBeInTheDocument();
   });
 
   it("shows the water need as delivered by Laravel, also without enclosure", () => {

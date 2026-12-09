@@ -26,7 +26,7 @@ it('returns public cards of the chosen species without enclosure or diagnosis', 
             'species' => 'cat',
             'photo_url' => $photo->url(),
             'health' => ['status' => 'ailment', 'label' => 'Besondere Pflege nötig'],
-            'water_need' => ['label' => '0,200–0,240 l / Tag'],
+            'water_need' => ['label' => '0,20–0,24 l / Tag'],
         ]);
 
     expect($response->getContent())->not->toContain('B1')->not->toContain('Katzenschnupfen');

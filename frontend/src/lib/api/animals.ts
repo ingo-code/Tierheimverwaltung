@@ -1,3 +1,4 @@
+import type { CardWaterNeed } from "./animalCards";
 import { apiFetch, type ApiResult } from "./client";
 
 /** Entspricht App\Http\Resources\AnimalResource (Laravel). */
@@ -38,8 +39,8 @@ export type AnimalPhoto = {
   is_primary: boolean;
 };
 
-/** Detailansicht: Stammdaten + Fotos (ShowAnimal lädt die Relationen). */
-export type AnimalDetail = Animal & { photos: AnimalPhoto[] };
+/** Detailansicht: Stammdaten + Fotos + Trinkbedarf (fertiger Text aus Laravel). */
+export type AnimalDetail = Animal & { photos: AnimalPhoto[]; water_need: CardWaterNeed };
 
 export async function getAnimal(id: number): Promise<AnimalDetail> {
   const result = await apiFetch<{ data: AnimalDetail }>(`/api/animals/${id}`);
