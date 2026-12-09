@@ -24,6 +24,7 @@ final class PublicAnimalCardResource extends JsonResource
             'species' => $this->species->value,
             'photo_url' => $this->primaryPhoto?->url(),
             'health' => $this->healthSummary()->forPublic(),
+            'water_need' => ['label' => $this->waterNeed()->label()],
         ];
     }
 }

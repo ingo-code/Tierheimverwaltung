@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { AnimalCard } from "./AnimalCard";
 import type { DeckCard } from "./types";
 
@@ -10,6 +10,7 @@ const balu: DeckCard = {
   photo_url: "http://api.test/storage/animals/1/a.webp",
   enclosure: { label: "A3 · Hundeauslauf" },
   health: { status: "healthy", label: "Gesund" },
+  water_need: { label: "1,5–1,8 l / Tag" },
 };
 
 describe("AnimalCard", () => {
@@ -34,10 +35,47 @@ describe("AnimalCard", () => {
     expect(screen.queryByText("Gehege")).not.toBeInTheDocument();
   });
 
+  it("shows the water need directly below the enclosure", () => {
+    render(<AnimalCard card={balu} />);
+
+    const labels = screen.getAllByRole("term").map((term) => term.textContent);
+    expect(labels).toEqual(["Rasse", "Gehege", "Trinkwasser"]);
+    expect(screen.getByText("1,5–1,8 l / Tag")).toBeInTheDocument();
+  });
+
+  it("shows the water need as delivered by Laravel, also without enclosure", () => {
+    render(<AnimalCard card={{ ...balu, enclosure: undefined, water_need: { label: "unbekannt" } }} />);
+
+    expect(screen.getByText("Trinkwasser")).toBeInTheDocument();
+    expect(screen.getByText("unbekannt")).toBeInTheDocument();
+  });
+
   it("shows a placeholder when there is no photo", () => {
     render(<AnimalCard card={{ ...balu, photo_url: null }} />);
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getByTestId("card-photo").className).toContain("bg-deck-photo");
+  });
+
+  it("offers a separate Tierakte button next to the health status that does not start a swipe", () => {
+    const onPointerDown = vi.fn();
+    render(
+      <div onPointerDown={onPointerDown}>
+        <AnimalCard card={balu} detailHref="/animals/1" />
+      </div>,
+    );
+
+    const button = screen.getByRole("link", { name: "Tierakte von Balu öffnen" });
+    expect(button).toHaveAttribute("href", "/animals/1");
+    expect(button).toHaveTextContent("Tierakte");
+    expect(screen.getByText("Gesund").closest("a")).toBeNull(); // Status selbst ist kein Link
+    fireEvent.pointerDown(button);
+    expect(onPointerDown).not.toHaveBeenCalled();
+  });
+
+  it("shows no Tierakte button without detailHref (public matching)", () => {
+    render(<AnimalCard card={balu} />);
+
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });

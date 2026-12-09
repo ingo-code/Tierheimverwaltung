@@ -26,7 +26,7 @@ beforeEach(function () {
 });
 
 it('returns a card with photo, enclosure and health', function () {
-    $balu = cardAnimal($this->a3, ['name' => 'Balu', 'breed' => 'Golden-Retriever-Mischling', 'species' => Species::Dog]);
+    $balu = cardAnimal($this->a3, ['name' => 'Balu', 'breed' => 'Golden-Retriever-Mischling', 'species' => Species::Dog, 'weight_kg' => 30]);
     $photo = AnimalPhoto::factory()->state(['animal_id' => $balu->id, 'is_primary' => true, 'path' => 'animals/1/balu.webp'])->create();
     HealthCondition::factory()->state(['animal_id' => $balu->id, 'label' => 'Ohrmilben', 'severity' => Severity::Observation])->create();
 
@@ -41,6 +41,7 @@ it('returns a card with photo, enclosure and health', function () {
                 'photo_url' => $photo->url(),
                 'enclosure' => ['code' => 'A3', 'area' => 'Hundeauslauf', 'label' => 'A3 · Hundeauslauf'],
                 'health' => ['status' => 'ailment', 'label' => 'Ohrmilben', 'more_count' => 0],
+                'water_need' => ['label' => '1,5–1,8 l / Tag'],
             ]],
             'links' => ['first' => null, 'last' => null, 'prev' => null, 'next' => null],
             'meta' => ['path' => url('/api/animal-cards'), 'per_page' => 20, 'next_cursor' => null, 'prev_cursor' => null],
@@ -48,13 +49,14 @@ it('returns a card with photo, enclosure and health', function () {
 });
 
 it('returns null photo and enclosure when missing', function () {
-    Animal::factory()->create(['name' => 'Neu']);
+    Animal::factory()->create(['name' => 'Neu', 'weight_kg' => null]);
 
     $this->getJson('/api/animal-cards')
         ->assertOk()
         ->assertJsonPath('data.0.photo_url', null)
         ->assertJsonPath('data.0.enclosure', null)
-        ->assertJsonPath('data.0.health', ['status' => 'healthy', 'label' => 'Gesund', 'more_count' => 0]);
+        ->assertJsonPath('data.0.health', ['status' => 'healthy', 'label' => 'Gesund', 'more_count' => 0])
+        ->assertJsonPath('data.0.water_need', ['label' => 'unbekannt']);
 });
 
 it('paginates 20 cards per page with a cursor', function () {

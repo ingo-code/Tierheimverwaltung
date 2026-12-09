@@ -25,6 +25,7 @@ final class AnimalCardResource extends JsonResource
             'photo_url' => $this->primaryPhoto?->url(),
             'enclosure' => EnclosureLocationResource::makeOrNull($this->currentPlacement?->enclosure),
             'health' => $this->healthSummary()->toArray(),
+            'water_need' => ['label' => $this->waterNeed()->label()],
         ];
     }
 }

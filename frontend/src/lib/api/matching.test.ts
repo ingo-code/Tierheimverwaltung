@@ -12,6 +12,7 @@ const luna: PublicAnimalCard = {
   species: "cat",
   photo_url: null,
   health: { status: "ailment", label: "Besondere Pflege nötig" },
+  water_need: { label: "0,20–0,24 l / Tag" },
 };
 
 describe("matching api", () => {

@@ -13,6 +13,7 @@ const balu: AnimalCard = {
   photo_url: null,
   enclosure: { code: "A3", area: "Hundeauslauf", label: "A3 · Hundeauslauf" },
   health: { status: "healthy", label: "Gesund", more_count: 0 },
+  water_need: { label: "1,5–1,8 l / Tag" },
 };
 
 describe("animal cards api", () => {

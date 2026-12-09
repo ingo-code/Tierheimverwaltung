@@ -79,9 +79,18 @@ it('keeps the animal list free of detail fields', function () {
         ->assertOk()
         ->assertJsonMissingPath('data.0.enclosure')
         ->assertJsonMissingPath('data.0.health')
-        ->assertJsonMissingPath('data.0.photos');
+        ->assertJsonMissingPath('data.0.photos')
+        ->assertJsonMissingPath('data.0.water_need');
 });
 
 it('returns 404 for an unknown animal', function () {
     $this->getJson('/api/animals/999999')->assertNotFound();
+});
+
+it('includes the water need calculated from the weight', function () {
+    $balu = Animal::factory()->dog()->create(['weight_kg' => 30]);
+    $luna = Animal::factory()->cat()->create(['weight_kg' => null]);
+
+    $this->getJson("/api/animals/{$balu->id}")->assertJsonPath('data.water_need.label', '1,5–1,8 l / Tag');
+    $this->getJson("/api/animals/{$luna->id}")->assertJsonPath('data.water_need.label', 'unbekannt');
 });

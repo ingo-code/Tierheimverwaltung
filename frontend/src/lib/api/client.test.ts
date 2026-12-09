@@ -79,6 +79,19 @@ describe("apiFetch", () => {
     expect(new Headers(init.headers).get("Content-Type")).toBe("application/json");
   });
 
+  it("sends FormData as multipart without a JSON content type", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(201, { data: {} }));
+    const body = new FormData();
+    body.set("name", "Luna");
+
+    await apiFetch("/api/animals", { method: "POST", body });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.body).toBe(body);
+    // fetch setzt multipart/form-data inkl. boundary selbst
+    expect(new Headers(init.headers).has("Content-Type")).toBe(false);
+  });
+
   it("throws an ApiError for other failed responses", async () => {
     fetchMock.mockResolvedValue(jsonResponse(500, { message: "boom" }));
 

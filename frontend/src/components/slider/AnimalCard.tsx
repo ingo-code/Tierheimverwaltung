@@ -1,8 +1,12 @@
+import Link from "next/link";
 import { HealthBox } from "./HealthBox";
 import type { DeckCard } from "./types";
 
-/** Reine Anzeige einer Tierkarte (code.html: .card-image-wrap + .card-body). */
-export function AnimalCard({ card }: { card: DeckCard }) {
+/**
+ * Reine Anzeige einer Tierkarte (code.html: .card-image-wrap + .card-body).
+ * detailHref nur intern: Button „Tierakte“ neben dem Gesundheitsstatus.
+ */
+export function AnimalCard({ card, detailHref }: { card: DeckCard; detailHref?: string }) {
   return (
     <>
       {/* Foto = 270/500 der Kartenhöhe; wird es eng (Handy), schrumpft das Foto, nicht der Text */}
@@ -24,9 +28,26 @@ export function AnimalCard({ card }: { card: DeckCard }) {
           <dl className="flex flex-col gap-2 @max-[300px]:gap-1">
             <MetaRow label="Rasse" value={card.breed} />
             {card.enclosure && <MetaRow label="Gehege" value={card.enclosure.label} />}
+            <MetaRow label="Trinkwasser" value={card.water_need.label} />
           </dl>
         </div>
-        <HealthBox health={card.health} />
+        <div className="mt-3.5 flex items-stretch gap-2 @max-[300px]:mt-0">
+          <HealthBox health={card.health} />
+          {detailHref && (
+            <Link
+              href={detailHref}
+              aria-label={`Tierakte von ${card.name} öffnen`}
+              // Farben wie HealthBox (Tint · Line · Ink), aber aus dem Tierakte-Design (primary-Familie)
+              // Ziehen am Button soll keinen Swipe der Karte starten, sondern nur klicken
+              onPointerDown={(event) => event.stopPropagation()}
+              draggable={false}
+              className="focus-ring flex shrink-0 items-center gap-1 rounded-[14px] border border-file-secondary-container bg-file-secondary-container/50 px-3.5 text-sm leading-[1.35] font-semibold text-match-primary transition hover:bg-file-secondary-container @max-[300px]:px-2.5 @max-[300px]:text-xs"
+            >
+              Tierakte
+              <span aria-hidden="true">›</span>
+            </Link>
+          )}
+        </div>
       </div>
     </>
   );

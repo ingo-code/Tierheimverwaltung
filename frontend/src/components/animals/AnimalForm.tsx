@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { buttonClasses } from "@/components/ui/Button";
+import { FileDropzone } from "@/components/ui/FileDropzone";
 import { FormField, inputClasses } from "@/components/ui/FormField";
 import { sexOptions, speciesOptions } from "@/lib/animalOptions";
 import type { FieldErrors } from "@/lib/api/client";
@@ -10,6 +11,8 @@ export type AnimalFormState = {
   errors: FieldErrors;
   /** Zuletzt gesendete Werte, damit nach einem Fehler nichts verloren geht. */
   values: Record<string, string>;
+  /** Tierakte: Speichern hat geklappt (die Seite bleibt offen). */
+  saved?: boolean;
 };
 
 type AnimalFormProps = {
@@ -68,6 +71,12 @@ export function AnimalForm({ action }: AnimalFormProps) {
         <FormField label="Geburtsdatum" name="birth_date" error={error("birth_date")}>
           {(field) => <input {...field} type="date" defaultValue={value("birth_date")} className={inputClasses} />}
         </FormField>
+
+        <FormField label="Gewicht (kg)" name="weight_kg" error={error("weight_kg")}>
+          {(field) => (
+            <input {...field} type="number" step="0.01" min="0.1" max="120" inputMode="decimal" defaultValue={value("weight_kg")} className={inputClasses} />
+          )}
+        </FormField>
       </div>
 
       <label className="flex items-center gap-3 text-body-md text-ink">
@@ -79,6 +88,15 @@ export function AnimalForm({ action }: AnimalFormProps) {
         />
         Geburtsdatum geschätzt
       </label>
+
+      <FileDropzone
+        label="Foto"
+        name="photo"
+        accept="image/jpeg,image/png,image/webp"
+        hint="JPG, PNG oder WebP, max. 10 MB. Das Tier sollte scharf und gut beleuchtet sein."
+        required
+        errors={state.errors.photo}
+      />
 
       <div className="flex justify-end">
         <button type="submit" disabled={pending} className={buttonClasses("primary")}>

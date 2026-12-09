@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Rules\RecognizablePhoto;
 use Illuminate\Foundation\Http\FormRequest;
 
 final class StoreAnimalPhotoRequest extends FormRequest
@@ -15,7 +16,7 @@ final class StoreAnimalPhotoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'photo' => ['required', 'image', 'mimes:jpeg,png,webp', 'max:10240'], // max. 10 MB
+            'photo' => ['required', ...RecognizablePhoto::rules()],
         ];
     }
 }

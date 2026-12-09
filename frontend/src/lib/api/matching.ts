@@ -1,4 +1,4 @@
-import type { CardHealth } from "./animalCards";
+import type { CardHealth, CardWaterNeed } from "./animalCards";
 import { ApiError, apiFetch, type ApiResult } from "./client";
 import { toCursorPage, withCursor, type CursorPage, type LaravelCursorResponse } from "./cursor";
 
@@ -10,6 +10,7 @@ export type PublicAnimalCard = {
   species: "dog" | "cat";
   photo_url: string | null;
   health: CardHealth;
+  water_need: CardWaterNeed;
 };
 
 export type Decision = "like" | "pass";

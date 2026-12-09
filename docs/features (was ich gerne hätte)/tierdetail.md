@@ -1,0 +1,1 @@
+Erstelle nach dem Design vom Ordner Tier-Detail eine Tier Detail Seite man kommt über das Karten Menü von dieser Seite darauf http://localhost:3002/animals link über gesundheitssatus auf der jeweiligen Tier seite im passsenden Design

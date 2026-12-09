@@ -10,7 +10,7 @@ use App\Domain\Media\AnimalPhoto;
 use Illuminate\Support\Facades\DB;
 
 it('returns public cards of the chosen species without enclosure or diagnosis', function () {
-    $luna = Animal::factory()->cat()->create(['name' => 'Luna', 'breed' => 'Europäisch Kurzhaar']);
+    $luna = Animal::factory()->cat()->create(['name' => 'Luna', 'breed' => 'Europäisch Kurzhaar', 'weight_kg' => 4]);
     Animal::factory()->dog()->create();
     $photo = AnimalPhoto::factory()->state(['animal_id' => $luna->id, 'is_primary' => true])->create();
     HealthCondition::factory()->state(['animal_id' => $luna->id, 'label' => 'Chronischer Katzenschnupfen', 'severity' => Severity::Acute])->create();
@@ -26,6 +26,7 @@ it('returns public cards of the chosen species without enclosure or diagnosis', 
             'species' => 'cat',
             'photo_url' => $photo->url(),
             'health' => ['status' => 'ailment', 'label' => 'Besondere Pflege nötig'],
+            'water_need' => ['label' => '0,20–0,24 l / Tag'],
         ]);
 
     expect($response->getContent())->not->toContain('B1')->not->toContain('Katzenschnupfen');

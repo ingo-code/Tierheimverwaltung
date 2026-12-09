@@ -4,7 +4,7 @@ import { CardDeck, CARD_SWIPE_MS } from "./CardDeck";
 import type { DeckCard } from "./types";
 
 function card(id: number): DeckCard {
-  return { id, name: `Tier ${id}`, breed: "Mischling", photo_url: null, health: { status: "healthy", label: "Gesund" } };
+  return { id, name: `Tier ${id}`, breed: "Mischling", photo_url: null, health: { status: "healthy", label: "Gesund" }, water_need: { label: "unbekannt" } };
 }
 const cards = (from: number, count: number) => Array.from({ length: count }, (_, i) => card(from + i));
 
@@ -35,6 +35,15 @@ describe("CardDeck", () => {
     expect(stack).toHaveLength(3);
     expect(topName()).toBe("Tier 1");
     expect(stack.map((el) => el.style.zIndex)).toEqual(["20", "10", "5"]);
+  });
+
+  it("offers the Tierakte button only when browsing internally", () => {
+    const { unmount } = render(<CardDeck mode="browse" initialCards={cards(1, 3)} initialCursor={null} loadMore={neverLoad} />);
+    expect(screen.getAllByRole("link", { hidden: true }).map((link) => link.getAttribute("href"))).toContain("/animals/1");
+    unmount();
+
+    render(<CardDeck mode="match" initialCards={cards(1, 3)} initialCursor={null} loadMore={neverLoad} decide={vi.fn()} />);
+    expect(screen.queryAllByRole("link", { hidden: true })).toHaveLength(0);
   });
 
   it("only lets the top card take over touch gestures", () => {

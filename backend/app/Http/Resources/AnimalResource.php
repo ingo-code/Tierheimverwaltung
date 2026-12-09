@@ -24,6 +24,7 @@ final class AnimalResource extends JsonResource
             'birth_date' => $this->birth_date?->toDateString(),
             'birth_date_estimated' => $this->birth_date_estimated,
             'age_label' => $this->age()?->label(),
+            'weight_kg' => $this->weightKg(),
             'status' => $this->status->value,
             'created_at' => $this->created_at?->toIso8601String(),
 
@@ -40,6 +41,11 @@ final class AnimalResource extends JsonResource
                 ],
             ),
             'photos' => AnimalPhotoResource::collection($this->whenLoaded('photos')),
+            // Tierakte zeigt den aus dem Gewicht berechneten Bedarf – fertiger Text, das Frontend rechnet nicht
+            'water_need' => $this->when(
+                $this->relationLoaded('photos'),
+                fn () => ['label' => $this->waterNeed()->label()],
+            ),
         ];
     }
 }
