@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { AnimalCard } from "./AnimalCard";
 import type { DeckCard } from "./types";
 
@@ -55,5 +55,27 @@ describe("AnimalCard", () => {
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getByTestId("card-photo").className).toContain("bg-deck-photo");
+  });
+
+  it("offers a separate Tierakte button next to the health status that does not start a swipe", () => {
+    const onPointerDown = vi.fn();
+    render(
+      <div onPointerDown={onPointerDown}>
+        <AnimalCard card={balu} detailHref="/animals/1" />
+      </div>,
+    );
+
+    const button = screen.getByRole("link", { name: "Tierakte von Balu öffnen" });
+    expect(button).toHaveAttribute("href", "/animals/1");
+    expect(button).toHaveTextContent("Tierakte");
+    expect(screen.getByText("Gesund").closest("a")).toBeNull(); // Status selbst ist kein Link
+    fireEvent.pointerDown(button);
+    expect(onPointerDown).not.toHaveBeenCalled();
+  });
+
+  it("shows no Tierakte button without detailHref (public matching)", () => {
+    render(<AnimalCard card={balu} />);
+
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });

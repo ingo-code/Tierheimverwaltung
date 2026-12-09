@@ -1,16 +1,6 @@
-/**
- * Material Symbols (Outlined, Apache-2.0) als Inline-SVG: close, star (gefüllt), chat_bubble.
- * next/font bietet Material Symbols nicht an – so braucht es kein externes Icon-Stylesheet.
- */
-type IconProps = { size: number; className?: string };
+import { MaterialIcon, type MaterialIconProps as IconProps } from "@/components/icons/MaterialIcon";
 
-function MaterialIcon({ size, className, path }: IconProps & { path: string }) {
-  return (
-    <svg viewBox="0 -960 960 960" width={size} height={size} fill="currentColor" aria-hidden="true" className={className}>
-      <path d={path} />
-    </svg>
-  );
-}
+/** Icons des Match-Screens: close, star (gefüllt), chat_bubble. */
 
 export const CloseIcon = (props: IconProps) => (
   <MaterialIcon {...props} path="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />

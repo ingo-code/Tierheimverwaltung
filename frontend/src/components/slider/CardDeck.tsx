@@ -153,7 +153,8 @@ export function CardDeck<T extends DeckCard>({ mode, initialCards, initialCursor
             style={cardStyle(offsetInStack, { drag: offset, leaving, reducedMotion })}
             {...(offsetInStack === 0 ? handlers : {})}
           >
-            <AnimalCard card={card} />
+            {/* Intern (browse) führt der Gesundheitsstatus zur Tierakte, im öffentlichen Matching nicht */}
+            <AnimalCard card={card} detailHref={mode === "browse" ? `/animals/${card.id}` : undefined} />
           </article>
         ))}
 

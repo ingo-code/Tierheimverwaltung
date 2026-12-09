@@ -18,7 +18,7 @@ export function HealthBox({ health }: { health: CardHealth }) {
   return (
     <div
       data-status={health.status}
-      className={`mt-3.5 flex items-center gap-[11px] rounded-[14px] border px-3.5 py-2.5 text-sm leading-[1.35] font-semibold @max-[300px]:mt-0 @max-[300px]:gap-2 @max-[300px]:px-2.5 @max-[300px]:py-1.5 @max-[300px]:text-xs ${style.box}`}
+      className={`flex min-w-0 flex-1 items-center gap-[11px] rounded-[14px] border px-3.5 py-2.5 text-sm leading-[1.35] font-semibold @max-[300px]:gap-2 @max-[300px]:px-2.5 @max-[300px]:py-1.5 @max-[300px]:text-xs ${style.box}`}
     >
       <span aria-hidden="true" className={`size-[13px] shrink-0 rounded-full ${style.dot}`} />
       <span>{health.label}</span>

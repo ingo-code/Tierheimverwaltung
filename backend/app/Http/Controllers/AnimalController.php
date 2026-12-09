@@ -38,7 +38,9 @@ final class AnimalController extends Controller
 
     public function update(Animal $animal, UpdateAnimalRequest $request, UpdateAnimal $updateAnimal): AnimalResource
     {
-        return AnimalResource::make($updateAnimal->execute($animal, $request->validated()));
+        return AnimalResource::make(
+            $updateAnimal->execute($animal, $request->safe()->except('photo'), $request->file('photo')),
+        );
     }
 
     public function destroy(Animal $animal, DeleteAnimal $deleteAnimal): Response

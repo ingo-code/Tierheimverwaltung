@@ -37,6 +37,15 @@ describe("CardDeck", () => {
     expect(stack.map((el) => el.style.zIndex)).toEqual(["20", "10", "5"]);
   });
 
+  it("offers the Tierakte button only when browsing internally", () => {
+    const { unmount } = render(<CardDeck mode="browse" initialCards={cards(1, 3)} initialCursor={null} loadMore={neverLoad} />);
+    expect(screen.getAllByRole("link", { hidden: true }).map((link) => link.getAttribute("href"))).toContain("/animals/1");
+    unmount();
+
+    render(<CardDeck mode="match" initialCards={cards(1, 3)} initialCursor={null} loadMore={neverLoad} decide={vi.fn()} />);
+    expect(screen.queryAllByRole("link", { hidden: true })).toHaveLength(0);
+  });
+
   it("only lets the top card take over touch gestures", () => {
     render(<CardDeck mode="browse" initialCards={cards(1, 3)} initialCursor={null} loadMore={neverLoad} />);
 
