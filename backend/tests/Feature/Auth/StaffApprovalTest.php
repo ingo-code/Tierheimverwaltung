@@ -3,7 +3,7 @@
 use App\Models\User;
 
 beforeEach(function () {
-    $this->pending = User::factory()->pending()->create(['name' => 'Jana Sommer', 'email' => 'jana@example.test', 'password' => 'sicher12345']);
+    $this->pending = User::factory()->pending()->create(['name' => 'Jana Sommer', 'email' => 'jana@example.test', 'password' => testPassword()]);
 });
 
 it('is for approved staff only', function () {
@@ -31,7 +31,7 @@ it('approves pending staff, who can then log in', function () {
 
     $this->postJson("/api/staff/requests/{$this->pending->id}/approve")->assertNoContent();
 
-    $this->postJson('/api/login', ['email' => 'jana@example.test', 'password' => 'sicher12345'])
+    $this->postJson('/api/login', ['email' => 'jana@example.test', 'password' => testPassword()])
         ->assertOk()
         ->assertJsonPath('data.role', 'staff');
 });

@@ -13,8 +13,8 @@ function validRegistration(array $overrides = []): array
     return array_merge([
         'name' => 'Jana Sommer',
         'email' => 'jana@example.test',
-        'password' => 'sicher12345',
-        'password_confirmation' => 'sicher12345',
+        'password' => testPassword(),
+        'password_confirmation' => testPassword(),
         'photo' => UploadedFile::fake()->image('jana.jpg', 1600, 1600),
     ], $overrides);
 }
@@ -27,7 +27,7 @@ it('registers an adopter with photo and returns 201 with a token', function () {
         ->assertJsonMissingPath('data.adopter.password');
 
     $adopter = Adopter::sole();
-    expect(Hash::check('sicher12345', $adopter->password))->toBeTrue()
+    expect(Hash::check(testPassword(), $adopter->password))->toBeTrue()
         ->and(PersonalAccessToken::findToken($response->json('data.token'))->abilities)->toBe(['adopter']);
 });
 

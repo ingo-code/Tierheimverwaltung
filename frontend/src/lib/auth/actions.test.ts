@@ -17,6 +17,9 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
+/** Zur Laufzeit erzeugt: kein Passwort steht im Repository. */
+const testPassword = crypto.randomUUID();
+
 function form(values: Record<string, string>): FormData {
   const data = new FormData();
   for (const [name, value] of Object.entries(values)) data.set(name, value);
@@ -27,7 +30,7 @@ beforeEach(() => vi.resetAllMocks());
 
 describe("logInAction", () => {
   const initial = { errors: {}, email: "" };
-  const credentials = () => form({ email: "mara@tierheim.test", password: "geheim" });
+  const credentials = () => form({ email: "mara@tierheim.test", password: testPassword });
 
   it.each([
     ["staff", "/animals"],
@@ -36,7 +39,7 @@ describe("logInAction", () => {
     vi.mocked(logIn).mockResolvedValue({ ok: true, data: { role, token: "1|neu" } });
 
     await expect(logInAction(initial, credentials())).rejects.toThrow(`REDIRECT ${area}`);
-    expect(logIn).toHaveBeenCalledWith("mara@tierheim.test", "geheim");
+    expect(logIn).toHaveBeenCalledWith("mara@tierheim.test", testPassword);
     expect(storeToken).toHaveBeenCalledWith(role, "1|neu");
   });
 
@@ -60,7 +63,7 @@ describe("logInAction", () => {
 describe("registerAction", () => {
   const initial: RegisterFormState = { status: "awaiting_approval" };
   const person = { first_name: "Jana", last_name: "Sommer", email: "jana@example.test" };
-  const passwords = { password: "sicher12345", password_confirmation: "sicher12345" };
+  const passwords = { password: testPassword, password_confirmation: testPassword };
 
   it("logs interested people in right away", async () => {
     vi.mocked(register).mockResolvedValue({ ok: true, data: { role: "adopter", token: "2|neu" } });

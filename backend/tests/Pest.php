@@ -4,6 +4,7 @@ use App\Domain\Matching\Adopter;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -67,4 +68,12 @@ function recognizablePhoto(int $width = 1600, int $height = 1200, string $name =
     imagejpeg($image, null, 90);
 
     return UploadedFile::fake()->createWithContent($name, (string) ob_get_clean());
+}
+
+/** Gültiges Passwort für Testkonten, je Testlauf neu erzeugt: keines steht im Repository. */
+function testPassword(): string
+{
+    static $password;
+
+    return $password ??= Str::random(16);
 }

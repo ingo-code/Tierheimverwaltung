@@ -5,11 +5,11 @@ use Illuminate\Support\Facades\Artisan;
 use Laravel\Sanctum\PersonalAccessToken;
 
 beforeEach(function () {
-    $this->adopter = Adopter::factory()->create(['email' => 'jana@example.test', 'password' => 'sicher12345']);
+    $this->adopter = Adopter::factory()->create(['email' => 'jana@example.test', 'password' => testPassword()]);
 });
 
 it('logs an adopter in and returns a token', function () {
-    $response = $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'sicher12345'])
+    $response = $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => testPassword()])
         ->assertOk()
         ->assertJsonPath('data.adopter.id', $this->adopter->id);
 
@@ -31,9 +31,9 @@ it('does not log guests in, who have no password', function () {
 it('finds the account even if a guest used the same email first', function () {
     $this->adopter->delete();
     Adopter::factory()->guest()->create(['email' => 'mia@example.test']);
-    $account = Adopter::factory()->create(['email' => 'mia@example.test', 'password' => 'sicher12345']);
+    $account = Adopter::factory()->create(['email' => 'mia@example.test', 'password' => testPassword()]);
 
-    $this->postJson('/api/adopter/login', ['email' => 'mia@example.test', 'password' => 'sicher12345'])
+    $this->postJson('/api/adopter/login', ['email' => 'mia@example.test', 'password' => testPassword()])
         ->assertOk()->assertJsonPath('data.adopter.id', $account->id);
 });
 
@@ -58,7 +58,7 @@ it('throttles repeated login attempts', function () {
         $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'falsch'])->assertUnprocessable();
     }
 
-    $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => 'sicher12345'])->assertTooManyRequests();
+    $this->postJson('/api/adopter/login', ['email' => 'jana@example.test', 'password' => testPassword()])->assertTooManyRequests();
 });
 
 it('creates a dev token for an adopter via artisan', function () {

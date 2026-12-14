@@ -16,7 +16,8 @@ class EnclosureFactory extends Factory
     {
         return [
             'area_id' => Area::factory(),
-            'code' => strtoupper(fake()->unique()->bothify('?#')),
+            // Zwei Ziffern: stößt nie mit festen Codes der Tests wie „A3“ zusammen
+            'code' => strtoupper(fake()->unique()->bothify('?##')),
             'size_m2' => fake()->numberBetween(8, 45),
         ];
     }

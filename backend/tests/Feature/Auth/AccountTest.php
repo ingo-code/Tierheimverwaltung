@@ -12,8 +12,8 @@ function newAccount(array $overrides = []): array
         'first_name' => 'Jana',
         'last_name' => 'Sommer',
         'email' => 'Jana@Example.test',
-        'password' => 'sicher12345',
-        'password_confirmation' => 'sicher12345',
+        'password' => testPassword(),
+        'password_confirmation' => testPassword(),
         'is_staff' => false,
     ], $overrides);
 }
@@ -26,7 +26,7 @@ it('registers an interested person and logs them in', function () {
     $adopter = Adopter::sole();
     expect($adopter->name)->toBe('Jana Sommer')
         ->and($adopter->email)->toBe('jana@example.test')
-        ->and(Hash::check('sicher12345', $adopter->password))->toBeTrue()
+        ->and(Hash::check(testPassword(), $adopter->password))->toBeTrue()
         ->and(PersonalAccessToken::findToken($response->json('data.token'))->abilities)->toBe(['adopter'])
         ->and(User::count())->toBe(0);
 });
@@ -39,7 +39,7 @@ it('registers staff as pending: no token and no login before the approval', func
     expect(User::sole()->isApproved())->toBeFalse()->and(Adopter::count())->toBe(0);
 
     foreach (['/api/login', '/api/staff/login'] as $route) {
-        $this->postJson($route, ['email' => 'jana@example.test', 'password' => 'sicher12345'])
+        $this->postJson($route, ['email' => 'jana@example.test', 'password' => testPassword()])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['email' => 'wartet noch auf die Freigabe']);
     }
@@ -98,9 +98,9 @@ it('allows every email only once across both kinds of accounts', function (strin
 })->with(['Personal' => [User::class], 'Interessent:in' => [Adopter::class]])->with([true, false]);
 
 it('logs both kinds of accounts in through one login', function (string $model, string $role) {
-    $account = $model::factory()->create(['email' => 'jana@example.test', 'password' => 'sicher12345']);
+    $account = $model::factory()->create(['email' => 'jana@example.test', 'password' => testPassword()]);
 
-    $response = $this->postJson('/api/login', ['email' => 'JANA@example.test', 'password' => 'sicher12345'])
+    $response = $this->postJson('/api/login', ['email' => 'JANA@example.test', 'password' => testPassword()])
         ->assertOk()
         ->assertJsonPath('data.role', $role);
 
