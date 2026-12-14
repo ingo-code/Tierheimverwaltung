@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Tierart wählen" };
 /** Einstieg ins Matching (F26) – gibt es einen frisch bestätigten Match, kommt zuerst der Match-Screen (F27). */
 export default function SpeciesChoicePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-8 px-6 py-12 text-deck-ink">
+    <div className="flex w-full flex-1 flex-col items-center justify-center gap-8 px-6 py-12 text-deck-ink">
       <header className="max-w-[420px] text-center">
         <h1 className="mb-2 text-[30px] leading-[1.2] font-bold tracking-[-0.02em] md:text-[40px]">
           Wen möchtest du kennenlernen?

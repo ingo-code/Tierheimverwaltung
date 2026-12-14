@@ -3,7 +3,7 @@
 **Herkunft:** Box-Management (BX-2) · **Betrifft:** Placements, Auffüllen, später Medikation
 
 Aktionen des Personals (Tier umsetzen `placed_by`, Wasser/Futter auffüllen) speichern noch nicht, **wer** sie ausgeführt hat.
-Das Backend kennt den Personal-Login (TS-M1), das Frontend schickt aber noch kein Personal-Token mit.
+Seit dem Personal-Login schickt das Frontend das Token der angemeldeten Person mit.
 
-- [ ] Personal-Login im Frontend (Design fehlt)
+- [x] Personal-Login im Frontend
 - [ ] Danach `placed_by` / `refilled_by` aus `auth()->user()` füllen – einheitlich für alle Aktionen

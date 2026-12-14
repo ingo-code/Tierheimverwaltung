@@ -1,0 +1,18 @@
+# Komplette Demo mit einem Befehl, ohne .env, PHP oder Node auf dem Rechner:
+#   docker compose -f docker-compose.demo.yml up --build   →  http://localhost:3000
+# Für die Entwicklung bleibt docker-compose.yml (nur Postgres) zuständig.
+name: tierheim-demo
+
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: docker/demo/Dockerfile
+    ports:
+      # Nur auf diesem Rechner erreichbar; anderer Port: DEMO_PORT=3100
+      - "127.0.0.1:${DEMO_PORT:-3000}:3000"
+    environment:
+      # 0 = Daten bleiben, bis der Container neu startet
+      DEMO_RESET_MINUTES: "0"
+      # Passwort für mara@tierheim.test; leer = zufällig, steht dann im Log („Personal-Login“)
+      DEMO_STAFF_PASSWORD: "${DEMO_STAFF_PASSWORD:-}"

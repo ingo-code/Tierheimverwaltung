@@ -16,21 +16,21 @@ describe("enclosures api", () => {
   it("loads the default page without query", async () => {
     apiFetchMock.mockResolvedValue({ ok: true, data: page });
 
-    await expect(listEnclosures()).resolves.toEqual(page);
-    expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures");
+    await expect(listEnclosures({}, "staff")).resolves.toEqual(page);
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures", { as: "staff" });
   });
 
-  it("passes page size and page through to Laravel", async () => {
+  it("passes page size, page and role through to Laravel", async () => {
     apiFetchMock.mockResolvedValue({ ok: true, data: page });
 
-    await listEnclosures({ per_page: "4", page: "2" });
-    expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures?per_page=4&page=2");
+    await listEnclosures({ per_page: "4", page: "2" }, "adopter");
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/enclosures?per_page=4&page=2", { as: "adopter" });
   });
 
   it("fails when Laravel rejects the page size", async () => {
     apiFetchMock.mockResolvedValue({ ok: false, errors: { per_page: ["ungültig"] } });
 
-    await expect(listEnclosures({ per_page: "5" })).rejects.toThrow();
+    await expect(listEnclosures({ per_page: "5" }, "staff")).rejects.toThrow();
   });
 
   it("refills a supply", async () => {

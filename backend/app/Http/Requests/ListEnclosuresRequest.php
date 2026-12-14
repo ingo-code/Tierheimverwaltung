@@ -10,7 +10,7 @@ final class ListEnclosuresRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // Zugriff regelt die Route (Personal-Token)
+        return true; // öffentlich: auch Gäste dürfen ansehen
     }
 
     /** @return array<string, mixed> */

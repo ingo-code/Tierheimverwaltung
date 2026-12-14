@@ -20,6 +20,7 @@ const free: EnclosureCardData = { ...occupied, id: 2, code: "F2", name: "Gehege 
 
 function renderCard(enclosure: EnclosureCardData) {
   const actions = {
+    animalHref: enclosure.animal ? `/animals/${enclosure.animal.id}` : undefined,
     refill: { water: vi.fn(() => Promise.resolve()), food: vi.fn(() => Promise.resolve()) },
     remove: vi.fn(() => Promise.resolve()),
   };
@@ -83,6 +84,13 @@ describe("EnclosureCard", () => {
 
     expect(screen.getByRole("heading", { level: 2, name: "Gehege F2" })).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("shows the animal without a link when there is no animal file to open", () => {
+    render(<EnclosureCard enclosure={occupied} />);
+
+    expect(screen.getByRole("img", { name: "Balu" })).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   describe("assigning an animal", () => {

@@ -20,7 +20,7 @@ final class ConfirmMatches extends Command
 
     public function handle(HandleMatch $handleMatch): int
     {
-        $staff = User::query()->orderBy('id')->first();
+        $staff = User::query()->approved()->orderBy('id')->first();
 
         if ($staff === null) {
             $this->error('Kein Personal-Konto vorhanden – zuerst php artisan db:seed ausführen.');

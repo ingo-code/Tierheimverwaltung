@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AccountMenu } from "@/components/auth/AccountMenu";
 import { ActiveNavLinks } from "./ActiveNavLinks";
 import { NavLinks } from "./NavLinks";
 
@@ -23,15 +24,21 @@ export function TopNav() {
           Tierheim Waldblick
         </Link>
 
-        <nav
-          aria-label="Hauptbereiche"
-          className="glass fixed inset-x-4 bottom-4 rounded-full p-1 lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-filter-none"
-        >
-          {/* Fallback ohne Markierung, falls die URL erst zur Laufzeit bekannt ist */}
-          <Suspense fallback={<NavLinks />}>
-            <ActiveNavLinks />
+        <div className="flex items-center gap-1">
+          <nav
+            aria-label="Hauptbereiche"
+            className="glass fixed inset-x-4 bottom-4 rounded-full p-1 lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-filter-none"
+          >
+            {/* Fallback ohne Markierung, falls die URL erst zur Laufzeit bekannt ist */}
+            <Suspense fallback={<NavLinks />}>
+              <ActiveNavLinks />
+            </Suspense>
+          </nav>
+          {/* Wer angemeldet ist, steht erst beim Aufruf fest */}
+          <Suspense fallback={null}>
+            <AccountMenu />
           </Suspense>
-        </nav>
+        </div>
       </div>
     </header>
   );

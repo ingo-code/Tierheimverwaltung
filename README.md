@@ -6,7 +6,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-268%20gr%C3%BCn-2ea44f)
+![Tests](https://img.shields.io/badge/Tests-452%20gr%C3%BCn-2ea44f)
 
 Eine Full-Stack-Webanwendung für Tierheime: Tiere erfassen, Gehege belegen, Gesundheit im Blick behalten –
 und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ Tier finden.
@@ -28,7 +28,8 @@ und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ 
 - [Funktionen](#funktionen)
 - [Architektur & Architekturentscheidungen](#architektur--architekturentscheidungen)
 - [Tech-Stack](#tech-stack)
-- [Schnellstart (Startanleitung)](#schnellstart-startanleitung)
+- [Demo mit einem Befehl starten](#demo-mit-einem-befehl-starten)
+- [Entwicklungsumgebung einrichten](#entwicklungsumgebung-einrichten)
 - [Qualitätssicherung](#qualitätssicherung)
 - [Vorgehen & eingesetzte KI-Werkzeuge](#vorgehen--eingesetzte-ki-werkzeuge)
 - [Bekannte Grenzen der Demo](#bekannte-grenzen-der-demo)
@@ -58,7 +59,7 @@ Die Demo setzt an zwei Stellen an:
 | | |
 |---|---|
 | 🧱 **Clean Architecture in Laravel** | Schichten `Domain` → `Application` (Use Cases) → `Http`. Geschäftsregeln (z. B. erlaubte Match-Übergänge, Gehege-Belegung) liegen im Domain-Kern, nicht im Controller. |
-| ✅ **Konsequent testgetrieben** | **167 Backend-Tests** (Pest, 724 Assertions) und **101 Frontend-Tests** (Vitest + Testing Library). Jedes Feature beginnt mit einem Test-Commit (`test: scaffold …`), dann folgt die Umsetzung (`feat: …`). |
+| ✅ **Konsequent testgetrieben** | **264 Backend-Tests** (Pest, 1054 Assertions) und **188 Frontend-Tests** (Vitest + Testing Library). Jedes Feature beginnt mit einem Test-Commit (`test: scaffold …`), dann folgt die Umsetzung (`feat: …`). |
 | 🔀 **Klare Trennung Backend / Frontend** | Laravel enthält die gesamte Logik als REST-API, Next.js ist reine Darstellung (Server Components + Server Actions, Tokens bleiben serverseitig). |
 | 💘 **Tierslider & Matching** | Swipe-Gesten (Maus, Touch, Tastatur), Match-Screen, Nachricht ans Tierheim, Status-Workflow mit Mails über Queues. |
 | 🐘 **PostgreSQL-Features gezielt genutzt** | Partial Unique Indexes (z. B. „ein Tier ist immer nur in *einem* Gehege“), Cursor-Pagination, konstante Query-Anzahl per Test abgesichert (kein N+1). |
@@ -155,6 +156,7 @@ Die Fachbereiche sind nach dem Geschäft geschnitten: **Animal, Housing, Health,
 | **Bewusst einfaches Matching** (nur nach Tierart, kein Score) | „So einfach wie möglich“: erst prüfen, ob das Konzept trägt, statt einen Algorithmus auf Vorrat zu bauen. |
 
 Ausführliche Architektur- und Designentscheidungen: [`docs/architektur/Tierslider/ARCHITEKTUR.md`](docs/architektur/Tierslider/ARCHITEKTUR.md),
+Tier-Like einfach und fachlich erklärt: [`docs/architektur/Tierslider/Tier-Like.md`](docs/architektur/Tierslider/Tier-Like.md),
 Konzept: [`docs/KONZEPT.md`](docs/KONZEPT.md), Design-System: [`docs/Design.md`](docs/Design.md).
 
 ---
@@ -171,7 +173,23 @@ Konzept: [`docs/KONZEPT.md`](docs/KONZEPT.md), Design-System: [`docs/Design.md`]
 
 ---
 
-## Schnellstart (Startanleitung)
+## Demo mit einem Befehl starten
+
+Nötig ist nur Docker – kein PHP, kein Node, keine `.env`:
+
+```bash
+git clone https://github.com/ingo-code/Tierheimverwaltung.git
+cd Tierheimverwaltung
+docker compose -f docker-compose.demo.yml up --build   # → http://localhost:3000
+```
+
+Der erste Start baut das Image und dauert einige Minuten. Datenbank, Demo-Tiere, Fotos und Zugänge richtet der
+Container selbst ein; das Passwort für den Personal-Login steht im Log (Zeile „Personal-Login“). Die Daten sind Wegwerfdaten: Jeder Start beginnt frisch. Ist Port 3000 belegt, hilft `DEMO_PORT=3100`.
+Wie dasselbe Image auf einem Server läuft, steht in [`docs/setup/live-demo.md`](docs/setup/live-demo.md).
+
+---
+
+## Entwicklungsumgebung einrichten
 
 **Voraussetzungen:** Docker Desktop, PHP 8.2+ mit `pdo_pgsql` und `gd` ([Hinweise](docs/setup/php-gd-bildverarbeitung.md)), Composer, Node.js 20+.
 
@@ -189,18 +207,14 @@ php artisan migrate --seed          # Demo-Tiere, Gehege, Fotos, Personal-Konto 
 php artisan storage:link
 php artisan serve                   # → http://localhost:8000/api/health
 
-# 3. API-Tokens für das Frontend erzeugen
-php artisan staff:token mara@tierheim.test
-php artisan adopter:token <email>   # nach Registrierung über POST /api/adopter/register
-
-# 4. Frontend
+# 3. Frontend
 cd ../frontend
 npm install
-cp .env.example .env.local          # Tokens aus Schritt 3 eintragen
+cp .env.example .env.local
 npm run dev                         # → http://localhost:3000
 ```
 
-Mehr zu den Tokens: [`docs/setup/api-token.md`](docs/setup/api-token.md).
+Personal meldet sich unter `/login` als `mara@tierheim.test` an. Mehr dazu: [`docs/setup/api-token.md`](docs/setup/api-token.md).
 
 ---
 
@@ -208,10 +222,10 @@ Mehr zu den Tokens: [`docs/setup/api-token.md`](docs/setup/api-token.md).
 
 - **Testgetrieben (TDD):** Jedes Inkrement beginnt mit einem Test-Commit (`test: scaffold …`), danach folgt die
   Umsetzung (`feat: …`). Merge erst, wenn alle Tests grün sind.
-- **Backend:** 167 Pest-Tests. Feature-Tests prüfen die API von außen (Validierung, Rechte, Statuscodes, JSON-Form),
+- **Backend:** 274 Pest-Tests. Feature-Tests prüfen die API von außen (Validierung, Rechte, Statuscodes, JSON-Form),
   Unit-Tests die Domain-Regeln. Sie laufen gegen eine echte PostgreSQL-Testdatenbank, damit Constraints mitgeprüft werden.
 - **Performance-Regressionen:** Tests prüfen die Anzahl der SQL-Queries (kein N+1).
-- **Frontend:** 101 Vitest-Tests mit React Testing Library (Komponenten, Swipe-Gesten, Formulare, API-Client).
+- **Frontend:** 222 Vitest-Tests mit React Testing Library (Komponenten, Swipe-Gesten, Formulare, API-Client).
 - **Statische Prüfung:** Laravel Pint (Code-Style), ESLint, TypeScript-Build.
 - **CI:** GitHub Actions führt bei jedem Push und Pull Request Tests, Lint und Build für Backend und Frontend aus.
 - **Review:** Jedes Inkrement wird nach der Umsetzung von mir geprüft und erst dann freigegeben. KI-Code wird nicht ungesehen übernommen.
@@ -220,12 +234,12 @@ Mehr zu den Tokens: [`docs/setup/api-token.md`](docs/setup/api-token.md).
 ```bash
 # Backend (gegen die Datenbank tierheim_test)
 cd backend
-php artisan test                    # 167 Tests
+php artisan test                    # 274 Tests
 ./vendor/bin/pint --test            # Code-Style
 
 # Frontend
 cd frontend
-npm test                            # 101 Tests
+npm test                            # 222 Tests
 npm run lint
 npm run build
 ```
@@ -262,14 +276,16 @@ Die Git-Historie spiegelt das wider: zu jedem Inkrement gibt es einen `test:`- u
 
 ## Bekannte Grenzen der Demo
 
-- **Kein Login im Frontend:** Login und Registrierung gibt es als API, aber noch nicht als Oberfläche. Das Frontend
-  nutzt feste Tokens aus `.env.local` (eine Mitarbeiterin, eine Interessentin), die per Artisan-Befehl erzeugt werden.
+- **E-Mail-Adressen sind ungeprüft:** Bei der Registrierung gibt es keine Bestätigungsmail und kein „Passwort vergessen“.
+  Neue Personal-Konten gibt deshalb vorhandenes Personal frei.
 - **Teilweise nur API:** Gehege, Gesundheitszustände, Fotos und Matches lassen sich bisher nur über die API pflegen.
   Eine Anfragen-Übersicht für das Personal fehlt noch.
 - **Keine Rollen:** Alle Mitarbeitenden haben bewusst dieselben Rechte (F34).
 - **Nur Hunde und Katzen**, Matching nur nach Tierart, ohne Passungs-Score.
 - **Mails landen lokal im Log** (`MAIL_MAILER=log`). Für echten Versand muss ein SMTP-Dienst eingetragen werden.
-- **Kein Deployment:** Die Demo läuft lokal. Fotos liegen auf der lokalen Disk, nicht in einem Objektspeicher.
+- **Gemeinsame Demo-Daten:** Im Demo-Container teilen sich alle Besucher:innen ein Personal- und ein Interessenten-Konto.
+  Fotos liegen auf der lokalen Disk, nicht in einem Objektspeicher.
+- **Kein Match-Screen im Demo-Container:** Likes bestätigt das Personal, und dafür gibt es noch keine Oberfläche.
 - **Aufnahme-Workflow** (Neuzugang mit Herkunft und Zustand) und Datenschutzfunktionen (z. B. Löschung von Konten)
   sind noch nicht umgesetzt.
 - **PostgreSQL ist Pflicht**, weil einige Regeln über Postgres-spezifische Indizes abgesichert sind.
@@ -283,8 +299,9 @@ Tierheimverwaltung/
 ├── backend/            Laravel-REST-API (Domain, Application, Http, Tests)
 ├── frontend/           Next.js-App (App Router, Komponenten, API-Client, Tests)
 ├── docs/               Konzept, Architektur, Designs, Inkremente, Setup-Hinweise
-├── docker/             Postgres-Init (Test-Datenbank)
-├── docker-compose.yml  PostgreSQL 17
+├── docker/             Postgres-Init (Test-Datenbank), Demo-Image
+├── docker-compose.yml  PostgreSQL 17 für die Entwicklung
+├── docker-compose.demo.yml  Komplette Demo in einem Container
 └── CLAUDE.md           Spielregeln für den KI-Agenten
 ```
 
@@ -297,7 +314,7 @@ Tierheimverwaltung/
 - [x] Gesundheit, Fotos, Tierkarten-API
 - [x] Konten, Swipes, Matches, Vermittlung, Mails
 - [x] Tierslider Desktop & Mobil
-- [ ] Oberflächen für Login/Registrierung
+- [x] Oberflächen für Login/Registrierung
 - [ ] Anfragen-Übersicht für das Personal
 - [ ] Pflege-Oberflächen für Gehege, Gesundheit und Fotos
 - [ ] Aufnahme-Workflow (Neuzugang: wann, woher, Zustand)

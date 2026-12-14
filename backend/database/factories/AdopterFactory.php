@@ -23,4 +23,10 @@ class AdopterFactory extends Factory
             'photo_path' => 'adopters/'.fake()->uuid().'.webp',
         ];
     }
+
+    /** Gast: hat beim ersten Interesse nur Name und E-Mail angegeben. */
+    public function guest(): static
+    {
+        return $this->state(['password' => null, 'photo_path' => null]);
+    }
 }

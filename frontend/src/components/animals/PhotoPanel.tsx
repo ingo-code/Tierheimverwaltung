@@ -2,7 +2,8 @@
 
 import { FieldErrors } from "@/components/ui/FileDropzone";
 import { useFilePicker } from "@/components/ui/useFilePicker";
-import { primaryPhoto, type AnimalDetail } from "@/lib/api/animals";
+import type { AnimalDetail } from "@/lib/api/animals";
+import { primaryPhoto } from "@/lib/primaryPhoto";
 import { DeleteIcon } from "@/components/icons/DeleteIcon";
 import { AddPhotoIcon, EditIcon } from "./AnimalFileIcons";
 import { pillClasses } from "./animalFileStyles";

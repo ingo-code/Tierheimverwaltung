@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { TopNav } from "./TopNav";
 
+vi.mock("@/components/auth/AccountMenu", () => ({ AccountMenu: () => null }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/humans",
 }));

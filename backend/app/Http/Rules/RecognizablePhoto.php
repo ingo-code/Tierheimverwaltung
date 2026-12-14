@@ -20,7 +20,7 @@ final class RecognizablePhoto implements ValidationRule
     /** Gemeinsame Regeln für jedes Tierfoto (Anlegen + Foto hinzufügen). @return list<mixed> */
     public static function rules(): array
     {
-        return ['bail', 'image', 'mimes:jpeg,png,webp', 'max:10240', new self]; // max. 10 MB
+        return [...PhotoUpload::rules(), new self];
     }
 
     public function validate(string $attribute, mixed $value, Closure $fail): void

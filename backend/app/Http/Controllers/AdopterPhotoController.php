@@ -11,6 +11,8 @@ final class AdopterPhotoController extends Controller
 {
     public function __invoke(Adopter $adopter): StreamedResponse
     {
+        abort_if($adopter->photo_path === null, 404);
+
         return Storage::disk(Adopter::PHOTO_DISK)->response($adopter->photo_path, null, [
             'Content-Type' => 'image/webp',
             'Cache-Control' => 'private, max-age=1800',

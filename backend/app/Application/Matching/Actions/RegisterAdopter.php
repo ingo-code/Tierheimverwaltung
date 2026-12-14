@@ -8,25 +8,27 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 
-/** Use Case: Interessent:in registriert sich selbst, mit Pflicht-Profilfoto (F32). */
+/** Use Case: Interessent:in gibt Kontaktdaten an – als Gast (ohne Passwort) oder als Konto. Foto freiwillig (F32). */
 final class RegisterAdopter
 {
     public function __construct(private readonly StoreCompressedImage $storeImage) {}
 
     /** @return array{account: Adopter, token: string} */
-    public function execute(string $name, string $email, string $password, UploadedFile $photo): array
+    public function execute(string $name, string $email, ?string $password = null, ?UploadedFile $photo = null): array
     {
-        $stored = $this->storeImage->execute($photo, 'adopters', Adopter::PHOTO_DISK);
+        $photoPath = $photo === null ? null : $this->storeImage->execute($photo, 'adopters', Adopter::PHOTO_DISK)->path;
 
         try {
             $adopter = Adopter::create([
                 'name' => $name,
                 'email' => $email,
                 'password' => $password,
-                'photo_path' => $stored->path,
+                'photo_path' => $photoPath,
             ]);
         } catch (Throwable $e) {
-            Storage::disk(Adopter::PHOTO_DISK)->delete($stored->path); // kein verwaistes Foto
+            if ($photoPath !== null) {
+                Storage::disk(Adopter::PHOTO_DISK)->delete($photoPath); // kein verwaistes Foto
+            }
             throw $e;
         }
 

@@ -1,4 +1,4 @@
-import { apiFetch, type ApiResult } from "./client";
+import { apiFetch, type ApiActor, type ApiResult } from "./client";
 
 /** Wasser oder Futter (App\Domain\Housing\SupplyKind). */
 export type SupplyKind = "water" | "food";
@@ -37,12 +37,13 @@ export type EnclosurePage = {
 /**
  * Eine Seite der Box-Übersicht. Seitengröße/Seite gehen roh an Laravel –
  * geprüft (2/4/6/8, Standard 6) wird dort, ungültige Werte führen zur Fehlerseite.
+ * Ansehen dürfen beide Rollen.
  */
-export async function listEnclosures(query: { per_page?: string; page?: string } = {}): Promise<EnclosurePage> {
+export async function listEnclosures(query: { per_page?: string; page?: string }, as: ApiActor): Promise<EnclosurePage> {
   const params = new URLSearchParams(Object.entries(query).filter((entry): entry is [string, string] => Boolean(entry[1])));
   const suffix = params.size > 0 ? `?${params}` : "";
 
-  const result = await apiFetch<EnclosurePage>(`/api/enclosures${suffix}`);
+  const result = await apiFetch<EnclosurePage>(`/api/enclosures${suffix}`, { as });
   if (!result.ok) throw new Error("Ungültige Seitenangabe für die Box-Übersicht");
   return result.data;
 }

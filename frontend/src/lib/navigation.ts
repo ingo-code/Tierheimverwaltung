@@ -14,6 +14,8 @@ export type NavigationItem = {
   key: NavigationKey;
   label: string;
   href: string;
+  /** Weiterer Pfad, der zu diesem Bereich gehört: Gäste landen über „Tier“ im Matching. */
+  alsoActiveOn?: string;
   icon: NavigationIcon;
   tone: NavigationTone;
   /** Position auf dem Bogen der Startseite, 0 = oben. */
@@ -25,6 +27,7 @@ export const navigationItems: readonly NavigationItem[] = [
     key: "animals",
     label: "Tier",
     href: "/animals",
+    alsoActiveOn: "/matching",
     icon: "paw",
     tone: "forest",
     arcPosition: 2,
@@ -59,8 +62,11 @@ export function navigationItem(key: NavigationKey): NavigationItem {
 export function activeNavigationKey(
   pathname: string,
 ): NavigationKey | undefined {
+  const isWithin = (path?: string) =>
+    path !== undefined && (pathname === path || pathname.startsWith(`${path}/`));
+
   return navigationItems.find(
-    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+    ({ href, alsoActiveOn }) => isWithin(href) || isWithin(alsoActiveOn),
   )?.key;
 }
 

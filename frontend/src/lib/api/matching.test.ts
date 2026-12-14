@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { apiFetch } from "./client";
-import { listCandidates, listSpecies, listUnseenMatches, markMatchSeen, sendMatchMessage, type PublicAnimalCard } from "./matching";
+import { ApiError, apiFetch } from "./client";
+import { listCandidates, listSpecies, listUnseenMatches, markMatchSeen, registerGuest, sendMatchMessage, type PublicAnimalCard } from "./matching";
 
-vi.mock("./client", () => ({ apiFetch: vi.fn() }));
+vi.mock("./client", async (original) => ({ ...(await original<typeof import("./client")>()), apiFetch: vi.fn() }));
+vi.mock("@/lib/auth/sessionToken", () => ({ readToken: vi.fn() }));
 const apiFetchMock = vi.mocked(apiFetch);
 
 const luna: PublicAnimalCard = {
@@ -45,6 +46,22 @@ describe("matching api (TS-F2)", () => {
 
     await expect(listUnseenMatches()).resolves.toEqual([]);
     expect(apiFetchMock).toHaveBeenCalledWith("/api/matching/matches/unseen", { as: "adopter" });
+  });
+
+  it("has no matches for guests Laravel does not know yet", async () => {
+    apiFetchMock.mockRejectedValueOnce(new ApiError(401, "unbekannt"));
+    await expect(listUnseenMatches()).resolves.toEqual([]);
+
+    apiFetchMock.mockRejectedValueOnce(new ApiError(500, "kaputt"));
+    await expect(listUnseenMatches()).rejects.toThrow("kaputt");
+  });
+
+  it("registers a guest without sending an old token", async () => {
+    const input = new FormData();
+    apiFetchMock.mockResolvedValue({ ok: true, data: { data: { token: "5|gast" } } });
+
+    await expect(registerGuest(input)).resolves.toEqual({ ok: true, data: "5|gast" });
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/adopter/register", { method: "POST", body: input, as: null });
   });
 
   it("marks a match as seen and sends a message", async () => {

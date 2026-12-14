@@ -22,6 +22,21 @@ it('rejects wrong adopter credentials with 422', function () {
         ->assertJsonValidationErrors(['email' => 'Diese Zugangsdaten sind ungültig.']);
 });
 
+it('does not log guests in, who have no password', function () {
+    Adopter::factory()->guest()->create(['email' => 'gast@example.test']);
+
+    $this->postJson('/api/adopter/login', ['email' => 'gast@example.test', 'password' => 'irgendwas'])->assertUnprocessable();
+});
+
+it('finds the account even if a guest used the same email first', function () {
+    $this->adopter->delete();
+    Adopter::factory()->guest()->create(['email' => 'mia@example.test']);
+    $account = Adopter::factory()->create(['email' => 'mia@example.test', 'password' => 'sicher12345']);
+
+    $this->postJson('/api/adopter/login', ['email' => 'mia@example.test', 'password' => 'sicher12345'])
+        ->assertOk()->assertJsonPath('data.adopter.id', $account->id);
+});
+
 it('returns the logged in adopter with a signed photo url', function () {
     actingAsAdopter($this->adopter);
 

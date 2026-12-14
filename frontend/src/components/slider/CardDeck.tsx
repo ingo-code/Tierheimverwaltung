@@ -29,8 +29,8 @@ type Props<T extends DeckCard> = {
   initialCards: T[];
   initialCursor: string | null;
   loadMore: (cursor: string) => Promise<CursorPage<T>>;
-  /** nur im match-Modus: ok=false → Karte kommt zurück */
-  decide?: (animalId: number, decision: Decision) => Promise<{ ok: boolean }>;
+  /** nur im match-Modus: ok=false → Karte kommt zurück, mit Fehlertext außer bei cancelled (selbst abgebrochen) */
+  decide?: (animalId: number, decision: Decision) => Promise<{ ok: boolean; cancelled?: boolean }>;
 };
 
 type Failure = { kind: "load" } | { kind: "decision"; direction: SwipeDirection };
@@ -85,13 +85,14 @@ export function CardDeck<T extends DeckCard>({ mode, initialCards, initialCursor
 
     if (mode === "match" && decide) {
       const card = latest.current.cards[position];
-      const putBack = () => {
+      const putBack = (reason: Failure | null) => {
         setIndex(position);
-        setFailure({ kind: "decision", direction });
+        setFailure(reason);
       };
+      const failed: Failure = { kind: "decision", direction };
       decide(card.id, DECISIONS[direction])
-        .then((result) => (result.ok ? setFailure(null) : putBack()))
-        .catch(putBack);
+        .then((result) => (result.ok ? setFailure(null) : putBack(result.cancelled ? null : failed)))
+        .catch(() => putBack(failed));
     }
   }
 
@@ -115,7 +116,7 @@ export function CardDeck<T extends DeckCard>({ mode, initialCards, initialCursor
   }
 
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select")) return;
+    if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [role=dialog]")) return;
     if (event.key === "ArrowLeft") slideOut("left");
     if (event.key === "ArrowRight") slideOut("right");
   });

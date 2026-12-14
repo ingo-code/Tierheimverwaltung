@@ -22,7 +22,8 @@ export type SpeciesOption = { species: "dog" | "cat"; label: string; open_count:
 export type ConfirmedMatch = {
   id: number;
   headline_name: string;
-  adopter_photo_url: string;
+  /** null = kein Foto angegeben */
+  adopter_photo_url: string | null;
   animal: {
     name: string;
     breed: string;
@@ -38,10 +39,16 @@ export async function listSpecies(): Promise<SpeciesOption[]> {
   return result.data.data;
 }
 
+/** Gäste ohne Kontaktdaten haben noch keine Matches. */
 export async function listUnseenMatches(): Promise<ConfirmedMatch[]> {
-  const result = await apiFetch<{ data: ConfirmedMatch[] }>("/api/matching/matches/unseen", { as: "adopter" });
-  if (!result.ok) throw new Error("Unerwartete Validierungsantwort bei den Matches");
-  return result.data.data;
+  try {
+    const result = await apiFetch<{ data: ConfirmedMatch[] }>("/api/matching/matches/unseen", { as: "adopter" });
+    if (!result.ok) throw new Error("Unerwartete Validierungsantwort bei den Matches");
+    return result.data.data;
+  } catch (error) {
+    if (isUnknownPerson(error)) return [];
+    throw error;
+  }
 }
 
 export async function markMatchSeen(matchId: number): Promise<void> {
@@ -57,8 +64,11 @@ export async function sendMatchMessage(matchId: number, text: string): Promise<A
   });
 }
 
-/** recorded = gespeichert; skipped = schon entschieden (409) oder Tier vermittelt (410). */
-export type SwipeOutcome = "recorded" | "skipped";
+/**
+ * recorded = gespeichert; skipped = schon entschieden (409), Tier vermittelt (410) oder „passt nicht“ eines Gastes;
+ * needs_contact = Gast interessiert sich, Laravel braucht erst Kontaktdaten (401).
+ */
+export type SwipeOutcome = "recorded" | "skipped" | "needs_contact";
 
 /** null, wenn Laravel die Tierart ablehnt (422) – die Seite zeigt dann 404. */
 export async function listCandidates(
@@ -84,9 +94,19 @@ export async function recordSwipe(animalId: number, decision: Decision): Promise
     }
     return "recorded";
   } catch (error) {
-    if (error instanceof ApiError && SKIPPED_STATUSES.includes(error.status)) {
-      return "skipped";
-    }
+    if (isUnknownPerson(error)) return decision === "like" ? "needs_contact" : "skipped";
+    if (error instanceof ApiError && SKIPPED_STATUSES.includes(error.status)) return "skipped";
     throw error;
   }
+}
+
+/** Kontaktdaten eines Gastes → Token für alle weiteren Anfragen. Fehler pro Feld (422) kommen als ok=false zurück. */
+export async function registerGuest(input: FormData): Promise<ApiResult<string>> {
+  const result = await apiFetch<{ data: { token: string } }>("/api/adopter/register", { method: "POST", body: input, as: null });
+  return result.ok ? { ok: true, data: result.data.data.token } : result;
+}
+
+/** Kein oder kein gültiges Token (mehr). */
+function isUnknownPerson(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 401;
 }

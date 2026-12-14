@@ -16,6 +16,8 @@ describe("activeNavigationKey", () => {
   it.each([
     ["/animals", "animals"],
     ["/animals/new", "animals"],
+    ["/matching", "animals"],
+    ["/matching/dog", "animals"],
     ["/boxes", "boxes"],
     ["/humans", "humans"],
   ])("marks %s as %s", (pathname, key) => {

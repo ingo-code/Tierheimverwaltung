@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { pillClasses } from "@/components/ui/pillClasses";
-import type { EnclosurePage, PlaceableAnimal, SupplyKind } from "@/lib/api/enclosures";
+import type { EnclosureCard as EnclosureCardData, EnclosurePage, PlaceableAnimal, SupplyKind } from "@/lib/api/enclosures";
 import type { AssignAnimalState } from "./AssignAnimalDialog";
 import { AddIcon, ChevronLeftIcon, ChevronRightIcon, FenceIcon } from "./BoxIcons";
 import { EnclosureCard } from "./EnclosureCard";
 
-type BoxManagementProps = {
-  page: EnclosurePage;
+/** Alles, womit das Personal die Gehege verwaltet. */
+type BoxManagementActions = {
   /** Server Action: Vorrat eines Geheges auffüllen. */
   refill: (enclosureId: number, kind: SupplyKind) => Promise<void>;
   /** Server Action: freies Gehege löschen. */
@@ -17,13 +17,19 @@ type BoxManagementProps = {
   placeableAnimals: Record<number, PlaceableAnimal[]>;
 };
 
+type BoxManagementProps = {
+  page: EnclosurePage;
+  /** Nur fürs Personal. Fehlt es (Interessent:innen), ist die Seite eine reine Ansicht. */
+  manage?: BoxManagementActions;
+};
+
 /** Link auf die Box-Seite – Seitengröße und Seite stehen in der URL. */
 function boxesHref(perPage: number, page?: number): string {
   return `/boxes?per_page=${perPage}${page ? `&page=${page}` : ""}`;
 }
 
 /** Box- & Gehege-Management (docs/design/Gehäge/box_gehege_management.html). Zeigt nur an, was Laravel liefert. */
-export function BoxManagement({ page, refill, remove, assign, placeableAnimals }: BoxManagementProps) {
+export function BoxManagement({ page, manage }: BoxManagementProps) {
   const { meta } = page;
 
   return (
@@ -52,13 +58,15 @@ export function BoxManagement({ page, refill, remove, assign, placeableAnimals }
                 {meta.summary.free} Frei
               </span>
             </div>
-            <Link
-              href="/boxes/new"
-              className={`${pillClasses} gap-2 bg-match-primary px-6 py-2 text-white shadow-sm hover:bg-match-primary-container`}
-            >
-              <AddIcon size={18} />
-              <span className="text-sm leading-[18px] tracking-[0.1px]">Neues Gehege anlegen</span>
-            </Link>
+            {manage && (
+              <Link
+                href="/boxes/new"
+                className={`${pillClasses} gap-2 bg-match-primary px-6 py-2 text-white shadow-sm hover:bg-match-primary-container`}
+              >
+                <AddIcon size={18} />
+                <span className="text-sm leading-[18px] tracking-[0.1px]">Neues Gehege anlegen</span>
+              </Link>
+            )}
           </div>
         </div>
       </header>
@@ -66,19 +74,23 @@ export function BoxManagement({ page, refill, remove, assign, placeableAnimals }
       <main className="flex-1 px-5 py-8 lg:px-8">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-2">
           {page.data.map((enclosure) => (
-            <EnclosureCard
-              key={enclosure.id}
-              enclosure={enclosure}
-              refill={{ water: refill.bind(null, enclosure.id, "water"), food: refill.bind(null, enclosure.id, "food") }}
-              remove={remove.bind(null, enclosure.id)}
-              assignable={{ animals: placeableAnimals[enclosure.area_id] ?? [], assign: assign.bind(null, enclosure.id) }}
-            />
+            <EnclosureCard key={enclosure.id} enclosure={enclosure} {...(manage && cardActions(manage, enclosure))} />
           ))}
         </div>
         <Pager current={meta.current_page} last={meta.last_page} perPage={meta.per_page} />
       </main>
     </div>
   );
+}
+
+/** Server Actions fest an ein Gehege gebunden. */
+function cardActions({ refill, remove, assign, placeableAnimals }: BoxManagementActions, { id, area_id, animal }: EnclosureCardData) {
+  return {
+    animalHref: animal ? `/animals/${animal.id}` : undefined,
+    refill: { water: refill.bind(null, id, "water"), food: refill.bind(null, id, "food") },
+    remove: remove.bind(null, id),
+    assignable: { animals: placeableAnimals[area_id] ?? [], assign: assign.bind(null, id) },
+  };
 }
 
 function PageSizeSwitch({ sizes, current }: { sizes: number[]; current: number }) {

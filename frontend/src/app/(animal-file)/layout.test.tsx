@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import AnimalFileLayout from "./layout";
 
+vi.mock("@/components/auth/AccountMenu", () => ({ AccountMenu: () => null }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/animals/1",
 }));

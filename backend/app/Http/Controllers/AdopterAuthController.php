@@ -19,7 +19,7 @@ final class AdopterAuthController extends Controller
         $result = $register->execute(
             $request->string('name'),
             $request->string('email'),
-            $request->string('password'),
+            $request->validated('password'),
             $request->file('photo'),
         );
 

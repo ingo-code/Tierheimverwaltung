@@ -25,7 +25,7 @@ class StaffSeeder extends Seeder
 
         User::firstOrCreate(
             ['email' => self::EMAIL],
-            ['name' => 'Mara Pflege', 'password' => $password, 'email_verified_at' => now()],
+            ['name' => 'Mara Pflege', 'password' => $password, 'email_verified_at' => now(), 'approved_at' => now()],
         );
     }
 }

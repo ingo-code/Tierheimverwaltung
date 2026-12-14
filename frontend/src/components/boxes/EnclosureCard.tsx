@@ -12,6 +12,8 @@ import { SupplyGauge } from "./SupplyGauge";
 
 type EnclosureCardProps = {
   enclosure: EnclosureCardData;
+  /** Tierakte des Tieres – nur fürs Personal, sonst ist das Tier nicht verlinkt. */
+  animalHref?: string;
   /** Server Actions je Vorrat: auf 100 % setzen. */
   refill?: Record<SupplyKind, () => Promise<void>>;
   /** Server Action: freies Gehege löschen. */
@@ -23,14 +25,23 @@ type EnclosureCardProps = {
 /**
  * Gehege-Karte (box_gehege_management.html): Kopf mit Name, Größe, Status und Löschen;
  * links das Gehege als Grundriss mit Tier, rechts oben Wasser, darunter Futter.
- * Ohne Actions (Live-Vorschau beim Anlegen, neues_gehege_anlegen.html) fehlen Lösch- und Auffüll-Buttons.
+ * Ohne Actions (Interessent:innen; Live-Vorschau beim Anlegen, neues_gehege_anlegen.html) ist sie eine reine Ansicht.
  */
-export function EnclosureCard({ enclosure, refill, remove, assignable }: EnclosureCardProps) {
+export function EnclosureCard({ enclosure, animalHref, refill, remove, assignable }: EnclosureCardProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [assigning, setAssigning] = useState(false);
   const canAssign = !enclosure.occupied && assignable !== undefined;
   const { animal } = enclosure;
   const animalLabel = animal ? `${animal.name} · ${animal.species_label}` : null;
+  const animalClasses = "relative z-10 flex flex-col items-center gap-1 rounded-[20px]";
+  const animalBadge = animal && (
+    <>
+      <Avatar name={animal.name} photoUrl={animal.photo_url} />
+      <span className="rounded-full border border-file-outline/50 bg-white/95 px-2 py-1 font-match-display text-xs leading-4 tracking-[0.2px] text-file-ink shadow-sm">
+        {animalLabel}
+      </span>
+    </>
+  );
 
   return (
     <article className="flex flex-col gap-4 rounded-[24px] border border-file-outline/40 bg-white p-6 shadow-sm">
@@ -78,12 +89,13 @@ export function EnclosureCard({ enclosure, refill, remove, assignable }: Enclosu
         <div className="relative col-span-7 flex min-h-[200px] items-center justify-center overflow-hidden rounded-[20px] border-2 border-dashed border-file-outline bg-file-container-low p-4">
           <FloorPlan />
           {animal ? (
-            <Link href={`/animals/${animal.id}`} className="focus-ring relative z-10 flex flex-col items-center gap-1 rounded-[20px]">
-              <Avatar name={animal.name} photoUrl={animal.photo_url} />
-              <span className="rounded-full border border-file-outline/50 bg-white/95 px-2 py-1 font-match-display text-xs leading-4 tracking-[0.2px] text-file-ink shadow-sm">
-                {animalLabel}
-              </span>
-            </Link>
+            animalHref ? (
+              <Link href={animalHref} className={`focus-ring ${animalClasses}`}>
+                {animalBadge}
+              </Link>
+            ) : (
+              <div className={animalClasses}>{animalBadge}</div>
+            )
           ) : (
             <div className="relative z-10 flex flex-col items-center gap-1 text-file-ink-muted">
               <EmptyBoxIcon size={28} />

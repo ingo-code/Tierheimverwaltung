@@ -4,8 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Tierheimverwaltung (animal shelter management) – Lernprojekt (Laravel-Bootcamp).
-Lernmodus: neue Laravel-Konzepte vor dem Code kurz (2–3 Sätze) erklären.
+Tierheimverwaltung (animal shelter management) – Full-Stack-Webanwendung mit Tier-Matching (Laravel-API + Next.js).
 Vor jeder Aufgabe `docs/KONZEPT.md` und das aktuelle Inkrement in `docs/increments (in mehere Häppchen)/` lesen.
 
 ## Struktur
@@ -13,11 +12,15 @@ Vor jeder Aufgabe `docs/KONZEPT.md` und das aktuelle Inkrement in `docs/incremen
 - `backend/`  Laravel 12 REST-API (PHP 8.2, Pest) – gesamte Logik
 - `frontend/` Next.js 16 (App Router, TypeScript, Tailwind 4) – nur Darstellung
 - `docker-compose.yml` PostgreSQL 17 (DBs `tierheim` + `tierheim_test`)
+- `docker-compose.demo.yml` + `docker/demo/` komplette Demo in einem Container (Wegwerfdaten)
 - `docs/` Konzept, Features, Inkremente, Design, `Global/` (übergreifende Aufgaben), `Tasks/` (Kleinigkeiten)
 
 ## Befehle
 
 ```
+# Komplette Demo ansehen (nur Docker nötig) → http://localhost:3000
+docker compose -f docker-compose.demo.yml up --build
+
 # Datenbank (Docker Desktop muss laufen)
 docker compose up -d                       # Postgres starten
 docker compose down                        # stoppen

@@ -1,0 +1,2 @@
+# Shell-Skripte laufen im Linux-Container – mit CRLF starten sie dort nicht
+*.sh text eol=lf

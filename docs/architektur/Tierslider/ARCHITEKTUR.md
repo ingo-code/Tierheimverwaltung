@@ -34,7 +34,7 @@
 | F29 | Gehege nach Match | **Nach bestätigtem Match sichtbar** (Match-Screen zeigt „Balu · Gehege A3“), im Slider weiterhin nicht |
 | F30 | „Nachricht senden“ | **E-Mail ans Tierheim**: Formular → Laravel-Mail ans Personal, kein Chat-System |
 | F31 | Schriften | **Jede Seite wie ihre HTML**: Slider Plus Jakarta Sans, Match-Screen Instrument Sans + Alata |
-| F32 | Profilfoto | **Pflicht bei der Registrierung**, gleiche Komprimierung wie Tierfotos |
+| F32 | Profilfoto | **Freiwillig** (seit 2026-12-14, vorher Pflicht), gleiche Komprimierung wie Tierfotos |
 | F33 | Likes bei Vermittlung | **Automatisch `rejected`**, sobald ein Tier vermittelt wird |
 | F34 | Wer bestätigt | **Alle Mitarbeitenden** (jeder eingeloggte `User`). Keine Rollenprüfung nötig |
 | F26a | Design Tierart-Auswahl | **Freigegeben**: `docs/design/Tierart-Auswahl/` (HTML + DESIGN.md) |
@@ -95,7 +95,7 @@ Kapazität („A3: 3/4 belegt“) ist ein `COUNT` über offene Placements und wi
 
 ```
 adopters                     Interessent:innen (NICHT users = Mitarbeitende)
- └── id, name, email UNIQUE, password (hash), photo_path NOT NULL (F32), phone NULL, email_verified_at, timestamps
+ └── id, name, email (eindeutig nur mit Passwort), password (hash) NULL bei Gästen, photo_path NULL (F32), phone NULL, email_verified_at, timestamps
 
 swipes                       unveränderlich (kein Update, kein Delete)
  └── id, adopter_id FK, animal_id FK, decision (like|pass), created_at

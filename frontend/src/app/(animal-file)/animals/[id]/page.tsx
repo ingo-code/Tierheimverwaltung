@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { StaffOnly } from "@/components/auth/RoleGate";
 import { AnimalFile } from "@/components/animals/AnimalFile";
 import { getAnimal } from "@/lib/api/animals";
 import { ApiError } from "@/lib/api/client";
@@ -11,10 +11,9 @@ export const metadata: Metadata = { title: "Tierakte" };
 /** Tierakte eines Tieres – Einstieg über den Gesundheitsstatus auf der Karte im Tierslider. */
 export default function AnimalFilePage({ params }: PageProps<"/animals/[id]">) {
   return (
-    // Daten kommen bei jedem Aufruf frisch aus Laravel → dynamischer Teil in Suspense
-    <Suspense fallback={<p className="p-8 text-sm text-file-ink-muted">Tierakte wird geladen …</p>}>
+    <StaffOnly>
       <AnimalFileLoader params={params} />
-    </Suspense>
+    </StaffOnly>
   );
 }
 

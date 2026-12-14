@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { readToken } from "@/lib/auth/sessionToken";
 import { ApiError } from "./client";
 import { recordSwipe } from "./matching";
+
+vi.mock("@/lib/auth/sessionToken", () => ({ readToken: vi.fn() }));
 
 /** Ohne Modul-Mock: echter Client, nur fetch ist ersetzt – so zählen die echten Statuscodes. */
 describe("recordSwipe", () => {
@@ -9,7 +12,7 @@ describe("recordSwipe", () => {
 
   beforeEach(() => {
     vi.stubEnv("API_URL", "http://api.test");
-    vi.stubEnv("ADOPTER_API_TOKEN", "2|interessentin");
+    vi.mocked(readToken).mockResolvedValue("2|interessentin");
     vi.stubGlobal("fetch", fetchMock);
   });
 
@@ -36,6 +39,13 @@ describe("recordSwipe", () => {
       respond(status);
       await expect(recordSwipe(7, "pass")).resolves.toBe("skipped");
     }
+  });
+
+  it("asks guests for contact details only when they are interested", async () => {
+    respond(401);
+
+    await expect(recordSwipe(7, "like")).resolves.toBe("needs_contact");
+    await expect(recordSwipe(7, "pass")).resolves.toBe("skipped");
   });
 
   it("throws on other errors", async () => {

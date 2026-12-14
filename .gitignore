@@ -6,6 +6,7 @@ Thumbs.db
 
 # Lokale Claude-Einstellungen
 .claude/settings.local.json
+CLAUDE.local.md
 
 # Lokale Altstände / Experimente
 frontend_kaputt/

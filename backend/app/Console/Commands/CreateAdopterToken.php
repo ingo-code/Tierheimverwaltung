@@ -5,12 +5,12 @@ namespace App\Console\Commands;
 use App\Domain\Matching\Adopter;
 use Illuminate\Console\Command;
 
-/** Erzeugt ein Token für eine Interessent:in (ADOPTER_API_TOKEN), solange es keine Login-Oberfläche gibt. */
+/** Erzeugt ein Token für eine Interessent:in, um die API direkt zu testen (z. B. mit curl). */
 final class CreateAdopterToken extends Command
 {
     protected $signature = 'adopter:token {email : E-Mail der Interessent:in}';
 
-    protected $description = 'Erzeugt ein API-Token (Ability adopter) für das Frontend (nur Entwicklung)';
+    protected $description = 'Erzeugt ein API-Token (Ability adopter) für direkte API-Aufrufe (nur Entwicklung)';
 
     public function handle(): int
     {
@@ -22,8 +22,8 @@ final class CreateAdopterToken extends Command
             return self::FAILURE;
         }
 
-        $this->info('Token für '.$adopter->name.' – in frontend/.env.local als ADOPTER_API_TOKEN eintragen:');
-        $this->line($adopter->createToken('frontend', [Adopter::TOKEN_ABILITY])->plainTextToken);
+        $this->info('Token für '.$adopter->name.':');
+        $this->line($adopter->createToken('cli', [Adopter::TOKEN_ABILITY])->plainTextToken);
 
         return self::SUCCESS;
     }

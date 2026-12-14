@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { StaffOnly } from "@/components/auth/RoleGate";
 import { CardDeck } from "@/components/slider/CardDeck";
 import { ButtonLink } from "@/components/ui/Button";
 import { listAnimalCards } from "@/lib/api/animalCards";
@@ -10,16 +11,18 @@ const { label } = navigationItem("animals");
 
 export const metadata: Metadata = { title: label };
 
-/** Interner Tierslider (TS-F1): Personal blättert durch alle Tiere im Bestand. */
+/** Interner Tierslider (TS-F1): Personal blättert durch alle Tiere im Bestand. Interessent:innen kommen direkt ins Matching. */
 export default function AnimalsPage() {
   return (
-    <>
+    <StaffOnly otherwise="/matching">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-serif text-display-mobile text-forest lg:text-display">{label}</h1>
         <div className="flex flex-wrap gap-3">
-          {/* Öffentliche Ansicht der Interessent:innen (Tierart-Auswahl → Slider → Match) */}
-          <ButtonLink href="/matching" variant="ghost">
-            Matching
+          <ButtonLink href="/humans/accounts" variant="ghost">
+            Personal freigeben
+          </ButtonLink>
+          <ButtonLink href="/animals/matches" variant="ghost">
+            Match freischalten
           </ButtonLink>
           <ButtonLink href="/animals/new">Tier anlegen</ButtonLink>
         </div>
@@ -31,7 +34,7 @@ export default function AnimalsPage() {
           <AnimalDeck />
         </Suspense>
       </div>
-    </>
+    </StaffOnly>
   );
 }
 

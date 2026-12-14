@@ -7,6 +7,7 @@ use App\Application\Matching\Actions\SendMatchMessage;
 use App\Application\Matching\Queries\ListCandidatesForAdopter;
 use App\Application\Matching\Queries\ListMatchingSpecies;
 use App\Application\Matching\Queries\ListUnseenMatches;
+use App\Domain\Matching\Adopter;
 use App\Domain\Matching\AnimalMatch;
 use App\Domain\Matching\Decision;
 use App\Domain\Shared\Species;
@@ -29,7 +30,7 @@ final class MatchingController extends Controller
             'species' => $row['species']->value,
             'label' => $row['species']->pluralLabel(),
             'open_count' => $row['open_count'],
-        ], $listSpecies->execute($request->user()));
+        ], $listSpecies->execute($this->knownAdopter($request)));
 
         return response()->json(['data' => $rows]);
     }
@@ -37,7 +38,7 @@ final class MatchingController extends Controller
     public function candidates(ListCandidatesRequest $request, ListCandidatesForAdopter $listCandidates): AnonymousResourceCollection
     {
         return PublicAnimalCardResource::collection(
-            $listCandidates->execute($request->user(), Species::from($request->string('species'))),
+            $listCandidates->execute($this->knownAdopter($request), Species::from($request->string('species'))),
         );
     }
 
@@ -71,5 +72,13 @@ final class MatchingController extends Controller
         $sendMessage->execute($match, $request->string('text')->trim()->value());
 
         return response()->noContent(202);
+    }
+
+    /** Öffentliche Routen: null = Gast, der noch keine Kontaktdaten angegeben hat. */
+    private function knownAdopter(Request $request): ?Adopter
+    {
+        $user = $request->user('sanctum');
+
+        return $user instanceof Adopter ? $user : null;
     }
 }

@@ -1,18 +1,27 @@
-# Personal-Token fürs Frontend (seit TS-M1)
+# Zugänge fürs Frontend
 
-Alle Personal-Routen der API (`/api/animals*`, `/api/areas`, `/api/animal-cards` …) brauchen ein Sanctum-Token
-mit der Ability `staff`. Solange es keine Login-Oberfläche gibt, schickt der Next-Server ein festes Token mit.
+## Personal: anmelden unter `/login`
+
+Neues Personal registriert sich unter `/register` („Ich gehöre zum Personal“) und wird unter `/humans/accounts` freigegeben.
+Das erste Konto kommt aus dem Seeder:
 
 ```
 cd backend
 php artisan db:seed --class=StaffSeeder          # Demo-Mitarbeiterin mara@tierheim.test
-php artisan staff:token mara@tierheim.test       # letzte Zeile = Token
 ```
 
-Token in `frontend/.env.local` eintragen (wird nicht committet):
+Das Passwort kommt aus `DEMO_STAFF_PASSWORD` in `backend/.env`; fehlt es, gibt der Seeder ein zufälliges aus.
+Der Seeder ändert ein vorhandenes Konto nicht. Neues Passwort für ein bestehendes Konto:
+
 ```
-API_TOKEN=1|abc…
+php artisan tinker --execute="App\Models\User::firstWhere('email', 'mara@tierheim.test')->update(['password' => 'DEIN-PASSWORT'])"
 ```
 
-Ohne Token antwortet die API mit `401`, das Frontend zeigt dann die Fehlerseite.
-Interessent:innen bekommen eigene Tokens (Ability `adopter`) über `/api/adopter/register` bzw. `/api/adopter/login`.
+Nach der Anmeldung liegt das Token (Ability `staff`) im httpOnly-Cookie. `API_TOKEN` in `frontend/.env.local` wird nicht mehr gelesen.
+Für direkte API-Aufrufe (curl) gibt es weiterhin `php artisan staff:token mara@tierheim.test`.
+
+## Interessent:innen: Konto freiwillig
+
+Ein Konto geht über `/register`, nötig ist es nicht: Gäste sehen Gehege und Tiere ohne Anmeldung. Beim ersten „Interessiert“ geben sie Name und E-Mail an (Foto freiwillig);
+das Token (Ability `adopter`) merkt sich der Browser 90 Tage im httpOnly-Cookie. `ADOPTER_API_TOKEN` wird nicht mehr gelesen.
+Für direkte API-Aufrufe: `php artisan adopter:token <email>`.

@@ -8,13 +8,13 @@ use App\Domain\Shared\Species;
 use Illuminate\Contracts\Pagination\CursorPaginator;
 use Illuminate\Database\Eloquent\Builder;
 
-/** Use Case: Karten zum Swipen – Tiere der gewählten Art, zu denen die Person noch nichts entschieden hat. */
+/** Use Case: Karten zum Swipen – Tiere der gewählten Art, zu denen die Person noch nichts entschieden hat (Gäste: alle). */
 final class ListCandidatesForAdopter
 {
     public const PER_PAGE = 20;
 
     /** @return CursorPaginator<int, Animal> */
-    public function execute(Adopter $adopter, Species $species): CursorPaginator
+    public function execute(?Adopter $adopter, Species $species): CursorPaginator
     {
         return self::open($adopter)
             ->withCardData()
@@ -29,8 +29,11 @@ final class ListCandidatesForAdopter
      *
      * @return Builder<Animal>
      */
-    public static function open(Adopter $adopter): Builder
+    public static function open(?Adopter $adopter): Builder
     {
-        return Animal::query()->inShelter()->whereDoesntHave('swipes', fn ($swipe) => $swipe->where('adopter_id', $adopter->id));
+        return Animal::query()->inShelter()->when(
+            $adopter,
+            fn ($query, $adopter) => $query->whereDoesntHave('swipes', fn ($swipe) => $swipe->where('adopter_id', $adopter->id)),
+        );
     }
 }

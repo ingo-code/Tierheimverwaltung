@@ -32,7 +32,7 @@ function renderBoxes(data = page()) {
     assign: vi.fn<(...args: unknown[]) => Promise<{ errors: Record<string, string[]> }>>(() => Promise.resolve({ errors: {} })),
     placeableAnimals: { 1: [{ id: 7, name: "Balu", species_label: "Hund", photo_url: null }] },
   };
-  render(<BoxManagement page={data} {...actions} />);
+  render(<BoxManagement page={data} manage={actions} />);
   return actions;
 }
 
@@ -95,6 +95,23 @@ describe("BoxManagement", () => {
     fireEvent.click(screen.getByRole("button", { name: "Gehege A2 löschen" }));
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Gehege löschen" }));
     await waitFor(() => expect(remove.mock.calls[0]?.[0]).toBe(2));
+  });
+
+  it("is a pure view without management actions (adopters)", () => {
+    render(<BoxManagement page={page({ current_page: 1, last_page: 2 })} />);
+
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Neues Gehege anlegen" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Tier 1/ })).not.toBeInTheDocument(); // keine Tierakte
+    expect(screen.getByRole("link", { name: "Nächste Seite" })).toBeInTheDocument(); // blättern geht
+  });
+
+  it("links staff to creating enclosures and to the animal file", () => {
+    renderBoxes();
+
+    expect(screen.getByRole("link", { name: "Neues Gehege anlegen" })).toHaveAttribute("href", "/boxes/new");
+    expect(screen.getByRole("link", { name: /Tier 1/ })).toHaveAttribute("href", "/animals/101");
   });
 
   it("lets staff put a fitting animal into a free enclosure", async () => {

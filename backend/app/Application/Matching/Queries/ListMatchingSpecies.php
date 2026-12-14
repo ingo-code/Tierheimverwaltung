@@ -9,7 +9,7 @@ use App\Domain\Shared\Species;
 final class ListMatchingSpecies
 {
     /** @return list<array{species: Species, open_count: int}> */
-    public function execute(Adopter $adopter): array
+    public function execute(?Adopter $adopter): array
     {
         $counts = ListCandidatesForAdopter::open($adopter)
             ->toBase()

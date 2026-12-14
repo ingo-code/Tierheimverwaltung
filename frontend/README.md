@@ -14,7 +14,7 @@ src/
 └── lib/api/           Typisierter API-Client (serverseitig, Bearer-Token)
 ```
 
-API-Tokens bleiben auf dem Server (`API_TOKEN`, `ADOPTER_API_TOKEN` in `.env.local`, ohne `NEXT_PUBLIC_`).
+API-Tokens bleiben auf dem Server: Sie liegen in httpOnly-Cookies (Personal nach der Anmeldung, Gäste nach Angabe ihrer Kontaktdaten).
 
 ## Befehle
 

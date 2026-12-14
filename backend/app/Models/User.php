@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -27,6 +28,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'approved_at',
     ];
 
     /**
@@ -49,6 +51,25 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'approved_at' => 'datetime',
         ];
+    }
+
+    /** Selbst registriertes Personal hat bis zur Freigabe keinen Zugang. */
+    public function isApproved(): bool
+    {
+        return $this->approved_at !== null;
+    }
+
+    /** @param  Builder<User>  $query */
+    public function scopeApproved(Builder $query): void
+    {
+        $query->whereNotNull('approved_at');
+    }
+
+    /** @param  Builder<User>  $query */
+    public function scopePending(Builder $query): void
+    {
+        $query->whereNull('approved_at');
     }
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { CardDeck } from "@/components/slider/CardDeck";
+import { MatchDeck } from "@/components/matching/MatchDeck";
 import { listCandidates } from "@/lib/api/matching";
-import { loadMoreCandidatesAction, swipeAction } from "./actions";
+import { loadMoreCandidatesAction, saveContactAction, swipeAction } from "./actions";
 
 export const metadata: Metadata = { title: "Tiere entdecken" };
 
@@ -26,12 +26,12 @@ async function CandidateDeck({ params }: Pick<PageProps<"/matching/[species]">, 
   if (!firstPage) notFound();
 
   return (
-    <CardDeck
-      mode="match"
+    <MatchDeck
       initialCards={firstPage.data}
       initialCursor={firstPage.nextCursor}
       loadMore={loadMoreCandidatesAction.bind(null, species)}
-      decide={swipeAction}
+      swipe={swipeAction}
+      saveContact={saveContactAction}
     />
   );
 }

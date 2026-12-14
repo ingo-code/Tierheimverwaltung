@@ -58,8 +58,3 @@ export async function updateAnimal(id: number, input: FormData): Promise<ApiResu
 export async function deleteAnimal(id: number): Promise<void> {
   await apiFetch<null>(`/api/animals/${id}`, { method: "DELETE" });
 }
-
-/** Hauptfoto für die Tierakte – oder null, falls (noch) keins da ist. */
-export function primaryPhoto(animal: AnimalDetail): AnimalPhoto | null {
-  return animal.photos.find((photo) => photo.is_primary) ?? null;
-}

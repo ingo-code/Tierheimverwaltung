@@ -17,6 +17,7 @@ final class AdopterResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
+            'has_account' => $this->hasAccount(),
             'photo_url' => $this->photoUrl(),
         ];
     }

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createAnimal, deleteAnimal, getAnimal, primaryPhoto, updateAnimal, type Animal, type AnimalDetail } from "./animals";
+import { createAnimal, deleteAnimal, getAnimal, updateAnimal, type Animal, type AnimalDetail } from "./animals";
+import { primaryPhoto } from "@/lib/primaryPhoto";
 import { apiFetch } from "./client";
 
 vi.mock("./client", () => ({ apiFetch: vi.fn() }));
