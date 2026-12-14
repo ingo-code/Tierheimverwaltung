@@ -6,7 +6,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-452%20gr%C3%BCn-2ea44f)
+![Tests](https://img.shields.io/badge/Tests-539%20gr%C3%BCn-2ea44f)
 
 Eine Full-Stack-Webanwendung für Tierheime: Tiere erfassen, Gehege belegen, Gesundheit im Blick behalten –
 und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ Tier finden.
@@ -59,7 +59,7 @@ Die Demo setzt an zwei Stellen an:
 | | |
 |---|---|
 | 🧱 **Clean Architecture in Laravel** | Schichten `Domain` → `Application` (Use Cases) → `Http`. Geschäftsregeln (z. B. erlaubte Match-Übergänge, Gehege-Belegung) liegen im Domain-Kern, nicht im Controller. |
-| ✅ **Konsequent testgetrieben** | **264 Backend-Tests** (Pest, 1054 Assertions) und **188 Frontend-Tests** (Vitest + Testing Library). Jedes Feature beginnt mit einem Test-Commit (`test: scaffold …`), dann folgt die Umsetzung (`feat: …`). |
+| ✅ **Konsequent testgetrieben** | **293 Backend-Tests** (Pest, 1177 Assertions) und **246 Frontend-Tests** (Vitest + Testing Library). Jedes Feature beginnt mit einem Test-Commit (`test: scaffold …`), dann folgt die Umsetzung (`feat: …`). |
 | 🔀 **Klare Trennung Backend / Frontend** | Laravel enthält die gesamte Logik als REST-API, Next.js ist reine Darstellung (Server Components + Server Actions, Tokens bleiben serverseitig). |
 | 💘 **Tierslider & Matching** | Swipe-Gesten (Maus, Touch, Tastatur), Match-Screen, Nachricht ans Tierheim, Status-Workflow mit Mails über Queues. |
 | 🐘 **PostgreSQL-Features gezielt genutzt** | Partial Unique Indexes (z. B. „ein Tier ist immer nur in *einem* Gehege“), Cursor-Pagination, konstante Query-Anzahl per Test abgesichert (kein N+1). |
@@ -234,12 +234,12 @@ Personal meldet sich unter `/login` als `mara@tierheim.test` an. Mehr dazu: [`do
 ```bash
 # Backend (gegen die Datenbank tierheim_test)
 cd backend
-php artisan test                    # 274 Tests
+php artisan test                    # 293 Tests
 ./vendor/bin/pint --test            # Code-Style
 
 # Frontend
 cd frontend
-npm test                            # 222 Tests
+npm test                            # 246 Tests
 npm run lint
 npm run build
 ```
@@ -278,14 +278,12 @@ Die Git-Historie spiegelt das wider: zu jedem Inkrement gibt es einen `test:`- u
 
 - **E-Mail-Adressen sind ungeprüft:** Bei der Registrierung gibt es keine Bestätigungsmail und kein „Passwort vergessen“.
   Neue Personal-Konten gibt deshalb vorhandenes Personal frei.
-- **Teilweise nur API:** Gehege, Gesundheitszustände, Fotos und Matches lassen sich bisher nur über die API pflegen.
-  Eine Anfragen-Übersicht für das Personal fehlt noch.
+- **Teilweise nur API:** Gesundheitszustände pflegen, Matches ablehnen und Tiere vermitteln geht bisher nur über die API.
 - **Keine Rollen:** Alle Mitarbeitenden haben bewusst dieselben Rechte (F34).
 - **Nur Hunde und Katzen**, Matching nur nach Tierart, ohne Passungs-Score.
 - **Mails landen lokal im Log** (`MAIL_MAILER=log`). Für echten Versand muss ein SMTP-Dienst eingetragen werden.
-- **Gemeinsame Demo-Daten:** Im Demo-Container teilen sich alle Besucher:innen ein Personal- und ein Interessenten-Konto.
+- **Gemeinsame Demo-Daten:** Alle Besucher:innen des Demo-Containers sehen dieselben Tiere und Gehege.
   Fotos liegen auf der lokalen Disk, nicht in einem Objektspeicher.
-- **Kein Match-Screen im Demo-Container:** Likes bestätigt das Personal, und dafür gibt es noch keine Oberfläche.
 - **Aufnahme-Workflow** (Neuzugang mit Herkunft und Zustand) und Datenschutzfunktionen (z. B. Löschung von Konten)
   sind noch nicht umgesetzt.
 - **PostgreSQL ist Pflicht**, weil einige Regeln über Postgres-spezifische Indizes abgesichert sind.
@@ -315,8 +313,9 @@ Tierheimverwaltung/
 - [x] Konten, Swipes, Matches, Vermittlung, Mails
 - [x] Tierslider Desktop & Mobil
 - [x] Oberflächen für Login/Registrierung
-- [ ] Anfragen-Übersicht für das Personal
-- [ ] Pflege-Oberflächen für Gehege, Gesundheit und Fotos
+- [x] Anfragen-Übersicht für das Personal („Match freischalten“)
+- [x] Box-Verwaltung: Gehege anlegen, löschen, auffüllen, Tier zuweisen
+- [ ] Oberflächen für Gesundheit, Ablehnung und Vermittlung
 - [ ] Aufnahme-Workflow (Neuzugang: wann, woher, Zustand)
 
 ---
