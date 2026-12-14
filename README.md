@@ -11,6 +11,9 @@
 Eine Full-Stack-Webanwendung für Tierheime: Tiere erfassen, Gehege belegen, Gesundheit im Blick behalten –
 und ein **Tinder-ähnlicher Tierslider**, über den Interessent:innen „ihr“ Tier finden.
 
+**▶ Live-Demo: [tierheim.ingos-portfolio.de](https://tierheim.ingos-portfolio.de/)** – Gehege ansehen und Tiere swipen geht ohne Anmeldung.
+Bitte keine echten Daten eintragen; die Demo setzt sich stündlich zurück.
+
 > **Vision:** Jedes Tier bekommt eine durchgängige digitale Identität – von der Aufnahme bis über die Vermittlung hinaus.
 > Statt verstreuter Zettel gibt es eine zentrale Wissensbasis, die Fehlbelegungen verhindert und Entscheidungen nachvollziehbar macht.
 

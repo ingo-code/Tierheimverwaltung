@@ -6,6 +6,7 @@
 - [x] Start mit einem Befehl (`docker-compose.demo.yml`)
 - [x] Demo-Interessentin im Seeder, damit der Tierslider ohne Registrierung läuft
 - [x] Image auf Docker Hub veröffentlicht
-- [ ] Image auf dem Server starten (Anleitung: `docs/setup/live-demo.md`)
-- [ ] Link zur Live-Demo in README, GitHub-Repository und Portfolio eintragen
+- [x] Image auf dem Server starten (Anleitung: `docs/setup/live-demo.md`)
+- [x] Link zur Live-Demo in README und GitHub-Repository eintragen
+- [ ] Link zur Live-Demo im Portfolio eintragen
 - [x] Match-Screen in der Demo erreichbar machen (Personal: „Match freischalten“)
